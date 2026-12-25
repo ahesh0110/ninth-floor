@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الدور التاسع</title>
+<meta name="description" content="لعبة رعب وتحقيق مصرية. عمارة تمن أدوار، وبالليل بيبقوا تسعة.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1722">
+<meta property="og:title" content="الدور التاسع">
+<meta property="og:description" content="لعبة رعب وتحقيق مصرية. عمارة تمن أدوار، وبالليل بيبقوا تسعة.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500..800&family=Rakkas&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ui.css">
+<link rel="stylesheet" href="css/skin.css">
+</head>
+<body>
+<main id="app">
+  <section id="town" aria-label="العمارة">
+    <div id="scroll"><div id="world">
+      <div class="L sky"><img src="art/sky.webp" alt=""><img src="art/sky.webp" alt=""><img src="art/sky.webp" alt=""></div><div class="air"></div><div class="heaven"><div class="stars"></div><img class="moon" src="art/moon.webp" alt=""><div class="clouds"></div></div><div class="L city"><img src="art/city.webp" alt=""><img src="art/city.webp" alt=""><img src="art/city.webp" alt=""></div><div class="air low"></div><div class="L city cl"><img src="art/city-lights.webp" alt=""><img src="art/city-lights.webp" alt=""><img src="art/city-lights.webp" alt=""></div><div class="ground"></div>
+      <div id="tower">
+        <img class="gz" src="art/zeena.webp" alt="" loading="lazy"><img class="st sl" src="art/street-l.webp" alt=""><img class="st sr" src="art/street-r.webp" alt=""><img class="st kiosk" src="art/kiosk.webp" alt=""><img class="st micro" src="art/micro.webp" alt="">
+        <img class="t roof" src="art/tower-roof.webp" alt=""><img class="t ninth" src="art/tower-ninth.webp" alt="">
+        <img class="t wall" src="art/tower-wall.webp" alt=""><div id="hits"></div><div id="dollsBack"></div><img class="t front" src="art/tower-front.webp" alt="">
+        <img class="car" src="art/car.webp" alt=""><img class="cart" src="art/cart.webp" alt="">
+      </div>
+      <img class="gchalk" src="art/chalk.webp" alt="" loading="lazy"><i class="bag"></i>
+      <div class="dusk"></div>
+      <div id="glow" aria-hidden="true"><img class="lights" src="art/tower-lights.webp" alt=""><i class="pool" style="--x:190;--w:760"></i><i class="pool" style="--x:-640;--w:1000"></i><i class="pool" style="--x:1040;--w:1100"></i><i class="lamp"></i><i id="cabin"></i><i class="sl town-l1"></i><i class="sl town-l2"></i><i class="sl town-r1"></i><i class="sl town-r2"></i><i class="nl a"></i><i class="nl b"></i><img id="lurker" src="art/beast.webp" alt=""></div>
+      <div id="dolls"><div id="crowd"></div><button class="cat" data-cat aria-label="قطة العمارة"></button><div id="dollsFront"></div><div id="spots"></div></div>
+    </div></div>
+    <header id="hud"></header><nav id="sides" aria-label="الشارع"></nav>
+    <footer id="foot"></footer>
+  </section>
+  <section id="room" hidden aria-label="الدور">
+    <div class="bar"><button id="back">العمارة</button><h2 id="fname"></h2><button class="time"></button></div>
+    <div id="stage"><div id="set"></div></div>
+    <div id="panel" aria-live="polite"></div>
+  </section>
+  <section id="start"></section>
+  <div id="veil"></div>
+  <dialog id="dlg"></dialog>
+  <div id="toast" role="status"></div>
+  <div id="title" aria-hidden="true"></div>
+  <div id="turn"><div class="paper curl sheet"><h2>لِف الموبايل</h2><p>العمارة طويلة، وبتتشاف أحسن بالطول.</p><button class="paper btn" onclick="this.closest('#turn').remove()">كمّل بالعرض</button></div></div>
+</main>
+<script src="js/cast.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/toys.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/audio.js"></script>
+<script src="cases/ninth.js"></script>
+<script src="cases/soon.js"></script>
+<!-- قضيتك: شيل العلامات من السطر اللي تحت -->
+<!--  -->
+<script src="js/film.js"></script><script src="js/stalk.js"></script>
+<script src="js/life.js"></script>
+<script src="js/learn.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
