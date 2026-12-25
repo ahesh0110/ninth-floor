@@ -1,0 +1,28 @@
+/* آخر ملف: الموبايل. vh بتاعنا بيتظبط على الجزء الباين فعلًا تحت شريط المتصفح */
+:root { --vh: 1vh; } @supports (height: 1dvh) { :root { --vh: 1dvh; } }
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } #scroll { touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+.inside #scroll, .inside #rail, .inside #sides { visibility: hidden; } #rail { display: none; }
+
+/* ── lite: نفس الشكل من غير دمج ألوان ولا فلاتر شغالة طول الوقت ── */
+.lite .dusk { mix-blend-mode: normal; background: linear-gradient(#0d1726, #131d2c 55%, #17181e); opacity: calc(var(--nt, .4) * .6); }
+.lite #glow { mix-blend-mode: normal; opacity: calc(var(--nt, .4) * .82); }
+.lite .city.cl img, .lite .gz { filter: none; } .lite .stars, .lite .clouds, .lite .bag, .lite .cat { animation: none; } .lite .bag { display: none; }
+.lite #dolls .puppet { animation: none; } .lite #dolls .talking .puppet { animation: speak .5s ease-in-out infinite alternate; } .lite .shade { filter: brightness(0); opacity: .3; }
+.lite .item::after { filter: none; box-shadow: none; } .lite #start h1 img, .lite .leaf { filter: none; }
+
+/* ── شاشة ضيقة ── */
+@media (max-width: 600px) and (orientation: portrait) {
+  #stage::before { display: none; } #set .mood { inset: 0; }
+  #rail { position: absolute; z-index: 9; left: 0; top: calc(max(8px, env(safe-area-inset-top)) + 62px); bottom: calc(var(--fh, 84px) + 66px); width: 48px; display: flex; flex-direction: column; justify-content: center; touch-action: none; direction: ltr; transition: opacity .25s; }
+  #rail button { position: relative; flex: 0 1 46px; min-height: 0; width: 48px; font: 400 21px/1 var(--sign); color: #f3ecd8; display: grid; place-items: center; }
+  #rail button::before { content: ''; position: absolute; z-index: -1; inset: 1px 5px 1px 4px; background: var(--enamel, #1d4a6b); box-shadow: 0 0 0 2px #0d2434, inset 0 0 0 1.5px #f3ecd8aa; border-radius: 4px; } #rail { isolation: isolate; }
+  #rail .dim { color: #f3ecd8b0; } #rail .on { color: #2a1708; } #rail .on::before { background: #f0a22e; inset: 0 0 0 4px; }
+  #rail i { position: absolute; right: 1px; top: 1px; width: 12px; height: 12px; background: #ffcf5c; box-shadow: 0 0 0 2px #1c1310; rotate: 45deg; }
+  #sides { top: auto !important; bottom: calc(var(--fh, 84px) + 8px) !important; inset-inline: 10px !important; translate: none !important; transform: none !important; display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: end; direction: ltr; padding: 0 !important; }
+  #sides .chip { min-height: 46px; padding: 4px 12px 6px; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; min-width: 0; direction: rtl; } #sides .chip.in { justify-self: center; max-width: 100%; } #sides .in span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+  #sides .chip::before { background: linear-gradient(165deg, #34719a, var(--enamel) 40%, #15384f); } #sides .chip.in::before { background: #f0a22e; } #sides .chip.in .i { color: #2a1708; } #sides .chip.in { color: #2a1708; }
+  #town:not(:has(#foot :is(.goal, [data-do="next"]))) #sides { opacity: 0; pointer-events: none; } #town:not(.picking):not(:has(#foot :is(.goal, [data-do="next"]))) #rail { opacity: 0; pointer-events: none; }
+  #dolls .spot b { font-size: 14px; } .goto { min-height: 44px; } .board .ask { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 350px) { #sides .chip { font-size: 15px !important; padding-inline: 8px !important; } #sides .chip .i { width: 14px; } }
+@media (max-height: 520px) and (orientation: portrait) { .ls { height: calc(var(--vh) * 29); } #start:not(.cover) h1 img { height: calc(var(--vh) * 15); } .rack { --bh: calc(var(--vh) * 30); } }

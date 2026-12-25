@@ -1,8 +1,8 @@
 // الكلمة المتلونة بتتحرك كأنها حبر حي: بتترسم مرة، وبعدين كل عمود فيها يتحرك لوحده، فالحروف العربي تفضل ماسكة في بعض.
 // لو الرسم ما اشتغلش، الكلمة العادية بتفضل باينة بلونها.
 window.Ink = (() => {
-  const PAD = .75;
-  let running = false;
+  const PAD = .75, touch = matchMedia('(pointer: coarse)').matches; // الموبايل: نص الدقة ونص السرعة، والعين ما بتاخدش بالها
+  let running = false, was = 0;
 
   const kind = w => ['sk', 'joy', 'rage', 'sad'].find(k => w.classList.contains(k)) || 'wv';
 
@@ -10,7 +10,7 @@ window.Ink = (() => {
     const b = w.querySelector('.base'), c = w.querySelector('canvas'), cs = getComputedStyle(b);
     const em = parseFloat(cs.fontSize), W = b.offsetWidth, H = b.offsetHeight;
     if (!W) return null;
-    const q = Math.min(3, window.devicePixelRatio || 1), src = document.createElement('canvas');
+    const q = Math.min(touch ? 2 : 3, window.devicePixelRatio || 1), src = document.createElement('canvas');
     src.width = c.width = Math.ceil((W + em * PAD * 2) * q);
     src.height = c.height = Math.ceil((H + em * PAD * 2) * q);
     c.style.width = c.width / q + 'px';
@@ -33,7 +33,7 @@ window.Ink = (() => {
   const noise = (n, s) => { const v = Math.sin(n * 127.1 + s) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
 
   function draw(o, t) {
-    const { src, g, em, base } = o, W = src.width, H = src.height, step = Math.max(1, Math.round(em / 34));
+    const { src, g, em, base } = o, W = src.width, H = src.height, step = Math.max(1, Math.round(em / (touch ? 16 : 34)));
     const shake = { sk: [22, .055], rage: [30, .085] }[o.kind], beat = shake ? Math.floor(t * shake[0]) : 0;
     const jx = shake ? noise(beat, 1) * shake[1] * em : 0, jy = shake ? noise(beat, 7) * shake[1] * em : 0;
     g.clearRect(0, 0, W, H);
@@ -54,6 +54,8 @@ window.Ink = (() => {
     const all = document.querySelectorAll('.w.cut');
     running = all.length > 0;
     if (!running) return;
+    if (touch && ms - was < 30) return requestAnimationFrame(tick);
+    was = ms;
     for (const w of all) {
       const o = w.ink || prepare(w);
       if (o && w.classList.contains('on')) draw(o, ms / 1000);

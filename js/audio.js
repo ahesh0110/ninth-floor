@@ -3,32 +3,36 @@
    في ملف القضية:  audio: { 'fx/bell': 'audio/events/elevator-bell.mp3', 'voice/ragab-1': 'audio/voices/ragab/1.mp3' }
    الأقسام: amb بيئة | fx مؤثرات | voice حوار | music موسيقى */
 window.Sound = (() => {
-  let C = null, bus = {}, rev, trev, noise, scene = {}, layers = {}, synth = {}, timers = [], files = {}, bufs = {}, speaking = 0, hush = 1;
+  let C = null, bus = {}, rev, trev, noise, scene = {}, layers = {}, live = {}, made = null, timers = [], files = {}, bufs = {}, speaking = 0, hush = 1;
   const set = { on: false, amb: .8, fx: .8, voice: .8, music: .7, soft: false };
   const now = () => C.currentTime, rnd = (a, b) => a + Math.random() * (b - a);
   const G = (v, to) => { const g = C.createGain(); g.gain.value = v; g.connect(to); return g; };
   const filt = (type, f, q, to) => { const b = C.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(to); return b; };
-  const osc = (type, f, to, t0, d) => { const o = C.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(t0); if (d) o.stop(t0 + d); return o; };
-  const nz = (to, t0, d, off = Math.random() * 2) => { const n = C.createBufferSource(); n.buffer = noise; n.loop = true; n.connect(to); n.start(t0, off); if (d) n.stop(t0 + d); return n; };
+  const osc = (type, f, to, t0, d) => { const o = C.createOscillator(); o.type = type; o.frequency.value = f; o.connect(to); o.start(t0); if (d) o.stop(t0 + d); made?.push(o); return o; };
+  const nz = (to, t0, d, off = Math.random() * 2) => { const n = C.createBufferSource(); n.buffer = noise; n.loop = true; n.connect(to); n.start(t0, off); if (d) n.stop(t0 + d); made?.push(n); return n; };
   const env = (to, t, a, v, d) => { const g = G(0, to); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); return g; };
 
+  const phone = matchMedia('(pointer: coarse)').matches;
+  // الآيفون بيكتم صوت الصفحات لو زرار الصامت مقفول. ده بيقوله إن دي لعبة ليها صوت، زي الفيديو
+  function loud() { try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } if (!/iP(hone|ad|od)/.test(navigator.userAgent)) return; const n = 8000, w = new DataView(new ArrayBuffer(44 + n)); [[0, 0x52494646], [8, 0x57415645], [12, 0x666d7420], [36, 0x64617461]].forEach(([o, v]) => w.setUint32(o, v)); [[4, 36 + n], [16, 16], [24, 8000], [28, 8000], [40, n]].forEach(([o, v]) => w.setUint32(o, v, true)); [[20, 1], [22, 1], [32, 1], [34, 8]].forEach(([o, v]) => w.setUint16(o, v, true)); for (let i = 0; i < n; i++) w.setUint8(44 + i, 128); const a = new Audio(URL.createObjectURL(new Blob([w], { type: 'audio/wav' }))); a.loop = true; a.play().catch(() => {}); loud.a = a; } catch {} }
   function start() {
-    if (C) return C.resume().then(() => { if (late && performance.now() - late[2] < 900) fx(late[0], late[1]); late = null; }); C = new (window.AudioContext || window.webkitAudioContext)();
+    if (C) return C.resume().then(() => { if (late && performance.now() - late[2] < 900) fx(late[0], late[1]); late = null; }).catch(() => {}); loud(); C = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: phone ? 'balanced' : 'interactive' });
     const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; lim.connect(C.destination); // حد أقصى عشان مفيش صوت يوجع
     noise = C.createBuffer(1, C.sampleRate * 4, C.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     for (const k of ['amb', 'fx', 'voice', 'music']) bus[k] = G(set[k], lim); bus.duck = G(1, bus.amb); bus.mduck = G(1, bus.music); bus.hold = G(1, bus.mduck); bus.tune = G(1, bus.hold);
-    const ir = C.createBuffer(2, C.sampleRate * 2.4, C.sampleRate); for (let c = 0; c < 2; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3.2); }
-    rev = C.createConvolver(); rev.buffer = ir; rev.connect(G(.5, lim)); trev = C.createConvolver(); trev.buffer = ir; trev.connect(G(.5, bus.tune)); // صدى الخلفية لوحده، عشان يسكت معاها
+    const ir = C.createBuffer(phone ? 1 : 2, C.sampleRate * (phone ? 1.3 : 2.4) | 0, C.sampleRate); for (let c = 0; c < ir.numberOfChannels; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3.2); }
+    rev = C.createConvolver(); rev.buffer = ir; rev.connect(G(.5, lim)); trev = () => { const v = C.createConvolver(); v.buffer = ir; v.connect(G(.5, bus.tune)); trev = () => v; return v; }; // صدى الخلفية المتولّدة لوحده، عشان يسكت معاها
     build(); stock(); mix(scene, .1); const w = want; want = null; if (w) tune(...w);
   }
-  /* ── ١ و٢: البيئة وبصمة كل مكان. طبقات شغالة دايمًا وبتتغير نسبتها بالتدريج ── */
+  /* ── ١ و٢: البيئة وبصمة كل مكان. كل طبقة بتتولد لما دورها ييجي وبتتقفل لما تسكت، عشان الموبايل ما يتعبش ── */
+  const SYN = {};
   function build() {
-    const L = (k, f) => { layers[k] = G(0, bus.duck); f(synth[k] = G(1, layers[k])); };
-    const lfo = (f, amt, param) => { const o = C.createOscillator(), g = C.createGain(); o.frequency.value = f; g.gain.value = amt; o.connect(g).connect(param); o.start(); };
+    const L = (k, f) => { layers[k] = G(0, bus.duck); SYN[k] = f; };
+    const lfo = (f, amt, param) => { const o = C.createOscillator(), g = C.createGain(); o.frequency.value = f; g.gain.value = amt; o.connect(g).connect(param); o.start(); made?.push(o); };
     L('street', o => { nz(filt('lowpass', 260, .4, G(.5, o)), now()); nz(filt('bandpass', 700, .5, G(.05, o)), now()); });
     L('wind', o => { const f = filt('bandpass', 420, 1.6, G(.5, o)); lfo(.09, 220, f.frequency); nz(f, now()); });
     L('fan', o => { const g = G(.13, o); lfo(3.1, .06, g.gain); nz(filt('lowpass', 520, .5, g), now()); osc('sine', 96, G(.02, o), now()); });
-    L('clock', o => { const b = C.createBuffer(1, C.sampleRate * 2, C.sampleRate), x = b.getChannelData(0); for (const [at, v] of [[0, .5], [1, .36]]) for (let i = 0; i < 500; i++) x[(at * C.sampleRate | 0) + i] = (Math.random() * 2 - 1) * v * Math.exp(-i / 60); const n = C.createBufferSource(); n.buffer = b; n.loop = true; n.connect(filt('bandpass', 2400, 2, G(.5, o))); n.start(); });
+    L('clock', o => { const b = C.createBuffer(1, C.sampleRate * 2, C.sampleRate), x = b.getChannelData(0); for (const [at, v] of [[0, .5], [1, .36]]) for (let i = 0; i < 500; i++) x[(at * C.sampleRate | 0) + i] = (Math.random() * 2 - 1) * v * Math.exp(-i / 60); const n = C.createBufferSource(); n.buffer = b; n.loop = true; n.connect(filt('bandpass', 2400, 2, G(.5, o))); n.start(); made?.push(n); });
     L('hum', o => { osc('sawtooth', 50, filt('lowpass', 180, 1, G(.1, o)), now()); osc('sine', 100, G(.05, o), now()); });
     L('radio', o => { const f = filt('bandpass', 1300, 3, G(.1, o)); const g = G(.6, f); lfo(4.3, .5, g.gain); lfo(1.7, .3, g.gain); osc('sawtooth', 187, g, now()); nz(filt('highpass', 2500, .5, G(.012, o)), now()); });
     L('rain', o => { const f = filt('lowpass', 5200, .4, G(.09, o)); lfo(.07, 1400, f.frequency); nz(filt('highpass', 900, .5, f), now()); nz(filt('bandpass', 340, .6, G(.12, o)), now()); });
@@ -36,10 +40,12 @@ window.Sound = (() => {
     L('dread', o => { osc('sine', 38, G(.4, o), now()); osc('sine', 40.3, G(.34, o), now()); const f = filt('bandpass', 190, 9, G(.5, o)); lfo(.05, 60, f.frequency); nz(f, now()); });
   }
   /* ── التسجيلات. hit بيرجّع false لو التسجيل لسه ما وصلش، فالصوت المتولّد يشتغل ── */
-  const BEDS = { street: [.95, .25], wind: [1.3, .2], rain: [.8, .35], clock: [.9, 0], dread: [1.1, .5], ghost: [1, 0], drip: [1, 0] }, // [علو التسجيل، الباقي من المتولّد]
+  const BEDS = { street: 1.1, wind: 1.4, rain: 1, clock: .9, dread: 1.3, ghost: 1, drip: 1 }, // علو التسجيل
     TAKES = ['bell', 'ding', 'liftdoor', 'motor', 'creak', 'wood', 'knock', 'slam', 'key', 'jiggle', 'switch', 'buzz', 'steps', 'heart', 'chain', 'bones', 'dog', 'breath', 'gbreath', 'hit1', 'hit2', 'sting', 'scream', 'scream2', 'moan', 'growl', 'chant', 'thunder'];
   const take = async (n, g = gen) => { if (bufs['r/' + n]) return bufs['r/' + n]; try { const b = await C.decodeAudioData(await (await fetch(`audio/${n}.mp3`)).arrayBuffer()); if (g == gen) return bufs['r/' + n] = b; } catch {} };
-  let gen = 0; async function stock() { for (const k in BEDS) take('l-' + k).then(b => { if (!b) return; const s = C.createBufferSource(), g = G(0, layers[k]); s.buffer = b; s.loop = true; s.loopStart = .12; s.loopEnd = b.duration - .12; s.connect(g); s.start(0, .12 + Math.random() * 4); g.gain.setTargetAtTime(BEDS[k][0], now(), 1); synth[k].gain.setTargetAtTime(BEDS[k][1], now(), 1); }); for (const n of TAKES) await take(n); }
+  let gen = 0; async function stock() { for (const k in TUNE) { try { const r = await fetch(`audio/tunes/s-${k}.mp3`); if (r.ok) bufs['m/s-' + k] = await C.decodeAudioData(await r.arrayBuffer()); } catch {} } for (const n of TAKES) await take(n); }
+  function wake(k) { if (live[k]) { clearTimeout(live[k].off); live[k].off = 0; return; } const o = live[k] = { stop() {} }, go = b => { if (live[k] != o) return; const g = G(b ? BEDS[k] : 1, layers[k]); let ns; if (b) { const s = C.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .12; s.loopEnd = b.duration - .12; s.connect(g); s.start(0, .12 + Math.random() * 4); ns = [s]; } else { made = ns = []; SYN[k](g); made = null; } o.stop = () => { ns.forEach(n => n.stop()); g.disconnect(); }; }; BEDS[k] ? take('l-' + k).then(go) : go(); }
+  function lay(k, tc) { const v = lvl(k), o = live[k]; if (v > .001) wake(k); else if (o && !o.off) o.off = setTimeout(() => { delete live[k]; o.stop(); }, tc * 6000 + 500); layers[k].gain.setTargetAtTime(v, now(), tc); }
   function hit(n, o = {}) { const b = bufs['r/' + n]; if (!b) return false; const t = now() + (o.at || 0), s = C.createBufferSource(), g = G(o.v ?? 1, o.to || bus.fx), d = Math.min(o.d || 99, b.duration / (o.rate || 1)); s.buffer = b; s.playbackRate.value = o.rate || 1; let x = g; if (o.pan && C.createStereoPanner) { x = C.createStereoPanner(); x.pan.value = o.pan; x.connect(g); } s.connect(o.low ? filt('lowpass', o.low, .5, x) : x); if (o.wet) s.connect(G(o.wet, rev)); if (o.d) { g.gain.setValueAtTime(o.v ?? 1, t + Math.max(0, d - .5)); g.gain.linearRampToValueAtTime(0, t + d); } s.start(t); s.stop(t + d + .05); return true; }
   const near = () => set.soft ? .45 : 1; // «قلّل المفاجآت» بيوطّي أصوات الخضّة
   const EV = { // أحداث متباعدة عشوائيًا عشان مفيش تكرار محسوس
@@ -73,14 +79,14 @@ window.Sound = (() => {
   const WAVE = { street: [9, 14, 40, 75, .45], clock: [5, 8, 55, 100, .35], fan: [8, 14, 30, 60, .6], hum: [6, 11, 35, 70, .6], wind: [9, 16, 25, 50, .7], drip: [7, 12, 30, 60, .6], ghost: [10, 16, 30, 60, .8], radio: [10, 18, 25, 50, .8] };
   let up = {}, wt = [], calmTill = 0; const free = {}; // free: إمتى الصوت ده مسموح يرجع، حتى لو اللاعب نقل من دور لدور
   const lvl = k => (scene[k] || 0) * (WAVE[k] ? up[k] ? WAVE[k][4] : 0 : .7) * hush;
-  function waves(sec) { wt.forEach(clearTimeout); wt = []; up = {}; for (const k in layers) layers[k].gain.setTargetAtTime(lvl(k), now(), sec / 3); let n = 0;
+  function waves(sec) { wt.forEach(clearTimeout); wt = []; up = {}; for (const k in layers) lay(k, sec / 3); let n = 0;
     for (const k of Object.keys(WAVE).filter(k => scene[k]).sort(() => Math.random() - .5)) { const [a, b, c, d] = WAVE[k], later = (f, s) => wt.push(setTimeout(f, s * 1000));
-      const on = () => { const w = calmTill - performance.now() / 1000; if (w > 0 && !scene.fast) return later(on, w + rnd(1, 5)); const t = rnd(a, b); calmTill = performance.now() / 1000 + t * .8; up[k] = 1; free[k] = performance.now() / 1000 + t + c; layers[k].gain.setTargetAtTime(lvl(k), now(), 1.6); later(() => { up[k] = 0; layers[k].gain.setTargetAtTime(0, now(), 1.4); later(on, rnd(c, d)); }, t); };
+      const on = () => { const w = calmTill - performance.now() / 1000; if (w > 0 && !scene.fast) return later(on, w + rnd(1, 5)); const t = rnd(a, b); calmTill = performance.now() / 1000 + t * .8; up[k] = 1; free[k] = performance.now() / 1000 + t + c; lay(k, 1.8); later(() => { up[k] = 0; lay(k, 2.2); later(on, rnd(c, d)); }, t); };
       later(on, scene.fast ? .2 : Math.max(n++ ? rnd(15, 40) : rnd(3, 8), (free[k] || 0) - performance.now() / 1000)); } calmTill = 0; }
   function mix(s, sec = 1.6) { scene = s || {}; timers.forEach(clearTimeout); timers = []; if (!C) return;
     waves(sec);
     for (const e of scene.ev || []) { let first = 1; const [a, b, f] = EV[e] || []; if (!f) continue; const go = () => timers.push(setTimeout(() => { if (C.state == 'running' && hush > .5 && set.on) f(); go(); }, rnd(a, b) * (first-- > 0 ? .7 : 1.5) * 1000)); go(); } }
-  const quiet = (v, sec = 1.5) => { hush = v; if (C) bus.tune.gain.setTargetAtTime(v, now(), sec / 3); if (C) for (const k in layers) layers[k].gain.setTargetAtTime(lvl(k), now(), sec / 3); };
+  const quiet = (v, sec = 1.5) => { hush = v; if (C) bus.tune.gain.setTargetAtTime(v, now(), sec / 3); if (C) for (const k in layers) lay(k, sec / 3); };
 
   /* ── ٣ و٥: ورق وخشب ومعدن، وأصوات الرعب ── */
   const paper = (v, d, f, t = now()) => { const g = env(bus.fx, t, .012, v, d), b = filt('bandpass', f, .8, g); b.frequency.linearRampToValueAtTime(f * rnd(.6, 1.6), t + d); nz(b, t, d + .1); };
@@ -152,7 +158,7 @@ window.Sound = (() => {
   // نغمة قصيرة: الخلفية بتسكت، النغمة تتسمع لوحدها، وبعدها الخلفية ترجع. الطويلة بترجّع الخلفية من أولها
   function music(k) { if (!C || !set.on) return; const T = now(), d = LEN[k] || 1; if (sting?.k == k && T < busyTill - .5 && d > 3) return; if (sting) { const o = sting; o.gain.setTargetAtTime(0, T, .06); } sting = G(1, bus.music); sting.k = k; busyTill = T + d;
     const h = bus.hold.gain; h.cancelScheduledValues(T); h.setTargetAtTime(0, T, .07); if (lp && d > 3) { const [n, c] = [lp.name, lp.ch]; tune(); tune(n, c); } h.setTargetAtTime(1, busyTill, .25);
-    if (files['music/' + k]) { const to = sting; load('music/' + k).then(b => { if (!b || sting != to) return; clip('music/' + k, to); if (b.duration > d) { busyTill = T + b.duration; h.cancelScheduledValues(now()); h.setValueAtTime(0, now()); h.setTargetAtTime(1, busyTill, .25); if (lp) { const [n, c] = [lp.name, lp.ch]; tune(); tune(n, c); } } }); return; } const t = now() + .05; for (const [n, d, v] of TUNE[k] || []) pluck(H[n], t + d, v, k == 'dread' ? 1 : .5); if (k == 'open') bow(73.4, t, 5.5); if (k == 'dread') { bow(77.8, t, 5, .14); bow(73.4, t + 2, 6, .12); } if (k == 'end') { bow(73.4, t, 8, .12); bow(110, t + 3, 5, .07); } }
+    if (files['music/' + k]) { const to = sting; load('music/' + k).then(b => { if (!b || sting != to) return; clip('music/' + k, to); if (b.duration > d) { busyTill = T + b.duration; h.cancelScheduledValues(now()); h.setValueAtTime(0, now()); h.setTargetAtTime(1, busyTill, .25); if (lp) { const [n, c] = [lp.name, lp.ch]; tune(); tune(n, c); } } }); return; } const t = now() + .05; const say1 = bufs['m/s-' + k]; if (say1) { const n = C.createBufferSource(); n.buffer = say1; n.connect(sting); n.start(t); return; } for (const [n, d, v] of TUNE[k] || []) pluck(H[n], t + d, v, k == 'dread' ? 1 : .5); if (k == 'open') bow(73.4, t, 5.5); if (k == 'dread') { bow(77.8, t, 5, .14); bow(73.4, t + 2, 6, .12); } if (k == 'end') { bow(73.4, t, 8, .12); bow(110, t + 3, 5, .07); } }
 
   /* ── موسيقى الأماكن: لحن أصلي بيلف، فيه همهمة بشرية وعود وباص وإيقاع خفيف. كل لفّة بتتوزع بشكل مختلف عشان ما تزهقش ──
      bpm سرعة، root النغمة الأساسية، s السلم بالنص تون (1.5 = ربع تون شرقي)، hum اللحن [درجة أو null سكتة، نبضات]، bass درجة لكل مازورة، ost زخرفة العود، beat إيقاع */
@@ -186,9 +192,15 @@ window.Sound = (() => {
     let t = T, prev = 0; if (turn != 3 && !L.lead) for (const [d, l] of L.hum) { if (d != null) { const f = hz(L, d); if (turn == 1) { string(f * (L.who == 'woman' ? 1 : 2), t, .2, o.wet); } else humNote(f, t, l * b * .96, L.who, o.wet, prev); prev = f; } else prev = 0; t += l * b; }
     L.bass.forEach((d, i) => { const at = T + i * bar * b, f = hz(L, d, -1); const g = env(o.out, at, .02, .17, bar * b * .8); osc('triangle', f, filt('lowpass', 300, .7, g), at, bar * b); if (turn != 2 || i % 2) L.ost.forEach((x, j) => x != null && string(hz(L, d + x), at + j * b * bar / L.ost.length + rnd(0, .012), rnd(.05, .085) * (j ? 1 : 1.3), o.wet)); if (L.beat && !o.dark && turn != 3) [...L.beat].forEach((c, j) => drum(c, at + j * b * bar / L.beat.length, o.out)); });
     o.next = T + len; }
-  function tune(name, ch = 1) { const L = LOOPS[name], dark = ch >= 5 && !L?.via; if (!C) { want = [name, ch]; return; } if (lp && lp.name == name && lp.dark == dark) return; if (lp) { const o = lp; clearInterval(o.id); o.out.gain.setTargetAtTime(0, now(), .5); setTimeout(() => { o.src?.stop(); o.out.disconnect(); o.wet.disconnect(); }, 3500); lp = null; } want = [name, ch]; if (!name) return;
-    const out = G(0, bus.tune), wet = G(1, out), via = { gram: [380, 3000, 1.8], tape: [170, 5200, 1.9] }[L?.via]; wet.connect(G(.35, trev)); out.gain.setTargetAtTime(name == 'ninth' ? .8 : 1, now() + .3, .8); if (via) { out.disconnect(); out.connect(filt('highpass', via[0], .7, filt('lowpass', via[1], .9, G(via[2], bus.tune)))); } lp = { name, ch, dark, L, out, wet, n: 0, slow: dark ? .9 : 1, next: Math.max(now(), busyTill) + .5 };
-    if (files['tune/' + name]) { const o = lp; load('tune/' + name).then(b => { if (!b) return; o.src = C.createBufferSource(); o.src.buffer = b; o.src.loop = true; o.src.connect(out); o.src.start(o.next); }); return; } if (!L) return; if (L.via) { const c = lp.src = C.createBufferSource(); c.buffer = crackle(); c.loop = true; c.connect(G(L.via == 'gram' ? .5 : .12, out)); c.start(lp.next - .4); } const go = () => { if (lp && lp.next - now() < 1.2) round(lp); }; go(); lp.id = setInterval(go, 400); }
+  /* الموسيقى متسجلة جاهزة في audio/tunes (من نفس النوت اللي فوق، بـ tools/tunes.js). ولو الملف ما وصلش بتتعزف بالكود زي الأول */
+  const PRE = .25, turnsOf = L => L.lead ? 2 : L.solo ? 1 : 3, span1 = (L, slow) => L.bass.length * (L.three ? 3 : 4) * 60 / (L.bpm * slow), last = [];
+  async function baked(f) { const k = 'm/' + f; if (!bufs[k]) try { const r = await fetch(`audio/tunes/${f}.mp3`); if (!r.ok) return; bufs[k] = await C.decodeAudioData(await r.arrayBuffer()); } catch { return; } const i = last.indexOf(k); if (i >= 0) last.splice(i, 1); last.push(k); while (last.length > 2) delete bufs[last.shift()]; return bufs[k]; } // اتنين بس في الذاكرة
+  function tune(name, ch = 1) { const L = LOOPS[name], dark = ch >= 5 && !L?.via; if (!C) { want = [name, ch]; return; } if (lp && lp.name == name && lp.dark == dark) return; if (lp) { const o = lp; clearInterval(o.id); o.out.gain.setTargetAtTime(0, now(), .5); setTimeout(() => { try { o.src?.stop(); } catch {} o.out.disconnect(); o.wet.disconnect(); }, 3500); lp = null; } want = [name, ch]; if (!name) return;
+    const out = G(0, bus.tune), wet = G(1, out), via = { gram: [380, 3000, 1.8], tape: [170, 5200, 1.9] }[L?.via]; out.gain.setTargetAtTime(name == 'ninth' ? .7 : .8, now() + .3, .8); if (via) { out.disconnect(); out.connect(filt('highpass', via[0], .7, filt('lowpass', via[1], .9, G(via[2], bus.tune)))); } lp = { name, ch, dark, L, out, wet, n: 0, slow: dark ? .9 : 1, next: Math.max(now(), busyTill) + .5 }; const o = lp, live1 = f => () => lp == o && f();
+    const own = files['tune/' + name], play = (b, a, z) => { if (!b) return false; if (lp != o) return true; const s = o.src = C.createBufferSource(); s.buffer = b; s.loop = true; if (z) { s.loopStart = a; s.loopEnd = z; } s.connect(out); s.start(Math.max(now() + .05, o.next, busyTill), a); return true; };
+    if (own) { load('tune/' + name).then(b => play(b, 0)); return; } if (!L) return;
+    const f = name + (dark ? '-d' : ''); baked(f).then(b => { if (!play(b, PRE, PRE + turnsOf(L) * span1(L, o.slow))) live1(raw)(); });
+    function raw() { wet.connect(G(.35, trev())); if (L.via) { const c = lp.src = C.createBufferSource(); c.buffer = crackle(); c.loop = true; c.connect(G(L.via == 'gram' ? .5 : .12, out)); c.start(Math.max(now(), lp.next - .4)); } const go = () => { if (lp && lp.next - now() < 1.2) round(lp); }; go(); lp.id = setInterval(go, 400); } }
 
   /* ── حاجات الأوض. at من ٠ لـ ١: مكان الضغطة بالعرض ── */
   const ting = (f, v = .08, d = .5, at = 0, to = bus.fx) => { const t = now() + at; osc('sine', f, env(to, t, .002, v, d), t, d + .1); osc('sine', f * 2.76, env(rev, t, .001, v * .4, d * .5), t, d); }, puff = (f, v, d, at = 0, q = 1) => nz(filt('bandpass', f, q, env(bus.fx, now() + at, .006, v, d)), now() + at, d + .1);
@@ -207,7 +219,8 @@ window.Sound = (() => {
     domino: () => { puff(1900, .45, .025, 0, 3); puff(700, .4, .05, .005, 2); }, dice: () => { for (let i = 0; i < 6; i++) puff(rnd(1800, 2900), .3, .02, i * .07 + rnd(0, .03), 4); puff(900, .5, .04, .5, 2); }, bubble: () => { for (let i = 0; i < 10; i++) { const t = now() + i * .085, o = osc('sine', rnd(170, 300), env(bus.fx, t, .01, .13, .05), t, .1); o.frequency.exponentialRampToValueAtTime(rnd(320, 460), t + .06); } }, };
   const toy = (k, at = .5) => { if (C && set.on) TOY[k]?.(at); };
 
-  document.addEventListener('visibilitychange', () => C && (document.hidden ? C.suspend() : set.on && C.resume()));
+  const back = () => { if (C && set.on && !document.hidden && C.state != 'running') { C.resume().catch(() => {}); loud.a?.play().catch(() => {}); } }; // مكالمة أو قفل شاشة بيوقفوا الصوت: أول لمسة بترجّعه
+  document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) { C.suspend(); loud.a?.pause(); } else back(); }); for (const e of ['touchend', 'pointerup', 'click']) document.addEventListener(e, back, { capture: true, passive: true });
   return { say, span, left: () => C ? Math.max(0, left - now()) : 0, idleFx: () => performance.now() - lastFx, get state() { return C?.state; }, get playing() { return lp?.name; }, get next() { return lp ? [lp.next, busyTill, C.currentTime] : null; }, set, start, mix, quiet, fx, toy, TOY, voice, ha, music, tune, LOOPS, hush: () => stopTalk?.(), files: (f, pre = []) => { files = { ...f }; pre.forEach(load); }, load,
     enable(on) { set.on = on; if (!on) stopTalk?.(); if (on) start(); else C?.suspend(); }, level(k, v) { set[k] = v; if (C && bus[k]) bus[k].gain.setTargetAtTime(v, now(), .05); } };
 })();
