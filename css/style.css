@@ -20,7 +20,7 @@ section { position: absolute; inset: 0; } img { display: block; pointer-events: 
 
 /* الشارع والعمارة */
 #scroll { position: absolute; inset: 0; overflow: auto; direction: ltr; scrollbar-width: none; overscroll-behavior: contain; } #scroll::-webkit-scrollbar { display: none; }
-#world { position: relative; width: max(100vw, var(--u) * 3300); overflow: hidden; background: #d6d39d; height: calc(var(--u) * 2000 + var(--top) + var(--bot)); }
+#world { position: relative; width: max(100vw, var(--u) * 4700); overflow: hidden; background: #d6d39d; height: calc(var(--u) * 2000 + var(--top) + var(--bot)); }
 .L { --w: max(var(--u) * 1500, 112vw); position: absolute; left: 50%; top: 0; display: flex; width: calc(var(--w) * 3); margin-left: calc(var(--w) * -1.5); will-change: transform; } .L img { width: calc(var(--w) + 1px); margin-right: -1px; } .L img:nth-child(odd) { transform: scaleX(-1); } .L.city { top: calc(var(--u) * 420); }
 .ground { position: absolute; inset: auto 0 0; height: calc(var(--bot) + var(--u) * 150); background: #18181a url(../art/ground.webp) 50% 0 / calc(var(--u) * 3400) auto repeat-x; }
 #tower { position: absolute; top: var(--top); left: 50%; width: calc(var(--u) * 1000); height: calc(var(--u) * 2000); margin-left: calc(var(--u) * -500); direction: ltr; z-index: 0; }

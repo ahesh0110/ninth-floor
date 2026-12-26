@@ -19,8 +19,14 @@ window.Life = K => {
   const seen = new WeakSet, eye = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); for (const a of e.target.jobs || []) e.isIntersecting && up(e.target) ? a.play() : a.pause(); if (isLite() && !awake.size) shift(); }), { rootMargin: '40px' });
   // الموبايل: تلاتة بس بيتحركوا في نفس الوقت، وكل شوية الدور بييجي على غيرهم
   const cl = document.documentElement.classList, isLite = () => cl.contains('lite'), many = () => cl.contains('q1') ? 1 : 3, awake = new Set, shelf = () => { const s = document.querySelector('#start'); return s && !s.hidden && !s.classList.contains('cover'); }, up = d => !shelf() && (!isLite() || awake.has(d.dataset.k)); let nextUp = 0;
-  function shift() { if (!isLite() || document.hidden || now) return; const all = [...document.querySelectorAll(town() ? '#dollsFront .doll, #dollsBack .doll' : '#set .doll')], ks = [...new Set(all.filter(d => seen.has(d) && d.jobs?.length).map(d => d.dataset.k))]; awake.clear(); for (let i = 0; i < Math.min(many(), ks.length); i++) awake.add(ks[(nextUp + i) % ks.length]); nextUp += many(); for (const d of all) for (const a of d.jobs || []) seen.has(d) && up(d) ? a.play() : a.pause(); }
+  function shift() { if (!isLite() || document.hidden || now || document.querySelector('.drags')) return; const all = [...document.querySelectorAll(town() ? '#dollsFront .doll, #dollsBack .doll' : '#set .doll')], ks = [...new Set(all.filter(d => seen.has(d) && d.jobs?.length).map(d => d.dataset.k))]; awake.clear(); for (let i = 0; i < Math.min(many(), ks.length); i++) awake.add(ks[(nextUp + i) % ks.length]); nextUp += many(); for (const d of all) for (const a of d.jobs || []) seen.has(d) && up(d) ? a.play() : a.pause(); }
   setInterval(shift, 5200);
+  // حركة بتتعمل وقت الحاجة بس وبتقف عند آخر اللفة. الحركة الموقوفة بتفضل واخدة طبقة على كارت الشاشة، فعلى الموبايل بنشيلها خالص
+  function lazy(x, prop, f, ms) {
+    let a = null; const drop = () => { a?.cancel(); a = null; };
+    return { cancel: drop,
+      play() { if (a) return a.effect.updateTiming({ iterations: Infinity }); a = x.animate(f.map(v => ({ [prop]: prop == 'rotate' ? v + 'deg' : v })), { duration: ms, iterations: Infinity, easing: 'ease-in-out', id: 'job' }); a.onfinish = () => { a = null; }; },
+      pause() { if (!a) return; if (!seen.has(x.closest('.doll'))) return drop(); a.effect.updateTiming({ iterations: Math.ceil((a.currentTime || 0) / ms) || 1 }); } }; }
   let cnt = 0, now = null, last = 0, lastId = '', turn = 0;
   const C = () => K.C(), G = () => K.G(), town = () => K.view() == 'town', dolls = k => [...document.querySelectorAll(`${town() ? '#dolls, #dollsBack' : '#set'}`)].flatMap(h => [...h.querySelectorAll(`.doll[data-k="${k}"]`)]);
   const uniq = a => [...new Set(a)];
@@ -28,11 +34,11 @@ window.Life = K => {
   // كل ما الشارع أو الأوضة يترسموا من جديد
   function dress() {
     stop(); eye.disconnect(); awake.clear(); if (K.calm() || !C()?.jobs) return;
-    for (const d of document.querySelectorAll(town() ? '#dollsFront .doll, #dollsBack .doll' : '#set .doll')) {
-      const k = d.dataset.k, J = C().jobs[k], home = G().pos[k] == C().characters[k].home, j = JOB[home && J ? J[0] : k == 'karim' ? 'still' : 'wait']; d.job = j; d.jobs = [];
-      const go = (sel, prop, [f, ms]) => d.querySelectorAll(sel).forEach(x => { const a = x.animate(f.map(v => ({ [prop]: prop == 'rotate' ? v + 'deg' : v })), { duration: ms, iterations: Infinity, easing: 'ease-in-out', id: 'job' }); a.currentTime = (k.charCodeAt(0) * 97 + k.length * 331) % ms; a.pause(); d.jobs.push(a); });
-      if (j.arm) go('.puppet .arm', 'rotate', j.arm); if (j.head) go('.puppet .head', 'rotate', j.head); if (j.body) go('.puppet', 'translate', j.body);
-      if (j.prop && !d.closest('#dollsBack')) { const p = el(`<span class="held">${PROP[j.prop]}</span>`); d.querySelector('.puppet').append(p); }
+    for (const d of document.querySelectorAll(town() ? isLite() ? '#dollsFront .doll' : '#dollsFront .doll, #dollsBack .doll' : '#set .doll')) {
+      const k = d.dataset.k, J = C().jobs[k], home = G().pos[k] == C().characters[k].home, j = JOB[home && J ? J[0] : k == 'karim' ? 'still' : 'wait']; d.job = j; d.jobs?.forEach(a => a.cancel()); d.jobs = [];
+      const go = (sel, prop, [f, ms]) => d.querySelectorAll(sel).forEach(x => { if (isLite()) return d.jobs.push(lazy(x, prop, f, ms)); const a = x.animate(f.map(v => ({ [prop]: prop == 'rotate' ? v + 'deg' : v })), { duration: ms, iterations: Infinity, easing: 'ease-in-out', id: 'job' }); a.currentTime = (k.charCodeAt(0) * 97 + k.length * 331) % ms; a.pause(); d.jobs.push(a); });
+      if (j.arm) go('.puppet .arm', 'rotate', j.arm); if (j.head) go('.puppet .head', 'rotate', j.head); if (j.body && !(isLite() && d.classList.contains('in'))) go('.puppet', 'translate', j.body);
+      if (j.prop && !d.closest('#dollsBack') && !d.querySelector('.held')) { const p = el(`<span class="held">${PROP[j.prop]}</span>`); d.querySelector('.puppet').append(p); }
       eye.observe(d);
     }
   }

@@ -28,7 +28,7 @@ window.Stalk = K => {
         else if ((idle += dt) > 5) { idle = 0; near = Math.min(.8, near + .15); S.fx('step', { v: .9, rate: .78, low: 1800, pan: pan() }); say('انزل. هو كمان مستني.'); }
         const fl = TOP - Math.floor(pos); if (o.steps[fl] && !told[fl] && pos % 1 > .12) { told[fl] = 1; say(o.steps[fl]); }
         if (pos >= TOP - 1) { pos = TOP - 1; put(); return done(); }
-        if (stops.length && pos >= stops[0]) { stops.shift(); at('warn'); until = t + (soft ? 1500 : 950) + miss * 350; near = Math.min(.8, near + .16); say('هو وقف. سيب الزرار!', 'bad'); txt.textContent = 'سيب الزرار!'; S.fx('flicker'); S.fx('gasp'); if (!soft) buzz(60); }
+        if (stops.length && pos >= stops[0]) { stops.shift(); at('warn'); until = t + (soft ? 1500 : 950) + miss * 350 + (window.perk?.('bread') ? 380 : 0); near = Math.min(.8, near + .16); say('هو وقف. سيب الزرار!', 'bad'); txt.textContent = 'سيب الزرار!'; S.fx('flicker'); S.fx('gasp'); if (!soft) buzz(60); }
       } else if (mode == 'warn') { if (held) pos += dt / 5; if (t > until) { if (held) caught(); else { at('listen'); until = t + (soft ? 1300 : 1900); say('ما تتحركش. بيسمع.', 'bad'); txt.textContent = 'ما تتحركش'; S.fx('taps', { v: .7, n: 3 }); } } }
       else if (mode == 'listen') { if (held) caught(); else if (t > until) { say('كمّل نزول.'); walk(); } }
       put(); requestAnimationFrame(f); }; requestAnimationFrame(f); });

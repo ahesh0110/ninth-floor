@@ -20,7 +20,7 @@
 #app:has(#room:not([hidden])) #watch { left: 9px; top: calc(max(8px, env(safe-area-inset-top)) + 80px); translate: none; transform-origin: 0 0; flex-direction: column; gap: 0; } #app:has(#room:not([hidden])) .watch .case { width: 66px; } #app:has(#room:not([hidden])) .watch .nm { font-size: 18px; margin-top: -3px; }
 #app:has(#room:not([hidden])) #toast { padding-left: 84px; }
 #app:has(#start:not([hidden])) #watch { visibility: hidden; } #watch[hidden] { display: none; }
-.lite .watch .case, .q1 .watch .case, .q1 .watch .sec, .calm .watch * { animation: none; }
+.lite .watch .sec { animation: none; transform: rotate(calc(var(--sc, 0) * 6deg)); } .lite .watch .case, .q1 .watch .case, .q1 .watch .sec, .calm .watch * { animation: none; }
 /* نفس الساعة في التعليم */
 .wk { position: relative; display: grid; place-items: center; min-height: 170px; } .wk .watch { position: static; } .wk .watch .case { width: 138px; } .wk .watch .nm { font-size: 32px; }
 @media (max-width: 350px) { .satch, .lth { width: 64px; } .watch .case { width: 74px; } }
