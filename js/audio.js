@@ -4,7 +4,7 @@
    الأقسام: amb بيئة | fx مؤثرات | voice حوار | music موسيقى */
 window.Sound = (() => {
   let C = null, bus = {}, rev, trev, noise, scene = {}, layers = {}, live = {}, made = null, timers = [], files = {}, bufs = {}, speaking = 0, hush = 1;
-  const set = { on: false, amb: .8, fx: .8, voice: .8, music: .7, soft: false };
+  const BASE = { all: 1, amb: .8, fx: .8, voice: .8, music: .7 }, set = { on: false, ...BASE, soft: false }; // BASE = ١٠٠٪ في الإعدادات
   /* الميكس. الموسيقى تحت المؤثرات بحوالي ١٠ ديسيبل، وبتوطى أكتر لحظة ما صوت مهم يشتغل.
      MIX: علو الموسيقى الأساسي، وFXV: علو المؤثرات الأساسي (شريط الإعدادات بيتضرب فيهم). FILM: الشاشة الأولى والفيلم، مفيش فيهم مؤثرات كتير.
      LV: علو كل صوت بالديسيبل، محسوب من قياس (tools/loud.js) عشان مفيش صوت يطلع أعلى من إخواته. */
@@ -23,7 +23,7 @@ window.Sound = (() => {
   function loud() { try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; return; } if (!/iP(hone|ad|od)/.test(navigator.userAgent)) return; const n = 8000, w = new DataView(new ArrayBuffer(44 + n)); [[0, 0x52494646], [8, 0x57415645], [12, 0x666d7420], [36, 0x64617461]].forEach(([o, v]) => w.setUint32(o, v)); [[4, 36 + n], [16, 16], [24, 8000], [28, 8000], [40, n]].forEach(([o, v]) => w.setUint32(o, v, true)); [[20, 1], [22, 1], [32, 1], [34, 8]].forEach(([o, v]) => w.setUint16(o, v, true)); for (let i = 0; i < n; i++) w.setUint8(44 + i, 128); const a = new Audio(URL.createObjectURL(new Blob([w], { type: 'audio/wav' }))); a.loop = true; a.play().catch(() => {}); loud.a = a; } catch {} }
   function start() {
     if (C) return C.resume().then(() => { if (late && performance.now() - late[2] < 900) fx(late[0], late[1]); late = null; }).catch(() => {}); loud(); C = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: phone ? 'balanced' : 'interactive' });
-    const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; lim.connect(C.destination); // حد أقصى عشان مفيش صوت يوجع
+    const cap = C.createDynamicsCompressor(); cap.threshold.value = -14; cap.ratio.value = 6; cap.connect(C.destination); const lim = bus.all = G(set.all, cap); // حد أقصى عشان مفيش صوت يوجع
     noise = C.createBuffer(1, C.sampleRate * 4, C.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     for (const k of ['amb', 'fx', 'voice', 'music']) bus[k] = G(set[k] * ({ music: MIX, fx: FXV }[k] || 1), k == 'fx' ? warm(lim) : lim); bus.duck = G(1, bus.amb); bus.side = G(1, bus.music); bus.mduck = G(1, bus.side); bus.hold = G(1, bus.mduck); bus.tune = G(1, bus.hold);
     const ir = C.createBuffer(phone ? 1 : 2, C.sampleRate * (phone ? 1.3 : 2.4) | 0, C.sampleRate); for (let c = 0; c < ir.numberOfChannels; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3.2); }
@@ -246,5 +246,7 @@ window.Sound = (() => {
   const back = () => { if (C && set.on && !document.hidden && C.state != 'running') { C.resume().catch(() => {}); loud.a?.play().catch(() => {}); } }; // مكالمة أو قفل شاشة بيوقفوا الصوت: أول لمسة بترجّعه
   document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) { C.suspend(); loud.a?.pause(); } else back(); }); for (const e of ['touchend', 'pointerup', 'click']) document.addEventListener(e, back, { capture: true, passive: true });
   return { FX, say, span, left: () => C ? Math.max(0, left - now()) : 0, idleFx: () => performance.now() - lastFx, get state() { return C?.state; }, get playing() { return lp?.name; }, get next() { return lp ? [lp.next, busyTill, C.currentTime] : null; }, set, start, mix, quiet, fx, toy, TOY, voice, ha, music, tune, LOOPS, hush: () => stopTalk?.(), files: (f, pre = []) => { files = { ...f }; pre.forEach(load); }, load,
-    enable(on) { set.on = on; if (!on) stopTalk?.(); if (on) start(); else C?.suspend(); }, level(k, v) { set[k] = v; if (C && bus[k]) bus[k].gain.setTargetAtTime(v * ({ music: MIX, fx: FXV }[k] || 1), now(), .05); } };
+    enable(on) { set.on = on; if (!on) stopTalk?.(); if (on) start(); else C?.suspend(); }, 
+    // شريط الإعدادات من ٠ لـ ٢٠٠٪: الضعف بيعلّي ١٢ ديسيبل، والنص بيوطّي ١٢
+    pct: k => Math.round(Math.sqrt(set[k] / BASE[k]) * 20) * 5, gain: (k, p) => BASE[k] * (p / 100) ** 2, level(k, v) { set[k] = v; if (C && bus[k]) bus[k].gain.setTargetAtTime(v * ({ music: MIX, fx: FXV }[k] || 1), now(), .05); } };
 })();

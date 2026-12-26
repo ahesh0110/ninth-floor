@@ -128,3 +128,4 @@ h2 { font-size: 26px; } .slip h3, .scr h3, h3 { font-size: calc(22px * var(--ts,
   #start:not(.cover) .deck { grid-area: 3 / 1 / 4 / 3; padding-top: 14px; } .turn[data-turn="-1"] { right: 0; } .turn[data-turn="1"] { left: 0; }
   #start:not(.cover)::before { background: radial-gradient(ellipse 40% 60% at 70% 44%, #ffb84d47, #0000 72%), linear-gradient(#0c0806b0, #0c080666 40%, #0c0806e6), url(../art/stall.webp) center / cover; }
 }
+.set output { width: 3.2em; text-align: start; font: 400 17px/1 var(--sign); } .set input[type=range] { width: 46%; } .vol0 { width: 100%; margin: 4px 0 8px; }
