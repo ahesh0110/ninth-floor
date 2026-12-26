@@ -237,6 +237,6 @@ html:not(.calm) #stalk[data-m="caught"] .him { animation: grab .28s steps(4) 3; 
 .where2 { max-height: 172px; overflow-y: auto; overscroll-behavior: contain; } .where2 > .btn { flex: 1 1 30%; min-height: 44px; padding: 8px 6px; font-size: 14.5px; }
 /* الراجل اللي بيشرب سجاير في شباك العمارة اللي على اليمين (الرسمة في index.html): نفَس كل ١١ ثانية */
 .smoker { position: absolute; z-index: 0; left: calc(var(--u) * 1794.8); top: calc(var(--u) * 1280.7); width: calc(var(--u) * 145.3); pointer-events: none; }
-.smarm { transform-origin: 350px 540px; animation: smarm 11s ease-in-out infinite; } @keyframes smarm { 0%, 22% { transform: none; } 34%, 84% { transform: rotate(-24deg) translate(12px, 14px); } 96%, 100% { transform: none; } }
-.puffs { opacity: 0; animation: puffs 11s ease-out infinite; } @keyframes puffs { 0%, 30% { opacity: 0; transform: translateY(26px); } 40% { opacity: .8; } 66%, 100% { opacity: 0; transform: translateY(-46px); } }
-.calm .smarm, .calm .puffs { animation: none; }
+.smarm { transform-origin: 350px 540px; } .smoker.on .smarm { animation: smarm 11s ease-in-out infinite; } @keyframes smarm { 0%, 22% { transform: none; } 34%, 84% { transform: rotate(-24deg) translate(12px, 14px); } 96%, 100% { transform: none; } }
+.puffs { opacity: 0; } .smoker.on .puffs { animation: puffs 11s ease-out infinite; } @keyframes puffs { 0%, 30% { opacity: 0; transform: translateY(26px); } 40% { opacity: .8; } 66%, 100% { opacity: 0; transform: translateY(-46px); } }
+.calm .smoker .smarm, .calm .smoker .puffs { animation: none; }
