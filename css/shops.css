@@ -23,5 +23,4 @@
 @media (max-height: 620px) { .sh-say { min-height: 58px; padding-block: 7px 9px; } .sh-say p { font-size: 15.5px; } }
 
 /* يافطة «مفتوح» متعلقة على كل محل بيتدخل */
-.opn { position: absolute; right: 5%; top: 40%; rotate: -4deg; padding: calc(var(--u) * 6) calc(var(--u) * 13) calc(var(--u) * 9); font: 400 max(13px, calc(var(--u) * 27))/1.1 var(--sign); color: #1c2733; background: #f6dc4e; box-shadow: 0 0 0 2px #17202a, 0 3px 6px #0009; white-space: nowrap; pointer-events: auto; cursor: pointer; transition: transform .15s; } [data-shop="ahwa"] .opn { right: auto; left: 8%; top: 108%; } [data-shop="kiosk"] .opn { right: auto; left: 22%; top: 44%; } [data-shop]:hover .opn, [data-shop]:focus-visible .opn { transform: scale(1.12) rotate(3deg); background: #fff3a8; }
 @media (min-width: 900px) { #shopv::before { content: ''; position: absolute; inset: -40px; background: var(--pic) center / cover; filter: blur(18px) brightness(.35); } }
