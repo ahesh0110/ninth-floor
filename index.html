@@ -13,12 +13,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500..800&family=Rakkas&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=22">
-<link rel="stylesheet" href="css/ui.css?v=22">
-<link rel="stylesheet" href="css/skin.css?v=22">
-<link rel="stylesheet" href="css/nights.css?v=22">
-<link rel="stylesheet" href="css/dread.css?v=22">
-<link rel="stylesheet" href="css/phone.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/ui.css?v=23">
+<link rel="stylesheet" href="css/skin.css?v=23">
+<link rel="stylesheet" href="css/nights.css?v=23">
+<link rel="stylesheet" href="css/dread.css?v=23">
+<link rel="stylesheet" href="css/phone.css?v=23">
 </head>
 <body>
 <main id="app">
@@ -36,12 +36,12 @@
       <div id="glow" aria-hidden="true"><img class="lights" data-src="art/tower-lights.webp" alt=""><i class="pool" style="--x:190;--w:760"></i><i class="pool" style="--x:-640;--w:1000"></i><i class="pool" style="--x:1040;--w:1100"></i><i class="lamp"></i><i id="cabin"></i><i class="sl town-l1"></i><i class="sl town-l2"></i><i class="sl town-r1"></i><i class="sl town-r2"></i><i class="nl a"></i><i class="nl b"></i><img id="lurker" data-src="art/beast.webp" alt=""></div>
       <div id="dolls"><div id="crowd"></div><button class="cat" data-cat aria-label="قطة العمارة"></button><div id="dollsFront"></div><div id="spots"></div></div>
     </div></div>
-    <header id="hud"></header><div class="zoom" role="group" aria-label="الزوم"><button data-zoom="1" aria-label="قرّب"></button><button data-zoom="-1" aria-label="بعّد"></button></div><nav id="sides" aria-label="الشارع"></nav>
+    <header id="hud"></header><nav id="sides" aria-label="الشارع"></nav>
     <footer id="foot"></footer>
   </section>
   <section id="room" hidden aria-label="الدور">
     <div class="bar"><button id="back">العمارة</button><h2 id="fname"></h2><button class="time"></button></div>
-    <div id="stage"><div id="set"></div><div class="zoom" role="group" aria-label="الزوم"><button data-zoom="1" aria-label="قرّب"></button><button data-zoom="-1" aria-label="بعّد"></button></div></div>
+    <div id="stage"><div id="set"></div></div>
     <div id="panel" aria-live="polite"></div>
   </section>
   <section id="start"></section>
@@ -51,19 +51,20 @@
   <div id="title" aria-hidden="true"></div>
   <div id="turn"><div class="paper curl sheet"><h2>لِف الموبايل</h2><p>العمارة طويلة، وبتتشاف أحسن بالطول.</p><button class="paper btn" onclick="this.closest('#turn').remove()">كمّل بالعرض</button></div></div>
 </main>
-<script src="js/cast.js?v=22"></script>
-<script src="js/logic.js?v=22"></script>
-<script src="js/toys.js?v=22"></script>
-<script src="js/ink.js?v=22"></script>
-<script src="js/audio.js?v=22"></script>
-<script src="cases/ninth.js?v=22"></script>
-<script src="cases/soon.js?v=22"></script>
-<script src="js/film.js?v=22"></script><script src="js/stalk.js?v=22"></script><script src="js/nights.js?v=22"></script>
-<script src="js/dread.js?v=22"></script>
-<script src="js/life.js?v=22"></script>
-<script src="js/learn.js?v=22"></script>
-<script src="js/zoom.js?v=22"></script>
-<script src="js/game.js?v=22"></script>
+<script src="js/cast.js?v=23"></script>
+<script src="js/logic.js?v=23"></script>
+<script src="js/toys.js?v=23"></script>
+<script src="js/ink.js?v=23"></script>
+<script src="js/audio.js?v=23"></script>
+<script src="cases/ninth.js?v=23"></script>
+<script src="cases/soon.js?v=23"></script>
+<script src="js/film.js?v=23"></script><script src="js/stalk.js?v=23"></script><script src="js/nights.js?v=23"></script>
+<script src="js/dread.js?v=23"></script>
+<script src="js/life.js?v=23"></script>
+<script src="js/learn.js?v=23"></script>
+<script src="js/zoom.js?v=23"></script>
+<script src="js/birds.js?v=23"></script>
+<script src="js/game.js?v=23"></script>
 <script>addEventListener('load', () => navigator.serviceWorker?.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

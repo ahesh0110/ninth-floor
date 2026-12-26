@@ -12,9 +12,10 @@
     ...Object.entries(C.floors).flatMap(([f, x]) => (x.items || []).map(i => ({ ...i, kind: 'item', floor: +f }))),
     ...(C.peeks || []).map(p => ({ ...p, kind: 'peek' })),
     ...C.links.map(l => ({ ...l, kind: 'link', need: [l.a, l.b, ...(l.need || [])] })),
+    ...(C.self?.asks || []).map(m => ({ id: m.id, ch: m.ch, need: m.after, lines: m.lines, pick: { q: m.q, o: m.o }, kind: 'self' })),
     ...Object.entries(C.puzzles).map(([id, p]) => ({ id, ...p, kind: 'puzzle' })),
     ...(C.theory ? [{ id: 'theory', kind: 'theory', ch: C.theory.ch, need: C.theory.need, gives: C.theory.gives }] : [])];
-  const fire = (a, F) => { F.add(a.id); (a.gives || []).forEach(g => F.add(g)); (a.ask || []).forEach?.(q => (q.gives || []).forEach(g => F.add(g))); if (a.pick && !a.pick.o.some(o => F.has(o.set))) F.add(a.pick.o[0].set); };
+  const fire = (a, F) => { F.add(a.id); (a.gives || []).forEach(g => F.add(g)); (a.ask || []).forEach?.(q => (q.gives || []).forEach(g => F.add(g))); if (a.pick && !a.pick.o.some(o => F.has(o.set))) { F.add(a.pick.o[0].set); (a.pick.o[0].gives || []).forEach(g => F.add(g)); } };
   const here = (C, k, ch, F) => C.characters[k] && (C.characters[k].from || 1) <= ch && (!F || ok(C.characters[k].need, F));
   const can = (C, a, F, ch) => (a.ch || 1) <= ch && ok(a.need, F) && (!a.who || here(C, a.who, ch, F)) && (!a.with || here(C, a.with, ch, F));
   // يلعب كل المتاح لحد فصل معيّن. بيستخدمه الفحص ووضع الكاتب
@@ -32,7 +33,7 @@
   const line = (C, s) => { const c = s.match(/^\[لو ([^\]]+)\]\s*/); if (c) return { ...line(C, s.slice(c[0].length)), iff: c[1].trim().split(/\s+/) }; let m = s.match(/^\[صوت:\s*(.+?)\]$/); if (m) return { cue: CUES[m[1]], raw: m[1] }; m = s.match(/^([^:(«]{1,24}?)\s*(?:\(([^)]*)\))?\s*:\s*([\s\S]+)$/); if (!m) return { who: 'narrator', text: s };
     const n = m[1].trim(), k = n == 'الراوي' ? 'narrator' : n == 'أنت' ? 'you' : Object.keys(C.characters).find(k => [C.characters[k].short, C.characters[k].name].includes(n)); return { who: k, name: n, ...tags(m[2]), text: m[3].trim() }; };
   // اختيارات بتسيب علامة: ردود اللاعب (pick) والصفحة اللي بتتقطع
-  const picks = C => [...(C.omens || []).filter(o => o.folk).flatMap(o => Object.entries(o.folk).map(([k, x]) => ({ t: 'mask', set: 'hurt_' + k, who: k, id: o.id, mem: x.mem }))), ...C.scenes.filter(s => s.pick).flatMap(s => s.pick.o.map(o => ({ ...o, who: s.who, id: s.id }))), ...(C.omens || []).flatMap(o => (o.o || []).map(x => ({ ...x, id: o.id })))];
+  const picks = C => [...(C.self?.asks || []).flatMap(m => m.o.map(o => ({ ...o, id: m.id }))), ...(C.omens || []).filter(o => o.folk).flatMap(o => Object.entries(o.folk).map(([k, x]) => ({ t: 'mask', set: 'hurt_' + k, who: k, id: o.id, mem: x.mem }))), ...C.scenes.filter(s => s.pick).flatMap(s => s.pick.o.map(o => ({ ...o, who: s.who, id: s.id }))), ...(C.omens || []).flatMap(o => (o.o || []).map(x => ({ ...x, id: o.id })))];
   const api = { expand, goal, picks, small, words, plain, ok, actions, fire, can, here, solve, line, MOODS, CUES };
   if (typeof module != 'undefined') module.exports = api; else root.Logic = api;
 })(this);

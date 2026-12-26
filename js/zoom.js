@@ -1,10 +1,10 @@
-/* الزوم: صباعين في أي مكان، أو زرارين + و −. في الشارع بيكبّر العمارة نفسها، وجوه الأوضة بيكبّر المشهد وتقدر تسحبه بصباع واحد.
+/* الزوم: صباعين في أي مكان (أو Ctrl وبكرة الماوس على الكمبيوتر). بيتشرح في التعليم، ومن غير زراير على الشاشة. في الشارع بيكبّر العمارة نفسها، وجوه الأوضة بيكبّر المشهد وتقدر تسحبه بصباع واحد.
    وقت الحركة بنكبّر الصورة بس (خفيف على الموبايل)، ولما تسيب بنعيد الرسم بالمقاس الجديد عشان يفضل واضح */
 window.Zoom = K => {
   const { town, scroll, world, stage, set } = K, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mid = t => [(t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2], gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
   let z = 1, rz = 1, tx = 0, ty = 0, p = null, pan = null, moving = 0;
   const min = () => clamp(K.fit() / K.base(), .3, 1), max = () => Math.max(1.6, Math.min(2.2, 1.05 / K.base()));
-  const marks = () => { for (const [host, v, a, b] of [[town, z, min(), max()], [stage, rz, 1, 2.6]]) { const q = host.querySelector(':scope > .zoom'); if (!q) continue; q.querySelector('[data-zoom="1"]').disabled = v >= b - .01; q.querySelector('[data-zoom="-1"]').disabled = v <= a + .01; } town.classList.toggle('far', far()); };
+  const marks = () => { town.classList.toggle('far', far()); };
   const far = () => z < .8 && z * K.base() < .42;
   /* الشارع */
   const at = (sx, sy) => { const u = K.U(); return [(scroll.scrollLeft + sx - world.clientWidth / 2) / u + 500, (scroll.scrollTop + sy - K.top()) / u]; };
@@ -18,7 +18,7 @@ window.Zoom = K => {
   function room(nz, sx, sy, smooth, from = [rz, tx, ty], fx = sx, fy = sy) { const [r, ox, oy] = base(); sx ??= fx = r.left + r.width / 2; sy ??= fy = r.top + r.height * .45; const x = (fx - ox - from[1]) / from[0], y = (fy - oy - from[2]) / from[0]; rz = clamp(nz, 1, 2.6); tx = sx - ox - x * rz; ty = sy - oy - y * rz; put(smooth); }
   const inTown = () => K.view() == 'town', step = d => { if (K.locked()) return; inTown() ? glide(d > 0 ? Math.max(z * 1.35, far() ? 1 : 0) : z / 1.35 < min() * 1.15 ? min() : z / 1.35) : room(rz * (d > 0 ? 1.35 : 1 / 1.35), null, null, true); };
   for (const host of [scroll, stage]) {
-    host.addEventListener('touchstart', e => { if (K.locked() || moving) return; if (e.touches.length == 2) { K.drop(); pan = null; const m = mid(e.touches); p = { g: gap(e.touches), m, last: m, k: 1, w: inTown() && at(...m), from: [rz, tx, ty] }; if (p.w) { world.style.willChange = 'transform'; } } else if (e.touches.length == 1 && host == stage && rz > 1 && !e.target.closest('.doll, .zoom, .lifts')) pan = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx, ty }; }, { passive: true });
+    host.addEventListener('touchstart', e => { if (K.locked() || moving) return; if (e.touches.length == 2) { K.drop(); pan = null; const m = mid(e.touches); p = { g: gap(e.touches), m, last: m, k: 1, w: inTown() && at(...m), from: [rz, tx, ty] }; if (p.w) { world.style.willChange = 'transform'; } } else if (e.touches.length == 1 && host == stage && rz > 1 && !e.target.closest('.doll, .lifts')) pan = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx, ty }; }, { passive: true });
     host.addEventListener('touchmove', e => { if (p && e.touches.length > 1) { if (e.cancelable) e.preventDefault(); p.last = mid(e.touches); const k = gap(e.touches) / p.g; if (p.w) { p.k = clamp(k, min() / z * .94, max() / z * 1.04); if (!p.q) p.q = requestAnimationFrame(() => { if (p?.w) { p.q = 0; preview(p.k, ...p.last, ...p.m); } }); } else room(p.from[0] * k, ...p.last, false, p.from, ...p.m); }
       else if (pan) { const dx = e.touches[0].clientX - pan.x, dy = e.touches[0].clientY - pan.y; if (!pan.on && Math.hypot(dx, dy) < 8) return; pan.on = 1; if (e.cancelable) e.preventDefault(); tx = pan.tx + dx; ty = pan.ty + dy; put(); } }, { passive: false });
     for (const n of ['touchend', 'touchcancel']) host.addEventListener(n, e => { pan = null; if (p && e.touches.length < 2) { const q = p; p = null; cancelAnimationFrame(q.q); if (q.w) commit(z * q.k, q.w, ...q.last); K.eat(); } }, { passive: true });
@@ -27,7 +27,7 @@ window.Zoom = K => {
   let tz = null; document.addEventListener('touchstart', e => { tz = e.touches.length == 2 && e.target.closest?.('#dlg, #veil, #foot, #panel') ? { g: gap(e.touches), v: K.text() } : null; }, { passive: true });
   document.addEventListener('touchmove', e => { if (tz && e.touches.length == 2) { if (e.cancelable) e.preventDefault(); K.text(clamp(Math.round(tz.v * gap(e.touches) / tz.g * 20) / 20, .9, 1.4)); } }, { passive: false }); document.addEventListener('touchend', () => { if (tz) { tz = null; K.eat(); K.text(K.text(), 1); } }, { passive: true });
   document.addEventListener('gesturestart', e => e.preventDefault()); // سفاري: من غير زوم الصفحة نفسها، عشان الزراير ما تهربش برّه الشاشة
-  document.addEventListener('click', e => { const b = e.target.closest?.('[data-zoom]'); if (b) step(+b.dataset.zoom); });
+  let rolled = 0; addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); const d = e.deltaY < 0 ? 1 : -1, t = performance.now(); if (t - rolled < 120) return; rolled = t; if (e.target.closest?.('#dlg, #veil, #foot, #panel')) K.text(clamp(Math.round((K.text() + d * .05) * 20) / 20, .9, 1.4), 1); else step(d); }, { passive: false });
   // العمارة كلها باينة وصغيرة: أول دوسة بتقرّبك من المكان بدل ما تفتح حاجة بالغلط
   scroll.addEventListener('click', e => { if (!far() || K.locked() || K.picking() || !e.detail) return; e.stopPropagation(); e.preventDefault(); const w = at(e.clientX, e.clientY), nz = 1; moving = 0; const sx = e.clientX, sy = e.clientY; glide(nz, sx, sy); }, true);
   addEventListener('resize', () => { z = clamp(z, min(), max()); marks(); });

@@ -2,7 +2,8 @@
    مشهد = { need?: [...], set: 'street' أو اسم رسمة الأوضة, night, nine, warm, cam: [[س، ص، تقريب]، [س، ص، تقريب]، ثواني],
             cast: { sami: [س، ص، طول، 'smile', { art, dim, hold: 'صورة اللي في إيده' }] }, props: [['lift', 'd'], ['note', 'n1', س، ص، 'كلام']],
             say: ['الراوي: ...', 'سامي (مبسوط): ...'], act: [[رقم السطر، تأخير بالثواني، مين، بيعمل إيه، ...]] }
-   بيعمل إيه: go س ص ثواني | face وش | move حركة | dim شفافية ثواني | say صوت | cam س ص تقريب ثواني | fx صوت | cls كلاس | uncls كلاس */
+   بيعمل إيه: go س ص ثواني | face وش | move حركة | dim شفافية ثواني | say صوت | cam س ص تقريب ثواني | fx صوت | cls كلاس | uncls كلاس
+   و[رقم السطر، تأخير، 'flock'] بيعدّي سرب حمام في السما */
 window.Film = K => {
   const { el, esc, S, L, doll, face, pose, emote, world } = K, wait = ms => new Promise(r => setTimeout(r, ms)), rnd = (a, b) => a + Math.random() * (b - a);
   let root, view, cam, sub, vw, vh, fs, B, cur, stop, next, timers = [], scene, N = 0;
@@ -33,7 +34,7 @@ window.Film = K => {
     cam.append(host); cur = sh.cam[0]; shoot(cur, 0); await Promise.race([Promise.all([...host.querySelectorAll('.fset > img')].map(i => i.decode().catch(() => {}))), wait(2500)]);
   }
   function run([, , who, verb, ...a]) {
-    if (who == 'cam') return shoot([verb, a[0], a[1]], a[2] ?? 3); if (who == 'fx') return S.fx(verb, a[0]); if (who == 'set') return scene.host.classList[a[0] ? 'remove' : 'add'](...verb.split(' ')); if (who == 'night') return scene.host.style.setProperty('--nt', verb); if (who == 'dark') return view.style.setProperty('--dusk', verb);
+    if (who == 'cam') return shoot([verb, a[0], a[1]], a[2] ?? 3); if (who == 'fx') return S.fx(verb, a[0]); if (who == 'flock') return K.flock(view); if (who == 'set') return scene.host.classList[a[0] ? 'remove' : 'add'](...verb.split(' ')); if (who == 'night') return scene.host.style.setProperty('--nt', verb); if (who == 'dark') return view.style.setProperty('--dusk', verb);
     const d = scene.a[who] || scene.p[who]; if (!d) return;
     if (verb == 'go') { const [x, y, s = 2] = a; d.style.transition = `left ${s}s linear, top ${s}s linear, opacity .6s`; if (x != null) d.style.setProperty('--x', x); if (y != null) d.style.setProperty('--y', y); const p = d.querySelector('.puppet'); if (p && !K.calm()) p.animate([0, 1, 0, -1, 0].map((r, i) => ({ transform: `translateY(${i % 2 ? -1.6 : 0}%) rotate(${r * 3}deg)` })), { duration: 560, iterations: Math.max(1, Math.round(s / .56)) }); }
     if (verb == 'face') { face(d, a[0]); d.dataset.rest = a[0]; } if (verb == 'move') pose(d, a[0]); if (verb == 'dim') { d.style.transition = `opacity ${a[1] ?? 1.5}s`; d.style.opacity = a[0]; } if (verb == 'cls') d.classList.add(a[0]); if (verb == 'uncls') d.classList.remove(a[0]);
