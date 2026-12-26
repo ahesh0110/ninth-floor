@@ -9,7 +9,7 @@
     for (const [at, t] of Object.entries(C.talks || {})) for (const [k, a] of Object.entries(t.a)) { const o = Array.isArray(a) ? { lines: a } : a, q = t.q[C.characters[k].f ? 1 : 0]; C.scenes.push({ ...o, id: `t_${at}_${k}`, who: k, at, topic: 1, ch: Math.max(o.ch || 1, C.places[at].ch || 1), need: [...(o.need || []), '!theory'], card: q, cast: [...new Set([t.host, ...o.lines.map(who)])].filter(x => C.characters[x] && x != k), lines: ['أنت: ' + q, ...o.lines] }); } return C; };
   const actions = C => [ // كل فعل ممكن اللاعب يعمله
     ...C.scenes.map(s => ({ ...s, kind: 'scene' })),
-    ...Object.entries(C.floors).flatMap(([f, x]) => (x.items || []).map(i => ({ ...i, kind: 'item', floor: +f }))),
+    ...Object.entries(C.floors).flatMap(([f, x]) => [...(x.items || []), ...(x.inner?.items || []).map(i => ({ ...i, need: [...x.inner.need, ...(i.need || [])] }))].map(i => ({ ...i, kind: 'item', floor: +f }))),
     ...(C.peeks || []).map(p => ({ ...p, kind: 'peek' })),
     ...C.links.map(l => ({ ...l, kind: 'link', need: [l.a, l.b, ...(l.need || [])] })),
     ...(C.self?.asks || []).map(m => ({ id: m.id, ch: m.ch, need: m.after, lines: m.lines, pick: { q: m.q, o: m.o }, kind: 'self' })),
