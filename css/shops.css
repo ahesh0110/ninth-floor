@@ -24,3 +24,13 @@
 
 /* يافطة «مفتوح» متعلقة على كل محل بيتدخل */
 @media (min-width: 900px) { #shopv::before { content: ''; position: absolute; inset: -40px; background: var(--pic) center / cover; filter: blur(18px) brightness(.35); } }
+
+/* الفصال والنوتة والطلبات وصفحات ٧٩ */
+.sh-act { flex-wrap: wrap; } .sh-act > .btn { flex: 1 1 40%; } .sh-act > .page79 { flex: 1 1 100%; } .sh-act:has(> [data-trick]) > .btn { flex: 1 1 28%; padding-inline: 6px; }
+.sh-lv { position: absolute; z-index: 3; top: calc(max(10px, env(safe-area-inset-top)) + 54px); right: 16px; font: 400 18px/1 var(--sign); color: #f3f1d6; text-shadow: 0 2px 0 #10161d, 0 0 5px #10161d, 0 0 5px #10161d; }
+.sh-goods .cut b { background: #98273f; color: #f3f1d6; }
+.page79 { position: relative; background: repeating-linear-gradient(#0000 0 27px, #2f669040 27px 28px) 0 8px, #ded9b0; color: #22324a; padding: 13px 18px 14px; clip-path: polygon(0 4px, 16% 0, 38% 5px, 61% 1px, 83% 5px, 100% 0, 99% 50%, 100% 98%, 78% 100%, 52% 97%, 27% 100%, 0 97%); } .page79 p { margin: 0; font: 700 calc(19px * var(--ts, 1))/28px 'Aref Ruqaa', var(--sign); } .page79 b { font-size: 26px; color: #98273f; } .page79 s { display: inline-block; vertical-align: middle; width: 54px; height: 15px; margin: 0 7px; background: linear-gradient(94deg, #22324a00, #22324a66 20%, #22324a2e 55%, #22324a59 80%, #22324a00); clip-path: polygon(0 40%, 30% 0, 100% 20%, 92% 80%, 40% 100%, 6% 80%); } .page79 .row { margin-top: 10px; }
+.olds { display: flex; gap: 8px; justify-content: center; margin: 8px 0 12px; } .olds > * { flex: 0 1 58px; height: 66px; border: 0; display: grid; place-items: center; background: repeating-linear-gradient(#0000 0 15px, #2f669040 15px 16px), #ded9b0; color: #22324a; font: 700 32px/1 'Aref Ruqaa', var(--sign); clip-path: polygon(0 5%, 30% 0, 62% 6%, 100% 1%, 96% 48%, 100% 97%, 66% 100%, 34% 94%, 3% 100%, 5% 52%); } .olds > :nth-child(even) { rotate: 4deg; } .olds > :nth-child(odd) { rotate: -3deg; } .olds .no { opacity: .35; filter: grayscale(1); } .olds [disabled] { opacity: .3; }
+.slots { display: flex; gap: 10px; justify-content: center; margin: 12px 0 20px; } .slots b { width: 52px; height: 56px; border-bottom: 3px solid #22324a; text-align: center; font: 700 38px/54px 'Aref Ruqaa', var(--sign); color: #98273f; } .slots.bad { animation: slotno .4s; } @keyframes slotno { 25%, 75% { translate: 7px 0; } 50% { translate: -7px 0; } }
+.carry { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; } .carry i { flex: none; width: 58px; aspect-ratio: 1; background: url(../art/parcel.webp) 0 0 / 300% 100%; } .carry p { margin: 0; font-weight: 600; }
+#purse.run::after { content: ''; width: 34px; height: 34px; background: url(../art/parcel.webp) 0 0 / 300% 100%; }

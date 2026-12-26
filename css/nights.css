@@ -43,6 +43,6 @@ html:not(.calm) #night.knk .edoor, html:not(.calm) #night.knk .lid { animation: 
 #night[data-k="eye"] .nctl .btn:last-child:nth-child(odd) { grid-column: 1 / -1; } #night[data-k="torch"] .nroom { z-index: 0; } #night[data-k="torch"] .beam { z-index: 1; }
 #night[data-k="eye"] { background: #13151a; } @media (min-aspect-ratio: 1/1) { .lid { transition: transform .5s cubic-bezier(.5, 0, .3, 1), opacity .35s .15s; } #night.look .lid { opacity: 0; } }
 /* تلميح التليفون: زرار صغير زي «تلميح؟» اللي تحت الأهداف */
-.ncap .nudge { pointer-events: auto; border: 0; font: 700 calc(16px * var(--ts, 1))/1.4 var(--read); min-height: 44px; padding: 8px 18px; animation: none; cursor: pointer; } #night[data-k="phone"] .ncap.how > p { background: #e4d27b; color: #1a1f26; font-weight: 700; font-size: calc(16px * var(--ts, 1)); border-radius: 9px; padding: 8px 16px; }
+.ncap .nudge { pointer-events: auto; border: 0; background: none; font-size: calc(22px * var(--ts, 1)); min-height: 48px; padding: 13px 24px 10px; margin: 0; justify-self: center; animation: none; cursor: pointer; } #night[data-k="phone"] .ncap.how > p { background: repeating-linear-gradient(#0000 0 25px, #2f669040 25px 26px) 0 6px, #f0f1d8; color: #22324a; font: 700 calc(19px * var(--ts, 1))/1.5 'Aref Ruqaa', var(--sign); padding: 11px 20px 13px; rotate: -.8deg; clip-path: polygon(0 5px, 14% 1px, 33% 5px, 52% 0, 74% 4px, 100% 1px, 99% 52%, 100% 95%, 84% 100%, 66% calc(100% - 4px), 47% 100%, 27% calc(100% - 5px), 9% 100%, .5% 95%); }
 
 .lite .hall .nroom { transition: none; }
