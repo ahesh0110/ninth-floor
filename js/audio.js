@@ -6,9 +6,9 @@ window.Sound = (() => {
   let C = null, bus = {}, rev, trev, noise, scene = {}, layers = {}, live = {}, made = null, timers = [], files = {}, bufs = {}, speaking = 0, hush = 1;
   const set = { on: false, amb: .8, fx: .8, voice: .8, music: .7, soft: false };
   /* الميكس. الموسيقى تحت المؤثرات بحوالي ١٠ ديسيبل، وبتوطى أكتر لحظة ما صوت مهم يشتغل.
-     MIX: علو الموسيقى الأساسي (شريط الإعدادات بيتضرب فيه). FILM: الشاشة الأولى والفيلم، مفيش فيهم مؤثرات كتير.
+     MIX: علو الموسيقى الأساسي، وFXV: علو المؤثرات الأساسي (شريط الإعدادات بيتضرب فيهم). FILM: الشاشة الأولى والفيلم، مفيش فيهم مؤثرات كتير.
      LV: علو كل صوت بالديسيبل، محسوب من قياس (tools/loud.js) عشان مفيش صوت يطلع أعلى من إخواته. */
-  const MIX = .34, FILM = { menu: 2, film: 2.2 }, UI = new Set(['tick', 'open', 'page', 'drag', 'drop', 'back', 'pencil', 'envelope', 'shiver', 'drawer', 'thud', 'clue', 'stamp']);
+  const MIX = .26, FXV = .76, FILM = { menu: 2, film: 2.2 }, UI = new Set(['tick', 'open', 'page', 'drag', 'drop', 'back', 'pencil', 'envelope', 'shiver', 'drawer', 'thud', 'clue', 'stamp']);
   const LV = { drawer: -5.2, dreadhit: 0.6, thud: 1.9, shiver: 18, rotor: 18, pick: 8.4, switch: 8.2, dial: 4.9, ringing: 4.9, busy: 4.9, tick: 4.9, open: 3.6, page: 6.3, drag: 5.9, drop: 3.3, back: 4.9, clue: -1.6, pencil: 11.6, stamp: -3, envelope: 10.1, key: 2.9, bell: -1.8, motor: -1.9, door: -3.6, creak: 1.7, knock: -5.1, flicker: 5.3, rise: 1.7, taps: 3.7, zagh: 10.1, pigeon: 8.2, flock: 9.1, chain: 2.4, heart: -1.8, train: -2.2, scream: -3.5, wood: 6.7, slam: -1.4, steps: 6.3, breath: 1.6, gasp: 2.2, whisper: 1.4, moan: -1.6, growl: 0.7, step: 10.8, ding: 3.5, buzz: 7.6, boo: -2.9, 'toy/piano': -4.6, 'toy/oud': -3, 'toy/clock': -3, 'toy/crystal': 9.5, 'toy/dishes': 9.4, 'toy/pots': 3.6, 'toy/jar': 1.5, 'toy/bucket': 0.7, 'toy/tea': 11.7, 'toy/books': 10.7, 'toy/paper': 10.6, 'toy/tapes': 15.8, 'toy/deck': 15.9, 'toy/gram': 18, 'toy/tv': 7.4, 'toy/sew': 18, 'toy/fridge': -4.6, 'toy/stove': 5.9, 'toy/beads': 18, 'toy/poof': 10.8, 'toy/wood': -1.4, 'toy/chair': 0.6, 'toy/plant': 18, 'toy/cloth': 15, 'toy/lamp': 15.5, 'toy/mail': 10.1, 'toy/gate': -0.6, 'toy/grille': 13.2, 'toy/spark': 4.3, 'toy/meter': 18, 'toy/dish': -6.1, 'toy/pigeons': 10.1, 'toy/songb': -0.9, 'toy/songc': -0.7, 'toy/cat': 5.6, 'toy/domino': 16.1, 'toy/dice': 16.6, 'toy/bubble': 9.4 };
   const now = () => C.currentTime, rnd = (a, b) => a + Math.random() * (b - a);
   const G = (v, to) => { const g = C.createGain(); g.gain.value = v; g.connect(to); return g; };
@@ -25,9 +25,9 @@ window.Sound = (() => {
     if (C) return C.resume().then(() => { if (late && performance.now() - late[2] < 900) fx(late[0], late[1]); late = null; }).catch(() => {}); loud(); C = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: phone ? 'balanced' : 'interactive' });
     const lim = C.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; lim.connect(C.destination); // حد أقصى عشان مفيش صوت يوجع
     noise = C.createBuffer(1, C.sampleRate * 4, C.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    for (const k of ['amb', 'fx', 'voice', 'music']) bus[k] = G(set[k] * (k == 'music' ? MIX : 1), k == 'fx' ? warm(lim) : lim); bus.duck = G(1, bus.amb); bus.side = G(1, bus.music); bus.mduck = G(1, bus.side); bus.hold = G(1, bus.mduck); bus.tune = G(1, bus.hold);
+    for (const k of ['amb', 'fx', 'voice', 'music']) bus[k] = G(set[k] * ({ music: MIX, fx: FXV }[k] || 1), k == 'fx' ? warm(lim) : lim); bus.duck = G(1, bus.amb); bus.side = G(1, bus.music); bus.mduck = G(1, bus.side); bus.hold = G(1, bus.mduck); bus.tune = G(1, bus.hold);
     const ir = C.createBuffer(phone ? 1 : 2, C.sampleRate * (phone ? 1.3 : 2.4) | 0, C.sampleRate); for (let c = 0; c < ir.numberOfChannels; c++) { const x = ir.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / x.length, 3.2); }
-    rev = C.createConvolver(); rev.buffer = ir; rev.connect(G(.5, warm(lim))); trev = () => { const v = C.createConvolver(); v.buffer = ir; v.connect(G(.5, bus.tune)); trev = () => v; return v; }; // صدى الخلفية المتولّدة لوحده، عشان يسكت معاها
+    rev = C.createConvolver(); rev.buffer = ir; rev.connect(G(.5 * FXV, warm(lim))); trev = () => { const v = C.createConvolver(); v.buffer = ir; v.connect(G(.5, bus.tune)); trev = () => v; return v; }; // صدى الخلفية المتولّدة لوحده، عشان يسكت معاها
     build(); stock(); mix(scene, .1); const w = want; want = null; if (w) tune(...w);
   }
   /* ── ١ و٢: البيئة وبصمة كل مكان. كل طبقة بتتولد لما دورها ييجي وبتتقفل لما تسكت، عشان الموبايل ما يتعبش ── */
@@ -246,5 +246,5 @@ window.Sound = (() => {
   const back = () => { if (C && set.on && !document.hidden && C.state != 'running') { C.resume().catch(() => {}); loud.a?.play().catch(() => {}); } }; // مكالمة أو قفل شاشة بيوقفوا الصوت: أول لمسة بترجّعه
   document.addEventListener('visibilitychange', () => { if (!C) return; if (document.hidden) { C.suspend(); loud.a?.pause(); } else back(); }); for (const e of ['touchend', 'pointerup', 'click']) document.addEventListener(e, back, { capture: true, passive: true });
   return { FX, say, span, left: () => C ? Math.max(0, left - now()) : 0, idleFx: () => performance.now() - lastFx, get state() { return C?.state; }, get playing() { return lp?.name; }, get next() { return lp ? [lp.next, busyTill, C.currentTime] : null; }, set, start, mix, quiet, fx, toy, TOY, voice, ha, music, tune, LOOPS, hush: () => stopTalk?.(), files: (f, pre = []) => { files = { ...f }; pre.forEach(load); }, load,
-    enable(on) { set.on = on; if (!on) stopTalk?.(); if (on) start(); else C?.suspend(); }, level(k, v) { set[k] = v; if (C && bus[k]) bus[k].gain.setTargetAtTime(v * (k == 'music' ? MIX : 1), now(), .05); } };
+    enable(on) { set.on = on; if (!on) stopTalk?.(); if (on) start(); else C?.suspend(); }, level(k, v) { set[k] = v; if (C && bus[k]) bus[k].gain.setTargetAtTime(v * ({ music: MIX, fx: FXV }[k] || 1), now(), .05); } };
 })();
