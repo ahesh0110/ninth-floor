@@ -3,9 +3,10 @@
 window.Lift = (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, INK = '#1b1210', GOLD = '#d99038', PAGE = '#e8d7b5';
   // اللي لعب قبل كده بيدخل أسرع، من غير وقفة الدور التاسع
-  let back = false; try { back = !!JSON.parse(localStorage['paper-archive-3'] || '{}').learned; } catch {}
+  let back = false, set = {}; try { const d = JSON.parse(localStorage['paper-archive-3'] || '{}'); back = !!d.learned; set = d.set || {}; } catch {}
   // الصور اللي لازم تكون جاهزة قبل ما الباب يفتح: العمارة والرف
   const ART = ['title', 'tower-wall', 'tower-front', 'tower-roof', 'tower-ninth', 'tower-lights', 'sky', 'moon', 'stars', 'clouds', 'city', 'city-lights', 'street-l', 'street-r', 'ground', 'stall', 'paper', 'leaf', 'novel-ninth'];
+  const sharp = (set.q || set.qa || (matchMedia('(pointer: coarse)').matches ? 2 : 3)) == 3; // جهاز قوي: الرسومات الأوضح (art/hd)
   const SPEED = 3.4, MAX = 14000; // أدوار في الثانية، وأقصى انتظار لو النت واقف
 
   /* ─── أدوات القص ─── */
@@ -43,35 +44,57 @@ window.Lift = (() => {
 #lift .sill{position:absolute;inset:auto 0 0;height:13vh;background:linear-gradient(#0007,#000c),${wood} 50% 0/110px 308px;border-top:8px solid #1b1210;display:grid;place-items:center}
 #lift .hand{transform-origin:160px 164px}#lift .scr{opacity:0;transition:opacity .25s}#lift.nine .scr{opacity:1}
 #lift p{margin:0;padding:3px 24px 5px;background:${PAGE};color:#49362f;border:3px solid ${INK};box-shadow:-3px 5px 0 #0007;rotate:-1.2deg;clip-path:polygon(0 6%,30% 0,64% 5%,100% 0,99% 92%,60% 100%,28% 95%,1% 100%);font:400 20px/1.6 Rakkas,serif;opacity:0;transition:opacity .3s}#lift.font p{opacity:1}
+#lift button{display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 14px;cursor:pointer}#lift button:focus-visible{outline:3px dashed ${GOLD};outline-offset:2px}#lift button svg{width:clamp(46px,8.5vh,66px);filter:drop-shadow(-3px 5px 0 #0008)}
+#lift:not(.go) .arr{animation:larr 1.5s ease-in-out infinite}@keyframes larr{50%{fill:#ffe2a0;transform:translateY(-3px)}}#lift.go .arr{fill:#ffd36a}#lift.go button svg{transform:scale(.94)}
 #lift .light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 66% 58% at 50% 34%,#ffc56a2e,#0000 62%),radial-gradient(ellipse 88% 78% at 50% 48%,#0000 48%,#060304d9)}
 #lift .dark{position:absolute;inset:0;background:#040305;opacity:0;pointer-events:none}
 #lift .eyes{animation:lblink 1.1s steps(1) .25s both}@keyframes lblink{0%{opacity:0}18%{opacity:1}62%{opacity:0}70%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#lift .arr{animation:none!important}}
 @media (max-width:520px){#lift .gt{background-size:60px 128px}}`;
   const box = document.createElement('div'); box.id = 'lift'; box.setAttribute('role', 'status'); box.setAttribute('aria-label', 'اللعبة بتحمّل');
-  box.innerHTML = `<style>${css}</style><div class="cab"><div class="open"><div class="fl"></div><div class="fl"></div><i class="gt"></i><i class="gt r"></i></div><i class="wall l"></i><i class="wall r"></i><div class="top">${dial}</div><div class="sill"><p>طالع بيك</p></div></div><i class="light"></i><i class="dark"></i>`;
+  box.innerHTML = `<style>${css}</style><div class="cab"><div class="open"><div class="fl"></div><div class="fl"></div><i class="gt"></i><i class="gt r"></i></div><i class="wall l"></i><i class="wall r"></i><div class="top">${dial}</div><div class="sill"><button type="button"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#7a4d1c" stroke="#1b1210" stroke-width="4"/><circle cx="32" cy="32" r="21" fill="#d99038" stroke="#5c3812" stroke-width="3"/><path class="arr" d="M32 20L44 40H20Z" fill="#49362f" stroke="#1b1210" stroke-width="2.500" stroke-linejoin="round"/><path d="M17 24A18 18 0 0 1 30 14" fill="none" stroke="#ffe2a0" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg><p>دوس واطلع</p></button></div></div><i class="light"></i><i class="dark"></i>`;
   document.body.prepend(box); const $ = s => box.querySelector(s), fls = box.querySelectorAll('.fl'), hand = $('.hand'), cab = $('.cab'), dark = $('.dark');
 
   /* ─── التحميل ─── */
-  let got = 0, ready = null, ended = false, rush = false; const total = ART.length + 2, one = () => got++, t0 = performance.now();
-  for (const n of ART) { const i = new Image(); i.onload = i.onerror = one; i.src = `art/${n}.webp`; }
+  let got = 0, ready = null, ended = false, rush = false; const total = ART.length + 2, one = () => got++; let t0 = performance.now();
+  for (const n of ART) { const i = new Image(); i.onload = i.onerror = one; i.src = `art/${sharp && /^(tower|street|city$)/.test(n) ? 'hd/' : ''}${n}.webp`; }
   const fonts = () => document.fonts?.load ? Promise.all(['400 20px Rakkas', '700 18px Amiri'].map(f => document.fonts.load(f, 'طالع'))).catch(() => {}) : Promise.resolve();
   addEventListener('DOMContentLoaded', () => { one(); fonts().then(() => { box.classList.add('font'); one(); }); setTimeout(() => box.classList.add('font'), 4000); });
-  box.addEventListener('click', e => { e.stopPropagation(); rush = true; });
+
+  /* ─── الصوت: موتور واطي بيعلى وبيهدى مع السرعة، وتكّة خفيفة مع كل دور ───
+     المتصفحات بتمنع أي صوت قبل أول لمسة، فأول لمسة هي زرار الأسانسير، والتحميل شغال من قبلها. LOUD: علو الشاشة دي كلها */
+  const LOUD = .5, tape = {}; let ctx = null, out, eng, far;
+  try { if (set.on !== false) ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: matchMedia('(pointer: coarse)').matches ? 'balanced' : 'interactive' }); } catch {}
+  if (ctx) { const G = (v, to) => { const g = ctx.createGain(); g.gain.value = v; g.connect(to); return g; }; out = G(LOUD * (set.all ?? 1) * (set.fx ?? .8) / .8, ctx.destination); far = ctx.createBiquadFilter(); far.type = 'lowpass'; far.frequency.value = 1500; far.connect(out); eng = G(0, far);
+    for (const n of ['motor', 'ding', 'switch', 'liftdoor']) fetch(`audio/${n}.mp3`).then(r => r.arrayBuffer()).then(b => ctx.decodeAudioData(b)).then(b => { tape[n] = b; if (n == 'motor' && gone) engine(); }).catch(() => {}); }
+  // حتة من تسجيل الموتور، آخرها بيدوب في أولها عشان ما يتسمعش قطع
+  function engine() { if (!ctx || !tape.motor || eng.src || ended) return; const b = tape.motor, R = b.sampleRate, X = R * .5 | 0, A = R * 1.4 | 0, N = Math.min(R * 3.2 | 0, b.length - A - X), o = ctx.createBuffer(1, N, R), i = b.getChannelData(0), d = o.getChannelData(0); for (let k = 0; k < N; k++) { const f = k < X ? k / X : 1; d[k] = i[A + k] * Math.sqrt(f) + (k < X ? i[A + N + k] * Math.sqrt(1 - f) : 0); }
+    const n = eng.src = ctx.createBufferSource(); n.buffer = o; n.loop = true; n.connect(eng); n.start(); }
+  const note = (n, v, rate = 1, dur) => { if (!ctx || !tape[n]) return; const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime; s.buffer = tape[n]; s.playbackRate.value = rate; g.gain.value = v; if (dur) { g.gain.setValueAtTime(v, t + dur * .6); g.gain.linearRampToValueAtTime(0, t + dur); } s.connect(g); g.connect(far); s.start(); if (dur) s.stop(t + dur); };
+  const hum = (k, sec = .18) => { if (!eng?.src) return; eng.gain.setTargetAtTime(.42 * k, ctx.currentTime, sec); eng.src.playbackRate.setTargetAtTime(.72 + .28 * k, ctx.currentTime, sec); };
+  const mute = () => out && (out.gain.value = document.hidden ? 0 : LOUD * (set.all ?? 1) * (set.fx ?? .8) / .8); document.addEventListener('visibilitychange', mute);
+
+  let gone = 0; const gates = box.querySelectorAll('.gt'), AJAR = 'scaleX(.09)';
+  function go() { if (gone) return; gone = t0 = last = performance.now(); box.classList.add('go'); $('p').textContent = 'طالع بيك'; try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} ctx?.resume().catch(() => {}); note('switch', .5); setTimeout(() => note('liftdoor', .3, 1.1, 1.1), 90); engine(); for (const g of gates) g.animate([{ transform: AJAR }, { transform: 'none' }], { duration: calm ? 1 : 520, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'forwards' }); setTimeout(() => requestAnimationFrame(n => { last = n; step(n); }), calm ? 0 : 480); }
+  for (const g of gates) g.style.transform = AJAR;
+  box.addEventListener('click', e => { e.stopPropagation(); if (!gone) go(); else if (performance.now() - gone > 700) rush = true; });
+  // الصوت مقفول، أو مسموح من غير لمسة: مفيش داعي نستنى
+  if (!ctx) setTimeout(go, 500); else if (ctx.state == 'running') setTimeout(go, 700); else ctx.onstatechange = () => { if (ctx.state == 'running') setTimeout(go, 400); };
 
   /* ─── الحركة ─── */
   let p = 0, v = 0, last = t0, slow = false; const shown = [0, 0];
   const draw = q => { const n = Math.floor(q), f = q - n; [n + 1, n + 2].forEach((k, i) => { const e = fls[k % 2]; if (k > 9) return; if (shown[k % 2] != k) { shown[k % 2] = k; e.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${landing(k)}</svg>`; } e.style.transform = `translateY(${((f - i) * 100).toFixed(2)}%)`; }); hand.style.transform = `rotate(${(90 - ang(q)).toFixed(2)}deg)`; };
   const wait = ms => new Promise(r => setTimeout(r, rush ? Math.min(ms, 60) : ms));
   const blink = (on, ms) => dark.animate(on.map(o => ({ opacity: o })), { duration: ms, easing: 'steps(1, end)' });
-  const ride = to => new Promise(r => { const a = p, t = performance.now(), d = rush ? 120 : 620, go = n => { const k = Math.min(1, (n - t) / d); draw(p = a + (to - a) * (1 - (1 - k) ** 3)); k < 1 ? requestAnimationFrame(go) : r(); }; requestAnimationFrame(go); });
-  async function finish() { if (ended) return; ended = true;
-    if (!calm && !back) { await wait(260); blink([0, .85, .1, .9, .2, 0], 420); await wait(300); $('p').textContent = 'هو فيه تاسع؟'; box.classList.add('nine'); await ride(8); await wait(820); }
-    const ease = 'cubic-bezier(.5,.05,.3,1)', D = calm ? 1 : 700; for (const g of box.querySelectorAll('.gt')) g.animate([{ transform: 'none' }, { transform: 'scaleX(.09)' }], { duration: D, easing: ease, fill: 'forwards' });
+  const ride = to => new Promise(r => { const a = p, t = performance.now(), d = rush ? 120 : 620, go = n => { const k = Math.min(1, (n - t) / d); draw(p = a + (to - a) * (1 - (1 - k) ** 3)); hum(.55 * (1 - k), .08); k < 1 ? requestAnimationFrame(go) : r(); }; requestAnimationFrame(go); });
+  async function finish() { if (ended) return; ended = true; hum(0, .16); if (back || calm) note('ding', .3);
+    if (!calm && !back) { await wait(260); note('ding', .28); await wait(420); blink([0, .85, .1, .9, .2, 0], 420); await wait(300); $('p').textContent = 'هو فيه تاسع؟'; box.classList.add('nine'); await ride(8); note('ding', .3, .62); await wait(820); }
+    const ease = 'cubic-bezier(.5,.05,.3,1)', D = calm ? 1 : 700; note('liftdoor', .34, 1, 2.2); for (const g of gates) g.animate([{ transform: 'none' }, { transform: AJAR }], { duration: D, easing: ease, fill: 'forwards' });
     dark.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm ? 200 : 520, delay: calm ? 0 : 420, easing: 'ease-in', fill: 'forwards' }); if (!calm) cab.animate([{ transform: 'none' }, { transform: 'scale(2.6)' }], { duration: 940, delay: 120, easing: 'cubic-bezier(.6,0,.9,.6)', fill: 'forwards' });
-    await new Promise(r => setTimeout(r, calm ? 220 : 980)); ready(); cab.remove(); $('.light').remove(); box.style.pointerEvents = 'none'; box.style.background = 'none'; const a = dark.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 200 : 900, easing: 'ease-out', fill: 'forwards' }); a.onfinish = () => box.remove(); setTimeout(() => box.remove(), 1300); }
-  function step(n) { if (ended) return; const dt = Math.min(.05, (n - last) / 1000); last = n; const late = n - t0 > MAX, to = late ? 7 : got / total * 7, want = Math.min(back ? SPEED * 2 : SPEED, Math.max(0, to - p) * 5); v += (want - v) * Math.min(1, dt * 7); p = Math.min(7, p + (rush ? 4 : 1) * v * dt);
+    await new Promise(r => setTimeout(r, calm ? 220 : 980)); ready(); cab.remove(); $('.light').remove(); box.style.pointerEvents = 'none'; box.style.background = 'none'; const a = dark.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 200 : 900, easing: 'ease-out', fill: 'forwards' }); a.onfinish = () => box.remove(); try { eng?.src?.stop(); } catch {} document.removeEventListener('visibilitychange', mute); if (ctx) ctx.onstatechange = null; setTimeout(() => box.remove(), 1300); }
+  function step(n) { if (ended) return; const dt = Math.min(.05, (n - last) / 1000); last = n; const late = n - t0 > MAX, to = late ? 7 : got / total * 7, want = Math.min(back ? SPEED * 2 : SPEED, Math.max(0, to - p) * 5); v += (want - v) * Math.min(1, dt * 7); const was = p | 0; p = Math.min(7, p + (rush ? 4 : 1) * v * dt); hum(Math.min(1, .25 + v / SPEED) * (n - t0 > 7000 ? .5 : 1)); if ((p | 0) > was) note('switch', .16, .8);
     if (to >= 7 && p > 6.985) p = 7; draw(p); if (!calm) cab.style.transform = v > .4 ? `translateY(${(Math.sin(n / 38) * .7).toFixed(2)}px)` : ''; if (!slow && n - t0 > 9000 && p < 6) { slow = true; $('p').textContent = 'الأسانسير تقيل شوية'; }
     if (p >= 7 && ready) return void finish(); requestAnimationFrame(step); }
-  draw(0); requestAnimationFrame(step);
-  return { back, open: f => { ready = f; }, get on() { return box.isConnected; } };
+  draw(0);
+  return { back, ctx, open: f => { ready = f; }, get on() { return box.isConnected; } };
 })();
