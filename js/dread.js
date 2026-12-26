@@ -7,7 +7,7 @@ window.Dread = K => {
   function gone(e, d, fx) { if (cur != e) return; cur = null; removeEventListener('pointerdown', e.tap, true); S.fx(fx); if (!K.soft()) buzz(35); e.classList.add('bye'); setTimeout(() => e.remove(), 700); say(d); }
   // بعد ما الدور يتفتح
   async function room(n) {
-    const d = next('mail', d => d.floor == n && K.ok(d.after)) || next('corner', d => d.floor == n && K.ok(d.after)); if (!d || cur) return; await wait(d.kind == 'mail' ? 1500 : 60); if (K.view() != n || K.busy()) return;
+    const d = next('mail', d => d.floor == n && K.ok(d.after)) || next('corner', d => d.floor == n && K.ok(d.after)); if (next('behind', () => 1)) new Image().src = 'art/beast-face.webp'; if (!d || cur) return; const im = new Image(); im.src = d.kind == 'mail' ? 'art/mail-hand.webp' : 'art/beast.webp'; await im.decode().catch(() => {}); await wait(d.kind == 'mail' ? 1500 : 60); if (K.view() != n || K.busy()) return;
     K.F().add(d.id); K.save(); const [x, y, h] = d.at, box = $('#set'), css = `left:${x / 10}%;top:${y / 14}%;height:${h / 14}%`;
     const e = cur = d.kind == 'mail' ? el(`<div class="dr-mail" style="${css}"><img src="art/mail-hand.webp" alt=""></div>`) : el(`<img class="dr-man ${d.near ? 'near' : ''} ${d.back ? 'back' : ''}" src="art/beast.webp" alt="" style="${css}">`);
     box.append(e); if (d.kind == 'mail') { S.fx('mail'); setTimeout(() => cur == e && S.fx('taps', { v: .5, n: 3 }), 2100); } else S.fx('breath', { v: .4, d: 3 });
