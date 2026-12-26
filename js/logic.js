@@ -26,7 +26,7 @@
   const line = (C, s) => { const c = s.match(/^\[لو ([^\]]+)\]\s*/); if (c) return { ...line(C, s.slice(c[0].length)), iff: c[1].trim().split(/\s+/) }; let m = s.match(/^\[صوت:\s*(.+?)\]$/); if (m) return { cue: CUES[m[1]], raw: m[1] }; m = s.match(/^([^:(«]{1,24}?)\s*(?:\(([^)]*)\))?\s*:\s*([\s\S]+)$/); if (!m) return { who: 'narrator', text: s };
     const n = m[1].trim(), k = n == 'الراوي' ? 'narrator' : n == 'أنت' ? 'you' : Object.keys(C.characters).find(k => [C.characters[k].short, C.characters[k].name].includes(n)); return { who: k, name: n, ...tags(m[2]), text: m[3].trim() }; };
   // اختيارات بتسيب علامة: ردود اللاعب (pick) والصفحة اللي بتتقطع
-  const picks = C => [...C.scenes.filter(s => s.pick).flatMap(s => s.pick.o.map(o => ({ ...o, who: s.who, id: s.id }))), ...(C.omens || []).flatMap(o => (o.o || []).map(x => ({ ...x, id: o.id })))];
+  const picks = C => [...(C.omens || []).filter(o => o.folk).flatMap(o => Object.entries(o.folk).map(([k, x]) => ({ t: 'mask', set: 'hurt_' + k, who: k, id: o.id, mem: x.mem }))), ...C.scenes.filter(s => s.pick).flatMap(s => s.pick.o.map(o => ({ ...o, who: s.who, id: s.id }))), ...(C.omens || []).flatMap(o => (o.o || []).map(x => ({ ...x, id: o.id })))];
   const api = { picks, small, words, plain, ok, actions, fire, can, here, solve, line, MOODS, CUES };
   if (typeof module != 'undefined') module.exports = api; else root.Logic = api;
 })(this);

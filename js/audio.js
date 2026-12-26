@@ -89,11 +89,15 @@ window.Sound = (() => {
   const quiet = (v, sec = 1.5) => { hush = v; if (C) bus.tune.gain.setTargetAtTime(v, now(), sec / 3); if (C) for (const k in layers) lay(k, sec / 3); };
 
   /* ── ٣ و٥: ورق وخشب ومعدن، وأصوات الرعب ── */
+  const tone425 = a => { for (const [at, d] of a) { const t = now() + at, g = G(0, bus.fx); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .02); g.gain.setValueAtTime(.05, t + d - .03); g.gain.linearRampToValueAtTime(0, t + d); osc('sine', 425, g, t, d + .05); osc('triangle', 850, G(.22, g), t, d + .05); } };
   const paper = (v, d, f, t = now()) => { const g = env(bus.fx, t, .012, v, d), b = filt('bandpass', f, .8, g); b.frequency.linearRampToValueAtTime(f * rnd(.6, 1.6), t + d); nz(b, t, d + .1); };
   var FX = {
     drawer: () => { const t = now(), g = env(bus.fx, t, .1, .5, .5), f = filt('bandpass', 240, 1.2, g); f.frequency.linearRampToValueAtTime(420, t + .5); nz(f, t, .7); for (let i = 0; i < 7; i++) nz(filt('bandpass', 700, 4, env(bus.fx, t + .06 + i * .06, .002, .16, .03)), t + .06 + i * .06, .06); const o = osc('sine', 88, env(bus.fx, t + .56, .003, .8, .2), t + .56, .4); o.frequency.exponentialRampToValueAtTime(48, t + .74); for (let i = 0; i < 3; i++) paper(.22, .14, 1900 + i * 500, t + .3 + i * .1); },
     dreadhit: () => { const t = now(); for (const f of [55, 58.3, 82]) osc('sawtooth', f, filt('lowpass', 420, 1, env(bus.fx, t, .02, .2, 2.2)), t, 2.6); },
     thud: () => { const t = now(), o = osc('sine', 120, env(bus.fx, t, .002, .34, .16), t, .3); o.frequency.exponentialRampToValueAtTime(52, t + .12); }, shiver: () => { for (let i = 0; i < 3; i++) paper(.05, .04, 3600, now() + i * .05); },
+    // التليفون الأرضي: تكة القرص، والحرارة، والجرس في السماعة، ومشغول
+    rotor: () => { const t = now(); nz(filt('bandpass', 2300, 5, env(bus.fx, t, .001, .28, .025)), t, .04); osc('square', 190, env(bus.fx, t, .001, .035, .02), t, .03); }, pick: () => { paper(.3, .08, 1500); paper(.2, .05, 3200, now() + .07); }, switch: () => { paper(.4, .04, 3000); },
+    dial: () => tone425([[0, .9]]), ringing: () => tone425([[0, .8], [1.25, .8]]), busy: () => tone425([[0, .3], [.55, .3], [1.1, .3]]),
     tick: () => paper(.12, .05, 2600), open: () => { paper(.4, .32, 1500); paper(.25, .2, 3200, now() + .14); }, page: () => paper(.26, .24, 2700), drag: () => paper(.2, .3, 1900),
     drop: () => { const t = now(); osc('sine', 150, env(bus.fx, t, .003, .4, .09), t, .2); paper(.16, .07, 1300); }, back: () => paper(.1, .22, 1500),
     clue: () => { const t = now(); osc('triangle', 880, env(bus.fx, t, .002, .16, .25), t, .4); osc('triangle', 1318, env(bus.fx, t + .09, .002, .15, .5), t + .09, .7); nz(filt('bandpass', 1900, 3, env(bus.fx, t, .002, .3, .04)), t, .1); },
