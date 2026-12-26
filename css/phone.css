@@ -8,7 +8,7 @@ html, body, #app, dialog, #veil { touch-action: pan-x pan-y; } html { -webkit-te
 .lite #glow { mix-blend-mode: normal; opacity: calc(var(--nt, .4) * .82); }
 .lite .city.cl img, .lite .gz { filter: none; } .lite .stars, .lite .clouds, .lite .bag, .lite .cat { animation: none; } .lite .bag { display: none; }
 .lite #dolls .puppet, .lite #dollsBack .puppet, .lite #dollsBack .arm, .lite #dollsBack .head { animation: none; } .lite #dolls .talking .puppet { animation: speak .5s ease-in-out infinite alternate; } .lite .shade { filter: brightness(0); opacity: .3; }
-.lite .item::after { filter: none; box-shadow: none; } .lite #start h1 img, .lite .leaf { filter: none; }
+.lite .item::after { filter: none; box-shadow: none; } .lite #start h1 img, .lite .leaf::before { filter: none; }
 
 /* ── شاشة ضيقة ── */
 @media (max-width: 600px) and (orientation: portrait) {
@@ -40,7 +40,7 @@ html, body, #app, dialog, #veil { touch-action: pan-x pan-y; } html { -webkit-te
 .gq input { position: absolute; right: 9px; top: 13px; width: 18px; height: 18px; margin: 0; accent-color: #16171b; } .gq b { display: block; font-size: 16.5px; } .gq small { display: block; font-size: 13px; line-height: 1.4; color: #353b43; }
 /* ١: جهاز ضعيف */
 .q1 .shade, .q1 .smoker, .q1 .haze, .q1 .motes { display: none; }
-.q1 :is(.paper, .leaf, .mug, .emo, .gab), .q1 .item::after { filter: none; } .q1 :is(.stars, .clouds, .bag, .leaf, .puppet) { animation: none; } .q1 #stage::before { display: none; }
+.q1 :is(.paper, .mug, .emo, .gab), .q1 .leaf::before, .q1 .item::after { filter: none; } .q1 :is(.stars, .clouds, .bag, .leaf, .puppet) { animation: none; } .q1 #stage::before { display: none; }
 /* ٣: جهاز قوي */
 .haze, .motes { display: none; }
 .q3 .haze { display: block; position: absolute; inset: calc(var(--top) + var(--u) * 1180) -30% 0; z-index: 1; pointer-events: none; opacity: calc(.25 + var(--nt, .4) * .6); background: radial-gradient(ellipse 34% 26% at 22% 74%, #a9bcc433, #0000 72%), radial-gradient(ellipse 40% 22% at 58% 84%, #c3c1a230, #0000 72%), radial-gradient(ellipse 30% 30% at 86% 66%, #8fa6b330, #0000 72%); animation: haze 46s ease-in-out infinite alternate; } @keyframes haze { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
