@@ -20,7 +20,7 @@ window.Film = K => {
     note: (x, y, t, r = rnd(-9, 9)) => el(`<div class="p-note" style="--x:${x};--y:${y};--r:${r}deg">${esc(t)}</div>`),
     img: (x, y, src, w) => el(`<img class="p-img" src="art/${src}.webp" alt="" style="--x:${x};--y:${y};--w:${w}">`),
     paper: (n = 26) => { const d = el('<div class="p-fall"></div>'); for (let i = 0; i < n; i++) d.append(el(`<i style="left:${rnd(0, 100)}%;animation-delay:${rnd(-4, 1.5)}s;animation-duration:${rnd(3.4, 6)}s;--c:${['#dcdec3', '#e4d27b', '#547568', '#e3e4d5'][i % 4]}"></i>`)); return d; },
-    eyes: (x, y, h) => el(`<img class="p-img p-dark" src="art/beast.webp" alt="" style="--x:${x};--y:${y};--h:${h}">`),
+    eyes: (x, y, h) => Beast.make({ cls: 'p-img p-dark', css: `--x:${x};--y:${y};--h:${h}`, act: 'corner', sfx: S }),
   };
 
   async function build(sh) {

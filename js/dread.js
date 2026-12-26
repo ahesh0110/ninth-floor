@@ -7,17 +7,17 @@ window.Dread = K => {
   function gone(e, d, fx) { if (cur != e) return; cur = null; removeEventListener('pointerdown', e.tap, true); S.fx(fx); if (!K.soft()) buzz(35); e.classList.add('bye'); setTimeout(() => e.remove(), 700); say(d); }
   // بعد ما الدور يتفتح
   async function room(n) {
-    const d = next('mail', d => d.floor == n && K.ok(d.after)) || next('corner', d => d.floor == n && K.ok(d.after)); if (next('behind', () => 1)) new Image().src = 'art/beast-face.webp'; if (!d || cur) return; const im = new Image(); im.src = d.kind == 'mail' ? 'art/mail-hand.webp' : 'art/beast.webp'; await im.decode().catch(() => {}); await wait(d.kind == 'mail' ? 1500 : 60); if (K.view() != n || K.busy()) return;
+    const d = next('mail', d => d.floor == n && K.ok(d.after)) || next('corner', d => d.floor == n && K.ok(d.after)); if (next('behind', () => 1)) Beast.load(); if (!d || cur) return; await Beast.load(); await wait(d.kind == 'mail' ? 1500 : 60); if (K.view() != n || K.busy()) return;
     K.F().add(d.id); K.save(); const [x, y, h] = d.at, box = $('#set'), css = `left:${x / 10}%;top:${y / 14}%;height:${h / 14}%`;
-    const e = cur = d.kind == 'mail' ? el(`<div class="dr-mail" style="${css}"><img src="art/mail-hand.webp" alt=""></div>`) : el(`<img class="dr-man ${d.near ? 'near' : ''} ${d.back ? 'back' : ''}" src="art/beast.webp" alt="" style="${css}">`);
-    box.append(e); if (d.kind == 'mail') { S.fx('mail'); setTimeout(() => cur == e && S.fx('taps', { v: .5, n: 3 }), 2100); } else S.fx('breath', { v: .4, d: 3 });
+    const mail = d.kind == 'mail', e = cur = Beast.make({ cls: mail ? 'dr-mail' : `dr-man ${d.near ? 'near' : ''}`, css, act: mail ? 'slot' : d.near ? 'beside' : 'corner', sharp: mail ? .5 : 1, sfx: S });
+    box.append(e); if (d.kind == 'mail') { S.fx('mail'); } else S.fx('breath', { v: .4, d: 3 });
     const t0 = performance.now(); e.tap = () => { if (performance.now() - t0 > 900) gone(e, d, d.kind == 'mail' ? 'mail' : 'shiver'); }; addEventListener('pointerdown', e.tap, true);
     await wait(d.kind == 'mail' ? 7000 : 6500); if (e.isConnected) gone(e, d, d.kind == 'mail' ? 'mail' : 'shiver'); else if (cur == e) { cur = null; removeEventListener('pointerdown', e.tap, true); }
   }
   // وسط الكلام: السطر اللي فيه جملة at في المشهد scene. بيرجّع دالة تشيله مع الدوسة اللي بعدها
   function line(id, text, doll, town) {
     const d = doll && next('behind', d => d.scene == id && text.includes(d.at)); if (!d) return; K.F().add(d.id); K.save();
-    const v = k => +doll.style.getPropertyValue(k), h = v('--h'), e = town ? el('<div class="dr-face town"><img src="art/beast-face.webp" alt=""></div>') : el(`<div class="dr-face" style="left:${(v('--x') + h * .2) / 10}%;top:${(v('--y') - h * .86) / 14}%;height:${h * .42 / 14}%"><img src="art/beast-face.webp" alt=""></div>`);
+    const v = k => +doll.style.getPropertyValue(k), h = v('--h'), e = Beast.make({ cls: 'dr-face' + (town ? ' town' : ''), css: town ? '' : `left:${(v('--x') + h * .16) / 10}%;top:${(v('--y') - h * 1.32) / 14}%;height:${h * 1.32 / 14}%`, act: 'behind', sfx: S });
     doll.before(e); setTimeout(() => e.isConnected && S.fx('breath', { v: .5, d: 3 }), 1800); return () => { e.classList.add('bye'); setTimeout(() => e.remove(), 250); };
   }
   // النوتة: سطر مكتوب بخط تاني. لو اتلمس، الحبر يسيح

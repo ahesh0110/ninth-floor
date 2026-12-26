@@ -40,7 +40,7 @@ section { position: absolute; inset: 0; } img { display: block; pointer-events: 
 #glow i { position: absolute; border-radius: 50%; } .lamp { left: calc(var(--u) * 416); top: calc(var(--u) * 1540); width: calc(var(--u) * 280); height: calc(var(--u) * 280); background: radial-gradient(#ffcf7a, #e4d27b55 35%, transparent 68%); }
 #cabin { left: calc(var(--u) * 640); top: calc(var(--u) * 1640); width: calc(var(--u) * 230); height: calc(var(--u) * 230); background: radial-gradient(#ffe2a0cc, #e4d27b44 40%, transparent 68%); opacity: 0; }
 .nl { width: calc(var(--u) * 190); height: calc(var(--u) * 190); top: calc(var(--u) * 368); background: radial-gradient(#ffcf7a, #e4d27b55 40%, transparent 70%); opacity: 0; transition: opacity 1s; } .nl.a { left: calc(var(--u) * 158); } .nl.b { left: calc(var(--u) * 650); } .lit .nl { opacity: .8; }
-#lurker { position: absolute; left: calc(var(--u) * 798); top: calc(var(--u) * 122); height: calc(var(--u) * 220); opacity: 0; } #glow:has(#lurker.on) { mix-blend-mode: normal; } #lurker.on { opacity: 1; }
+#lurker { position: absolute; left: calc(var(--u) * 798); top: calc(var(--u) * 122); height: calc(var(--u) * 220); opacity: 0; } #lurker .bst { height: 100%; } #glow:has(#lurker.on) { mix-blend-mode: normal; } #lurker.on { opacity: 1; }
 .blink .lamp, .blink .lights { animation: blink .7s steps(1) 1; } @keyframes blink { 0%, 30%, 62% { opacity: 0; } 12%, 44%, 100% { opacity: 1; } }
 
 /* الشخصيات الورق */

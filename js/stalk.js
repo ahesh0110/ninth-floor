@@ -4,8 +4,8 @@ window.Stalk = K => {
   const { el, esc, wait, S, AR, buzz } = K, TOP = 8;
   async function play(o, pay) {
     const soft = S.set.soft, calm = K.calm(), pan = () => Math.random() * 1.2 - .6;
-    const root = el(`<section id="stalk" aria-label="السلم في الضلمة"><div class="strip">${Array.from({ length: TOP }, (_, i) => `<div class="fl"><img src="art/landing-1.webp" alt=""><img src="art/landing-2.webp" alt=""><b>${AR(TOP - i)}</b></div>`).join('')}</div><img class="him" src="art/beast.webp" alt=""><div class="gloom"></div><div class="cap" aria-live="polite"></div><div class="ctl"></div></section>`);
-    const q = s => root.querySelector(s), strip = q('.strip'), him = q('.him'), cap = q('.cap'), ctl = q('.ctl'); document.querySelector('#app').append(root);
+    const root = el(`<section id="stalk" aria-label="السلم في الضلمة"><div class="strip">${Array.from({ length: TOP }, (_, i) => `<div class="fl"><img src="art/landing-1.webp" alt=""><img src="art/landing-2.webp" alt=""><b>${AR(TOP - i)}</b></div>`).join('')}</div><div class="gloom"></div><div class="cap" aria-live="polite"></div><div class="ctl"></div></section>`);
+    root.querySelector('.strip').after(Beast.make({ cls: 'him', act: 'walk', sfx: S })); const q = s => root.querySelector(s), strip = q('.strip'), him = q('.him'), cap = q('.cap'), ctl = q('.ctl'); document.querySelector('#app').append(root);
     const say = (t, cls = '') => { cap.className = 'cap ' + cls; cap.innerHTML = t ? `<p>${esc(t)}</p>` : ''; };
     const read = t => new Promise(r => { say(t); ctl.innerHTML = '<button class="paper btn pri">كمّل</button>'; setTimeout(() => ctl.firstChild.onclick = e => { e.stopPropagation(); S.fx('tick'); r(); }, 250); });
     let pos = 0, held = false, mode = 'talk', until = 0, last = 0, stepAt = 0, heartAt = 0, idle = 0, miss = 0, told = {}, stops = (soft ? [1.1, 3.4, 5.5] : [.8, 2.2, 3.1, 4.5, 5.7]), done, near = 0;
