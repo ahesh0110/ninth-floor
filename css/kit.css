@@ -1,0 +1,28 @@
+/* الجراب الجلد وساعة الجيب والترس */
+#hud .gear { width: 48px; min-height: 48px; padding: 0 0 5px; justify-content: center; } #hud .gear .i { width: 23px; height: 23px; }
+.satch { position: relative; width: 74px; display: grid; justify-items: center; background: none; border: 0; rotate: 1.5deg; transform-origin: 50% 4px; transition: rotate .18s; } .satch:active { rotate: -4deg; }
+.lth { width: 74px; aspect-ratio: 420 / 380; background: url(../art/satchel.webp) 0 0 / 200% 100%; } .satch:active .lth, .satch.fed .lth, .satch:hover .lth { background-position: 100% 0; }
+.satch span { font: 400 15.5px/1.1 var(--sign); color: #f2f1dc; background: #2a130b; padding: 1px 9px 4px; margin-top: -6px; clip-path: polygon(3% 8%, 98% 0, 100% 88%, 0 100%); }
+.satch .n { position: absolute; top: 22px; left: -5px; display: grid; place-items: center; min-width: 23px; height: 23px; border-radius: 50%; font: 700 14px/1 var(--read); font-style: normal; color: #fff; background: #a82a47; box-shadow: 0 0 0 2.5px var(--pen); }
+.satch.fed { animation: fed .9s; } @keyframes fed { 15% { rotate: -9deg; scale: 1.14; } 40% { rotate: 7deg; } 65% { rotate: -4deg; scale: 1.05; } }
+.bar .satch { width: 62px; margin-block: -2px -22px; } .bar .satch .lth { width: 62px; } .bar { z-index: 9; }
+
+/* الساعة: معلقة فوق في الشارع، وتحت الجراب جوه الشقق */
+.watch { position: absolute; background: none; border: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+#watch { z-index: 25; top: max(3px, env(safe-area-inset-top)); left: 50%; translate: -50% 0; transform-origin: 50% 0; transition: scale .38s cubic-bezier(.3, 1.5, .5, 1); }
+.watch .case { display: block; width: 84px; aspect-ratio: 400 / 480; background: url(../art/pocket.webp) center / 100% 100%; transform-origin: 50% 8%; animation: sway 7s ease-in-out infinite alternate; } @keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+.watch svg { width: 100%; height: 100%; display: block; overflow: visible; } .watch path { transform-origin: 200px 290px; }
+.watch .mnt, .watch .hr { fill: #1d3350; stroke: #0e1826; stroke-width: 2; transition: transform 1.5s cubic-bezier(.4, 0, .2, 1); } .watch .mnt { transform: rotate(var(--m, 0deg)); } .watch .hr { transform: rotate(var(--h, 0deg)); } .watch.jerk :is(.mnt, .hr) { transition: transform .15s cubic-bezier(.3, 2.4, .6, 1); }
+.watch circle { fill: #1d3350; } .watch .dot { fill: #e9dc9a; } .watch .slice { fill: #a82a47; fill-opacity: .72; opacity: 0; transition: opacity .7s; } .watch .shine { fill: #fff; opacity: .5; }
+.watch .sec { fill: none; stroke: #a82a47; stroke-width: 3.5; stroke-linecap: round; transform-origin: 200px 368px; animation: secs 60s steps(60) infinite; } @keyframes secs { to { transform: rotate(360deg); } }
+.watch .nm { font: 400 21px/1 'Aref Ruqaa', var(--sign); color: #22324a; background: #e6e8c7; padding: 5px 11px 9px; rotate: -5deg; clip-path: polygon(0 50%, 9% 4%, 100% 0, 98% 100%, 9% 96%); transition: color 1.2s; } .watch .nm[hidden] { display: none; }
+#watch.swell { scale: 1.75; z-index: 66; }
+#app:has(#room:not([hidden])) #watch { left: 9px; top: calc(max(8px, env(safe-area-inset-top)) + 80px); translate: none; transform-origin: 0 0; flex-direction: column; gap: 0; } #app:has(#room:not([hidden])) .watch .case { width: 66px; } #app:has(#room:not([hidden])) .watch .nm { font-size: 18px; margin-top: -3px; }
+#app:has(#room:not([hidden])) #toast { padding-left: 84px; }
+#app:has(#start:not([hidden])) #watch { visibility: hidden; } #watch[hidden] { display: none; }
+.lite .watch .case, .q1 .watch .case, .q1 .watch .sec, .calm .watch * { animation: none; }
+/* نفس الساعة في التعليم */
+.wk { position: relative; display: grid; place-items: center; min-height: 170px; } .wk .watch { position: static; } .wk .watch .case { width: 138px; } .wk .watch .nm { font-size: 32px; }
+@media (max-width: 350px) { .satch, .lth { width: 64px; } .watch .case { width: 74px; } }
+/* الرسالة تنزل تحت الساعة في الشارع */
+#app:has(#room[hidden]) #toast { top: 112px; } #app:has(#room[hidden]):has(#watch.swell) #toast { top: 182px; }
