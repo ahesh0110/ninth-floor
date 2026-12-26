@@ -1,6 +1,6 @@
 /* الفيلم: مشاهد متحركة جوه اللعبة بنفس العرايس والأماكن. المشاهد نفسها مكتوبة في ملف القضية (endings.*.film).
    مشهد = { need?: [...], set: 'street' أو اسم رسمة الأوضة, night, nine, warm, cam: [[س، ص، تقريب]، [س، ص، تقريب]، ثواني],
-            cast: { sami: [س، ص، طول، 'smile', { art, dim }] }, props: [['lift', 'd'], ['note', 'n1', س، ص، 'كلام'], ['dish', 'k', س، ص]],
+            cast: { sami: [س، ص، طول، 'smile', { art, dim, hold: 'صورة اللي في إيده' }] }, props: [['lift', 'd'], ['note', 'n1', س، ص، 'كلام']],
             say: ['الراوي: ...', 'سامي (مبسوط): ...'], act: [[رقم السطر، تأخير بالثواني، مين، بيعمل إيه، ...]] }
    بيعمل إيه: go س ص ثواني | face وش | move حركة | dim شفافية ثواني | say صوت | cam س ص تقريب ثواني | fx صوت | cls كلاس | uncls كلاس */
 window.Film = K => {
@@ -17,7 +17,6 @@ window.Film = K => {
   const PROP = {
     lift: () => { const im = 'url(art/entry-2.webp), url(art/entry-1.webp)', h = s => `<i class="gate ${s}"><b style="background-image:${im}"></b></i>`; return el(`<div class="p-lift"><u></u>${h('a')}${h('b')}</div>`); },
     note: (x, y, t, r = rnd(-9, 9)) => el(`<div class="p-note" style="--x:${x};--y:${y};--r:${r}deg">${esc(t)}</div>`),
-    dish: (x, y) => el(`<div class="p-dish" style="--x:${x};--y:${y}"></div>`),
     img: (x, y, src, w) => el(`<img class="p-img" src="art/${src}.webp" alt="" style="--x:${x};--y:${y};--w:${w}">`),
     paper: (n = 26) => { const d = el('<div class="p-fall"></div>'); for (let i = 0; i < n; i++) d.append(el(`<i style="left:${rnd(0, 100)}%;animation-delay:${rnd(-4, 1.5)}s;animation-duration:${rnd(3.4, 6)}s;--c:${['#e8d7b5', '#d99038', '#547568', '#efe6d2'][i % 4]}"></i>`)); return d; },
     eyes: (x, y, h) => el(`<img class="p-img p-dark" src="art/beast.webp" alt="" style="--x:${x};--y:${y};--h:${h}">`),
@@ -30,7 +29,7 @@ window.Film = K => {
     else { B = [0, 0, 1000, 1400]; host = el(`<div class="fset ${sh.warm ? 'warm' : ''} ${sh.cls || ''}">${(sh.one ? [1] : [1, 2, 3]).map(i => `<img class="l${i}" src="art/${sh.set}-${i}.webp" alt="">`).join('')}<div class="fbox"></div></div>`); scene.box = host.querySelector('.fbox'); }
     scene.host = host; view.dataset.set = sh.set; view.style.setProperty('--dusk', street ? 0 : sh.dark ?? 0);
     for (const [t, id, ...a] of sh.props || []) { const e = scene.p[id] = PROP[t](...a); (t == 'paper' ? view : scene.box).append(e); e.classList.add('prop'); }
-    for (const [k, [x, y, h, m = 'calm', o = {}]] of Object.entries(sh.cast || {})) { const d = scene.a[k] = doll(k, x, y, h, '', o.art); d.tabIndex = -1; face(d, m); d.dataset.rest = m; if (o.dim != null) d.style.opacity = o.dim; if (o.z) d.style.zIndex = o.z; scene.box.append(d); }
+    for (const [k, [x, y, h, m = 'calm', o = {}]] of Object.entries(sh.cast || {})) { const d = scene.a[k] = doll(k, x, y, h, '', o.art); d.tabIndex = -1; face(d, m); d.dataset.rest = m; if (o.dim != null) d.style.opacity = o.dim; if (o.z) d.style.zIndex = o.z; if (o.hold) { d.classList.add('holds'); d.querySelector('.puppet').append(el(`<img class="inhand" src="art/${o.hold}.webp" alt="">`)); } scene.box.append(d); }
     cam.append(host); cur = sh.cam[0]; shoot(cur, 0); await Promise.race([Promise.all([...host.querySelectorAll('.fset > img')].map(i => i.decode().catch(() => {}))), wait(2500)]);
   }
   function run([, , who, verb, ...a]) {
