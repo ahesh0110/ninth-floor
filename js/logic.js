@@ -1,6 +1,12 @@
 /* قواعد التقدم: مشتركة بين اللعبة وأداة الفحص. كل حاجة بتحصل بتبقى "علامة" في مجموعة واحدة. */
 (function (root) {
   const ok = (need, F) => (need || []).every(n => n[0] == '!' ? !F.has(n.slice(1)) : F.has(n));
+  // هدف خلص؟ done كلهم، أو any: أي n منهم
+  const goal = (g, F) => ok(g.done, F) && (!g.any || g.any.filter(x => F.has(x)).length >= (g.n || 1));
+  // C.talks (سؤال لكل مكان) وC.pairs (اتنين مع بعض) بيتحولوا لمشاهد عادية. cast: لازم يكونوا واقفين في نفس المكان
+  const expand = C => { if (C.expanded) return C; C.expanded = 1; const who = s => line(C, s).who;
+    for (const p of C.pairs || []) C.scenes.push({ ...p, who: p.who[0], with: p.who[1], at: '*', pair: 1, need: [...(p.need || []), '!theory'], card: '' });
+    for (const [at, t] of Object.entries(C.talks || {})) for (const [k, a] of Object.entries(t.a)) { const o = Array.isArray(a) ? { lines: a } : a, q = t.q[C.characters[k].f ? 1 : 0]; C.scenes.push({ ...o, id: `t_${at}_${k}`, who: k, at, topic: 1, ch: Math.max(o.ch || 1, C.places[at].ch || 1), need: [...(o.need || []), '!theory'], card: q, cast: [...new Set([t.host, ...o.lines.map(who)])].filter(x => C.characters[x] && x != k), lines: ['أنت: ' + q, ...o.lines] }); } return C; };
   const actions = C => [ // كل فعل ممكن اللاعب يعمله
     ...C.scenes.map(s => ({ ...s, kind: 'scene' })),
     ...Object.entries(C.floors).flatMap(([f, x]) => (x.items || []).map(i => ({ ...i, kind: 'item', floor: +f }))),
@@ -27,6 +33,6 @@
     const n = m[1].trim(), k = n == 'الراوي' ? 'narrator' : n == 'أنت' ? 'you' : Object.keys(C.characters).find(k => [C.characters[k].short, C.characters[k].name].includes(n)); return { who: k, name: n, ...tags(m[2]), text: m[3].trim() }; };
   // اختيارات بتسيب علامة: ردود اللاعب (pick) والصفحة اللي بتتقطع
   const picks = C => [...(C.omens || []).filter(o => o.folk).flatMap(o => Object.entries(o.folk).map(([k, x]) => ({ t: 'mask', set: 'hurt_' + k, who: k, id: o.id, mem: x.mem }))), ...C.scenes.filter(s => s.pick).flatMap(s => s.pick.o.map(o => ({ ...o, who: s.who, id: s.id }))), ...(C.omens || []).flatMap(o => (o.o || []).map(x => ({ ...x, id: o.id })))];
-  const api = { picks, small, words, plain, ok, actions, fire, can, here, solve, line, MOODS, CUES };
+  const api = { expand, goal, picks, small, words, plain, ok, actions, fire, can, here, solve, line, MOODS, CUES };
   if (typeof module != 'undefined') module.exports = api; else root.Logic = api;
 })(this);

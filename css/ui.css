@@ -227,3 +227,11 @@ html:not(.calm) #stalk[data-m="caught"] .him { animation: grab .28s steps(4) 3; 
 .mug0 { display: block; width: 84px; height: 84px; margin: 4px auto; background: #1c1310; opacity: .5; clip-path: polygon(6% 0, 30% 9%, 47% 2%, 70% 12%, 100% 4%, 94% 38%, 100% 66%, 88% 100%, 55% 91%, 28% 100%, 0 86%, 8% 50%); } .torn { text-align: center; padding: 26px 10px; } .rip { padding: 12px 6px 10px; margin: 12px 0; text-align: center; opacity: .75; border-top: 3px dashed #7a5a3a; }
 .mem { padding: 8px 14px; margin: 0 0 8px; border-inline-start: 5px solid #d99038; background: #d9903822; }
 .nextbook { position: relative; width: min(46vw, calc(var(--vh) * 25)); aspect-ratio: 2 / 3; margin: 0 auto 12px; rotate: -2deg; box-shadow: 0 0 0 3px #1c1310, 8px 10px 0 #0005; } .nextbook img { width: 100%; height: 100%; object-fit: cover; display: block; } .nextbook b { position: absolute; top: 10px; right: -12px; padding: 4px 12px; font: 400 18px/1.3 var(--sign); background: #d99038; color: #1c1310; rotate: 4deg; } .soonly { font-weight: 700; color: #a64838; }
+
+/* ═══ حرية الشخصيات: هات ناس، واسأل الكل ═══ */
+.gab .puppet::before { content: ''; position: absolute; left: 50%; top: -9%; width: max(17px, 14%); aspect-ratio: 1.5; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle, #253440 0 13%, #0000 15%) 0 50% / 33.4% 100%, #f3e4bf; }
+.gab.walk .puppet::before { display: none; }
+.crewrow { margin-top: 8px; gap: 8px; } .crewrow .btn { min-height: 44px; padding-block: 8px; font-size: 15px; }
+.crew { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px 10px; margin-top: 12px; } .crew .clue { padding: 10px 6px 8px; min-height: 0; } .crew .clue .mug { height: 62px; } .crew small { min-height: 16px; } .crew .sel { outline: 3px solid var(--rust, #a64838); outline-offset: -3px; background: #f6dfae; }
+.hintq { margin: 10px 2px 0; } .bringbar { position: sticky; bottom: -30px; z-index: 3; margin: 0 -14px -30px; padding: 14px 14px 36px; background: linear-gradient(#ead9b400, #ead9b4 22%); }
+.where2 { max-height: 172px; overflow-y: auto; overscroll-behavior: contain; } .where2 > .btn { flex: 1 1 30%; min-height: 44px; padding: 8px 6px; font-size: 14.5px; }
