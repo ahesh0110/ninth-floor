@@ -60,8 +60,8 @@ window.Prowl = K => {
   function card(k) { const c = C().characters[k], B = C().blame, H = C().hunt, h = held(k), host = K.host(); S.fx(h ? 'open' : 'taps', { v: .5, n: 3 });
     host.innerHTML = `<div class="paper curl slip who">${K.mug(k, h ? 'sad' : 'shut', h ? '' : 'facing')}<div><h3>${esc(h ? c.name : '...')}</h3><p>${esc(h ? B.hold[0] : H.gone[she(k)])}</p></div><div class="row m"><button class="paper btn pri" data-${h ? 'free' : 'recall'}="${k}">${h ? B.hold[1] : she(k) ? 'رجّعها' : 'رجّعه'}</button><button class="paper btn" data-do="idle">${she(k) ? 'سيبها' : 'سيبه'}</button></div></div>`; }
   async function recall(k) { const R = C().recall[k], p = P(), n = (p.q ||= {})[k] = (p.q[k] ?? rnd(R.q.length) - 1) + 1, q = R.q[n % R.q.length], kp = K.keep?.(k), o = mix(q.slice(1, kp ? 3 : 4)); if (kp) await talk([kp], 'keep-' + k); K.busy(1); const i = await choose(o, `${q[0]}`); K.busy(-1);
-    if (o[i] == q[1]) { F().delete('gone_' + k); setAny(); S.fx('heart'); K.redraw(); await talk([R.back], 'back-' + k); S.fx('clue'); toast(`${name(k)} ${she(k) ? 'رجعت' : 'رجع'}.`); K.save(); return K.idle(); }
-    S.fx('thud'); await talk([C().hunt.no], 'recall-no'); toast(K.bad(2)); K.hud(); K.save(); K.idle(); }
+    if (o[i] == q[1]) { F().delete('gone_' + k); setAny(); S.fx('heart'); K.redraw(); await talk([R.back], 'back-' + k); K.mark(k, 2, 'back'); S.fx('clue'); toast(`${name(k)} ${she(k) ? 'رجعت' : 'رجع'}.`); K.save(); return K.idle(); }
+    S.fx('thud'); await talk([C().hunt.no], 'recall-no'); K.mark(k, -1, 'recall'); toast(K.bad(2)); K.hud(); K.save(); K.idle(); }
 
   /* ─── المحضر ─── */
   async function accuse() { const B = C().blame; if (F().has('blame_wait') && (P().b || 0) < (G().bw || 0)) return; K.busy(1); await talk(B.open, 'blame'); await naming(); K.busy(-1); K.save(); K.idle(); }

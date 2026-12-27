@@ -9,7 +9,7 @@ window.Dread = K => {
   async function room(n) {
     const d = next('mail', d => d.floor == n && K.ok(d.after)) || next('corner', d => d.floor == n && K.ok(d.after)); if (next('behind', () => 1)) Beast.load(); if (!d || cur) return; await Beast.load(); await wait(d.kind == 'mail' ? 1500 : 60); if (K.view() != n || K.busy()) return;
     K.F().add(d.id); K.save(); const [x, y, h] = d.at, box = $('#set'), css = `left:${x / 10}%;top:${y / 14}%;height:${h / 14}%`;
-    const mail = d.kind == 'mail', e = cur = Beast.make({ cls: mail ? 'dr-mail' : `dr-man ${d.near ? 'near' : ''}`, css, act: mail ? 'slot' : d.near ? 'beside' : 'corner', sharp: mail ? .5 : 1, sfx: S });
+    const mail = d.kind == 'mail', e = cur = Beast.make({ cls: mail ? 'dr-mail' : `dr-man ${d.near ? 'near' : ''}`, css, act: mail ? 'slot' : d.act || (d.near ? 'beside' : 'corner'), sharp: mail ? .5 : 1, sfx: S });
     box.append(e); if (d.kind == 'mail') { S.fx('mail'); } else S.fx('breath', { v: .4, d: 3 });
     const t0 = performance.now(); e.tap = () => { if (performance.now() - t0 > 900) gone(e, d, d.kind == 'mail' ? 'mail' : 'shiver'); }; addEventListener('pointerdown', e.tap, true);
     await wait(d.kind == 'mail' ? 7000 : 6500); if (e.isConnected) gone(e, d, d.kind == 'mail' ? 'mail' : 'shiver'); else if (cur == e) { cur = null; removeEventListener('pointerdown', e.tap, true); }

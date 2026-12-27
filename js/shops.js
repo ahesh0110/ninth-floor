@@ -27,8 +27,8 @@ window.Shops = K => {
   /* ─── طلبات للجيران ─── */
   const run = () => { const r = st().run; return r && C().runs.find(x => x.ch == r) || null; }, offer = () => { if (left || st().run) return null; return C().runs.find(r => r.shop == cur.id && r.ch <= G().ch && !st().ran[r.ch] && K.alive(r.to)) || null; };
   const deliverBtn = () => { const r = on() && run(); return r && K.near(r.to) ? `<div class="row crewrow"><button class="paper btn pri" data-deliver>سلّم الطلب لـ${esc(C().characters[r.to].name)}</button></div>` : ''; };
-  async function deliver() { const r = run(); if (!r || K.busyNow() || !K.near(r.to)) return; const s = st(); delete s.run; s.ran[r.ch] = 1; K.save(); S.fx('drop'); await K.talk(r.lines); earn('run', r.tip - C().pay.run[0]); know(r.shop, 1);
-    if (r.over) { await K.talk([r.over.see]); K.busy(1); const c = await K.choose(['أرجّعها', 'أخليها في جيبي'], r.over.ask); K.busy(-1); if (c) { earn('kept', r.over.n); know(r.shop, -2); } else know(r.shop, 2); await K.talk(c ? r.over.keep : r.over.back); }
+  async function deliver() { const r = run(); if (!r || K.busyNow() || !K.near(r.to)) return; const s = st(); delete s.run; s.ran[r.ch] = 1; K.save(); S.fx('drop'); await K.talk(r.lines); earn('run', r.tip - C().pay.run[0]); K.mark(r.to, 1, 'run', 'run_' + r.ch); know(r.shop, 1);
+    if (r.over) { await K.talk([r.over.see]); K.busy(1); const c = await K.choose(['أرجّعها', 'أخليها في جيبي'], r.over.ask); K.busy(-1); if (c) { earn('kept', r.over.n); know(r.shop, -2); K.mark(r.to, -2, 'keep', 'ov_' + r.ch); } else { know(r.shop, 2); K.mark(r.to, 1, 'honest', 'ov_' + r.ch); } await K.talk(c ? r.over.keep : r.over.back); }
     if (Object.keys(s.ran).length >= 5) K.award('runs'); K.save(); K.idle(); }
 
   /* ─── جوه المحل ─── */

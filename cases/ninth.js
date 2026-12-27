@@ -757,9 +757,13 @@
   dread: [
   { id: 'dr1', ch: 1, kind: 'mail', floor: 1, after: ['s_ragab'], at: [135, 474, 480], line: 'صندوق البريد عمقه شبر واحد. وقفلته على حيطة.' },
   { id: 'dr2', ch: 2, kind: 'corner', floor: 4, after: ['s_oms'], back: 1, at: [905, 1105, 560], line: 'كان فيه حد واقف جنب باب أم السيد. واقف ووشه للحيطة.' },
+  { id: 'dr7', ch: 2, kind: 'corner', act: 'count', floor: 6, after: ['c_key', 's_ezzat'], at: [330, 1210, 720], line: 'كان بيعد على صوابعه. وصل لعشرة، وكمّل.' },
+  { id: 'dr8', ch: 3, kind: 'corner', act: 'ceiling', floor: 4, after: ['s_karim'], at: [520, 850, 760], line: 'كان واقف على السقف زي ما أنا واقف على الأرض. وبصّلي كأن أنا اللي مقلوب.' },
   { id: 'dr3', ch: 3, kind: 'behind', scene: 's_kfoto', at: 'وأنا كنت فوق' },
   { id: 'dr4', ch: 4, kind: 'page', text: 'فاضل إمضا واحدة', line: 'النوتة دي ما سابتش جيبي. والخط ده مش خطي.' },
   { id: 'dr5', ch: 4, kind: 'corner', floor: 1, after: ['c_deny'], back: 1, at: [505, 1112, 690], line: 'كان واقف قدام باب العمارة من جوه. كأنه هو البواب.' },
+  { id: 'dr9', ch: 4, kind: 'corner', act: 'tall', floor: 3, after: ['c_minutes'], at: [820, 1110, 760], line: 'كان حاني راسه عشان السقف. والسقف هنا تلاتة متر.' },
+  { id: 'dr10', ch: 5, kind: 'corner', act: 'bow', floor: 2, after: ['c_watch'], at: [800, 1130, 720], line: 'وطّى راسه يسلّم عليا بأدب. وراسه فضلت نازلة.' },
   { id: 'dr6', ch: 5, kind: 'corner', floor: 3, near: 1, at: [150, 1560, 1290], line: 'المرة دي ما كانش في آخر الطرقة. كان جنبي.' },
 ],
 

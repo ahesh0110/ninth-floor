@@ -1,0 +1,61 @@
+/* المحبة والعداوة، والعريضة. لكل واحد رقم من ٤- لـ ٤ (كوباية شاي)، وكل تغيير ليه سبب مكتوب.
+   اللي يوصل ٢- يمضي على العريضة، واللي تصالحه إمضته تتشطب، وتمن إمضاءات يعني السكان يمشّوك.
+   G.bd = { v: {مين: رقم}, log: [[مين، التغيير، السبب، الساعة، الفصل]], s: {اللي اتحسب}, sign: [{k, t, ch, why, cut}], on, seen, ap, lv, cold } . الكلام كله في cases/ninth-bond.js */
+window.Bond = K => {
+  const { $, el, esc, wait, S, L, AR, mug, toast, talk, choose } = K, C = () => K.C(), F = () => K.F(), G = () => K.G(), B = () => C()?.bond, W = k => B()?.who[k], she = k => C().characters[k].f ? 1 : 0, nm = k => C().characters[k].short;
+  const on = () => !!B() && !!G() && !!F(), st = () => G().bd ||= { v: {}, log: [], s: {}, sign: [], seen: 0, ap: {}, lv: {}, cold: {} }, v = k => on() && st().v[k] || 0, lvl = n => n <= -2 ? 0 : n < 0 ? 1 : n < 1 ? 2 : n < 4 ? 3 : 4, word = k => B().words[lvl(v(k))][she(k)];
+  const live = () => st().sign.filter(s => !s.cut), count = () => on() && st().on ? live().filter(s => !s.fade).length : 0, signed = k => on() && live().some(s => s.k == k), limit = () => K.tale() ? -3 : -2;
+  const why = (id, k) => B().why[id + (she(k) ? 'f' : '')] || B().why[id] || id;
+
+  /* ─── التغيير ─── */
+  function mark(k, n, id, key) { if (!on() || !W(k) || F().has('lose_' + k)) return; const b = st(); if (key) { if (b.s[key]) return; b.s[key] = 1; } const was = lvl(v(k)); b.v[k] = Math.max(-4, Math.min(4, v(k) + n)); b.log.push([k, n, why(id, k), K.clock(), G().ch]); if (b.log.length > 160) b.log.shift(); if (lvl(v(k)) != was) pop(k, n); if (n < 0) sign(k, B().said[id] || B().said.x); if (v(k) >= 1) cut(k); flags(); K.save(); }
+  // مضايقة بتتعدّ: مش من أول مرة
+  function nag(k, id, from) { if (!on() || !W(k)) return; const c = st().c ||= {}, q = [G().ch, id, k].join(); c[q] = (c[q] || 0) + 1; if (c[q] == from) mark(k, -1, id); }
+  function sign(k, y) { const b = st(), w = W(k); if (b.off || w.sign === 0 || v(k) > limit() || signed(k) || !K.alive(k)) return; if (K.sat(k) && !b.s['fg_' + k]) { b.s['fg_' + k] = 1; b.v[k] = -1; return later(() => toast(`${nm(k)} ${B().forgave[she(k)]}`, 5200)); } b.sign.push({ k, t: K.clock(), ch: G().ch, why: y, fade: w.sign === 2 }); }
+  function cut(k) { const s = live().find(s => s.k == k); if (!s) return; s.cut = K.clock(); s.cutch = G().ch; tag(); later(() => { S.fx('pencil'); toast(`${nm(k)} ${B().pet.un[she(k)]} من العريضة.`); }); }
+  const later = f => setTimeout(() => G() && f(), 1300);
+  function flags() { const f = F(), n = count(), set = (x, y) => y ? f.add(x) : f.delete(x); const off = st().off; set('bd_many', !off && n >= 4); set('bd_none', off ? f.has('nosh_out') : !!st().on && !n); set('bd_clean', !off && !!st().on && !n && st().sign.length > 1); for (const k in B().who) { set('love_' + k, v(k) >= 4 || !!st().lv[k] && v(k) > 0); set('hate_' + k, signed(k)); } }
+  // العلامات اللي سابتها اختياراتك في المشاهد
+  function sweep() { if (!on()) return; const f = F(); for (const o of L.picks(C())) { if (!o.who || !f.has(o.set) || /^sit_/.test(o.set)) continue; const n = /^(kind|honest)_/.test(o.set) ? 2 : /^(push|lie|bluff|hurt)_/.test(o.set) ? -2 : { y_mercy: 2, y_report: -2 }[o.set]; if (n) mark(o.who, n, o.mem, o.set); }
+    if (f.has('y_mercy')) mark('ragab', 2, 'saved', 'y_mercy'); if (f.has('y_report')) mark('ragab', -2, 'held', 'y_report'); if (f.has('saved_oms')) mark('omsayed', 3, 'saved', 'saved_oms'); if (f.has('saved_murad')) mark('murad', 3, 'saved', 'saved_murad');
+    for (const k in B().who) { if (f.has('sit_' + k)) mark(k, 2, 'sat', 'sit_' + k); if (f.has('held_' + k)) mark(k, -3, 'held', 'held_' + k); } if (st().on && !st().off && (f.has('nosh_out') || f.has('nosh_deal'))) { const b = st(); b.off = 1; for (const s of b.sign) if (!s.cut) { s.cut = K.clock(); s.cutch = G().ch; } b.shown = b.sign.length; K.save(); } flags(); tag(); }
+
+  /* ─── كوباية الشاي ─── */
+  const TEA = ['', '', 'M13 27L27 27L26 33L14 33Z', 'M11.500 19L28.500 19L26 33L14 33Z', 'M10 10L30 10L26 33L14 33Z'];
+  const cup = k => { const n = lvl(v(k)); return `<svg class="bd-cup" viewBox="0 0 40 42" aria-hidden="true">${n > 1 ? `<path d="${TEA[n]}" fill="#8c2f1e"/>` : ''}<path d="M8 5L32 5L27 35L13 35Z" fill="#dfe6da" fill-opacity=".34" stroke="#1d2126" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 38L34 38" stroke="#1d2126" stroke-width="3" stroke-linecap="round"/>${n == 0 ? '<path d="M24 5l-5 10l6 6l-6 14" fill="none" stroke="#1d2126" stroke-width="2"/>' : ''}${n == 1 ? '<path d="M15 32h10" stroke="#8c2f1e" stroke-width="2.4"/>' : ''}${n == 4 ? '<path d="M16 2q-3-3 0-6M23 2q3-3 0-6" fill="none" stroke="#1d2126" stroke-width="1.600" opacity=".5"/>' : ''}</svg>`; };
+  const line = k => on() && W(k) && !F().has('lose_' + k) ? `<p class="bd-line">${cup(k)}<span>${esc(word(k))}</span></p>` : '';
+  function pop(k, n) { const e = el(`<div class="bd-pop ${n < 0 ? 'neg' : ''}" role="status">${mug(k, n < 0 ? 'angry' : 'smile')}${cup(k)}<span>${esc(word(k))}</span></div>`); document.querySelectorAll('.bd-pop').forEach(x => x.remove()); (K.dlg.open ? K.dlg : $('#app')).append(e); setTimeout(() => e.remove(), 2900); }
+  function page(k) { if (!on() || !W(k)) return ''; const l = st().log.filter(x => x[0] == k).slice(-5).reverse(); return `<h3>${esc(B().title)}</h3><div class="paper bd-us">${line(k)}${l.length ? `<ul>${l.map(x => `<li class="${x[1] < 0 ? 'neg' : ''}">${esc(x[2])}</li>`).join('')}</ul>` : `<p>${esc(B().none)}</p>`}</div>`; }
+
+  /* ─── على كارت الشخصية ─── */
+  const canLove = k => { const l = W(k)?.love; return !!l && v(k) >= 4 && !st().lv[k] && (l.ch || 1) <= G().ch && !F().has('theory'); };
+  const btn = k => { if (!on() || !W(k) || F().has('lose_' + k)) return ''; return (canLove(k) ? `<button class="paper btn pri" data-bdlove="${k}">${B().loveBtn[she(k)]}</button>` : '') + (v(k) < 0 && W(k).sorry ? `<button class="paper btn" data-bdsorry="${k}">${B().sorryBtn[she(k)]}</button>` : ''); };
+  const hostile = k => on() && v(k) <= -2;
+  async function greet(k) { if (!hostile(k) || !W(k).cold) return; const b = st(), q = k + G().ch; if (b.cold[q]) return; b.cold[q] = 1; await talk(W(k).cold, 'cold-' + k); }
+  async function sorry(k) { const b = st(), q = W(k).sorry; if (b.ap[k] == G().ch) { toast(`${nm(k)} ${B().later[she(k)]}`); return K.idle(); } await K.come(k); K.busy(1); const o = q.o.map((x, i) => [x, (i * 5 + k.length + G().ch) % 7]).sort((x, y) => x[1] - y[1]).map(x => x[0]), i = await choose(o.map(x => x[0]), q.q, -1); if (i < 0) { K.busy(-1); return K.idle(); }
+    b.ap[k] = G().ch; await talk([].concat(o[i][2]), 'sorry-' + k); K.busy(-1); if (o[i][1]) { S.fx('heart'); mark(k, 1 - v(k), 'sorry'); toast(`${nm(k)} ${B().made[she(k)]}`); } else mark(k, -1, 'no'); K.idle(); }
+  async function love(k) { if (!canLove(k)) return; await K.come(k); K.busy(1); S.quiet(.5); await talk(W(k).love.lines, 'love-' + k); S.quiet(1); K.busy(-1); st().lv[k] = 1; flags(); S.fx('pencil'); K.back(2); toast('السر ده وفّر عليك لف كتير. كسبت دقيقتين.'); K.save(); K.idle(); }
+
+  /* ─── العريضة ─── */
+  const stage = () => { const n = count(); return n >= 7 ? 2 : n >= 4 ? 1 : 0; };
+  // إمضا بالإيد: كل واحد وخطه، ثابتة مع اسمه
+  const hand = (s, i, neu) => { const seed = [...(s.k || 'x')].reduce((a, c) => a + c.charCodeAt(0), 0), r = (seed % 9) - 4, t = s.k ? nm(s.k) : ''; return `<li class="${s.cut ? 'cut' : ''} ${s.fade ? 'fade' : ''} ${neu ? 'neu' : ''} h${seed % 4}"><i>${AR(i + 1)}</i><div><b style="--r:${r}deg">${s.k ? esc(t) : '<svg viewBox="0 0 190 34"><path pathLength="100" d="M184 9Q150 4 128 17Q121 27 112 15Q92 6 74 18Q64 29 54 15Q38 8 22 20L6 31M54 15L49 33M112 15L108 32"/></svg>'}</b><small>${esc(s.k ? s.fade ? B().pet.karim : s.why : B().pet.ghost)}</small></div><em>${esc((s.t || '').split(' ')[0])}${s.cut ? `<u>${esc(B().pet.cut)}</u>` : ''}</em></li>`; };
+  function sheet(neu = []) { const P = B().pet, b = st(), ls = b.sign.filter(s => !s.cut || b.sign.length <= 10), n = count(), empty = Math.max(0, P.at - ls.filter(s => !s.cut).length); return `<div class="bd-sheet s${stage()}"><h3>${esc(P.head)}</h3><p class="bd-text">${esc(P.text[stage()])}</p>${stage() ? `<p class="bd-odd">${esc(P.changed)}</p>` : ''}<ol>${ls.map((s, i) => hand(s, i, neu.includes(s))).join('')}${Array.from({ length: Math.min(empty, 4) }, () => '<li class="none"><i></i><div></div></li>').join('')}</ol><p class="bd-num">${n ? esc(P.now[0].replace('{ن}', AR(n))) : esc(P.now[1])}</p></div>`; }
+  function tab() { const P = B().pet, b = st(); if (!b.on) return ''; if (b.off) return `<div class="bd-sheet"><h3>${esc(P.head)}</h3><p class="bd-text">${esc(F().has('nosh_out') ? P.gone[0] : P.gone[1])}</p></div>`; const ev = b.sign.flatMap(s => [[s.ch, s.t, `${s.k ? nm(s.k) : 'حد من غير اسم'} ${P.act[s.k ? she(s.k) : 0]}.`, 1], ...(s.cut ? [[s.cutch, s.cut, `${s.k ? nm(s.k) : 'حد من غير اسم'} ${P.un[s.k ? she(s.k) : 0]}.`, 0]] : [])]).sort((x, y) => x[0] - y[0]).reverse().slice(0, 8);
+    return `${sheet()}<p class="bd-rule">${esc(P.rule)}</p>${F().has('c_minutes') ? `<p class="bd-rule">${esc(P.echo)}</p>` : ''}<h3>${esc(P.log)}</h3><ul class="bd-log">${ev.map(e => `<li class="${e[3] ? 'neg' : ''}"><b>${esc(e[1].split(' ')[0])}</b>${esc(e[2])}</li>`).join('')}</ul>`; }
+  // الورقة الصغيرة على الشاشة
+  function tag() { const b = $('#bdtag'); if (!b) return; const show = on() && !!st().on && !st().off && !F().has('theory'); b.hidden = !show; if (!show) return; const n = count(); if (b.n === n) return; const up = b.n != null && n > b.n; b.n = n; b.innerHTML = `<span>${esc(B().pet.btn)}</span><i>${Array.from({ length: B().pet.at }, (_, i) => `<s class="${i < n ? 'on' : ''}"></s>`).join('')}</i>`; b.classList.toggle('hot', n >= 6); b.setAttribute('aria-label', `${B().pet.head}: ${AR(n)} من ٨ إمضاءات`); if (up && !K.calm()) b.animate([{ rotate: '0deg' }, { rotate: '-7deg', scale: 1.18 }, { rotate: '5deg' }, { rotate: '0deg' }], 640); }
+
+  let going = 0;
+  async function idle() { if (!on() || going || K.busyNow()) return; sweep(); const b = st(), P = B().pet; if (F().has('theory') || F().has('ninth_open')) return; going = 1; try {
+    if (!b.on && G().ch >= 2 && K.view() == 'town' && F().has('s_murad')) { b.on = 1; b.sign.unshift({ k: P.first[0], t: K.clock(), ch: G().ch, why: P.first[1] }); b.v[P.first[0]] = Math.min(v(P.first[0]), -1); K.save(); K.busy(1); await talk(P.intro, 'petition'); K.busy(-1); }
+    if (b.on && !b.off && !K.tale() && G().ch >= 4 && !b.s.ghost) { b.s.ghost = 1; b.sign.push({ k: '', t: '٣:١٧ ص', ch: G().ch, why: '' }); }
+    if (!b.on || b.sign.length <= (b.shown || 0)) return tag(); const neu = b.sign.slice(b.shown || 0).filter(s => !s.cut); b.shown = b.sign.length; K.save(); flags(); if (!neu.length) return tag();
+    K.busy(1); S.fx('page'); setTimeout(() => S.fx('pencil'), 700); await K.pageCard(sheet(neu), 'سيب الورقة'); K.unveil(); tag(); const n = count(), at = [7, 6, 4].find(x => n >= x && !b.s['w' + x]);
+    if (n >= P.at) { K.busy(-1); return await out(); } if (at) { [4, 6, 7].filter(x => x <= at).forEach(x => b.s['w' + x] = 1); await talk(P.warn[at], 'warn' + at); } K.busy(-1); K.save(); K.idle();
+  } finally { going = 0; } }
+  async function out() { K.busy(1); const b = st(); ((K.D().ends ||= {})[C().id] ||= []).includes('out') || K.D().ends[C().id].push('out'); S.fx('stamp'); S.quiet(1, .2); S.music('end'); await K.movie(C().endings.out); S.quiet(1); await choose([B().pet.again], B().pet.ask); K.busy(-1); await K.restart(g => { const d = g.bd ||= b, l = d.sign.filter(s => !s.cut && !s.fade); for (const s of l.slice(-Math.max(2, l.length - 5))) { s.cut = K.clock(); s.cutch = G().ch; if (s.k) d.v[s.k] = 0; } d.shown = d.sign.length; }); toast(B().pet.back, 5200); }
+
+  document.addEventListener('click', e => { const a = e.target.closest?.('[data-bdlove]'), s = e.target.closest?.('[data-bdsorry]'), t = e.target.closest?.('#bdtag'); if (!a && !s && !t || K.busyNow()) return; e.stopPropagation(); if (a) love(a.dataset.bdlove); else if (s) sorry(s.dataset.bdsorry); else { S.fx('page'); K.file('pt'); } }, true);
+  return { mark, nag, sweep, line, page, btn, greet, hostile, v, idle, tab, tag, count, signed, sheet, flags, get on() { return on() && !!st().on; }, state: st, out };
+};
