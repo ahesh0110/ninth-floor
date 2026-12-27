@@ -59,3 +59,4 @@
 [data-s=ahwa] .cust { left: 52%; bottom: 35%; width: 16%; transform: translate(-350%, -57%); } [data-s=ahwa] .cust.here { transform: none; } [data-s=ahwa] .cust.off { transform: translate(-350%, -57%); }
 [data-s=ahwa] .kb { left: 66%; bottom: 78%; }
 [data-s=ahwa] .sh-pic::after { content: ''; position: absolute; left: -40%; width: 180%; height: 100%; pointer-events: none; background: radial-gradient(ellipse 46% 52% at 50% 46%, #0000 55%, #0b0a0eb0); }
+.sh-goods .dear b { background: #17191b; color: #e9dc9a; }

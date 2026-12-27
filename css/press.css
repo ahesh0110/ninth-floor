@@ -1,0 +1,59 @@
+/* الجراب والعريضة شكل جورنال قديم: ورق باهت، ترويسة سودا، مانشيتات مكتوبة بالإيد، وأعمدة بينها خط رفيع.
+   الصور أبيض وأسود. مفيش كروت ولا ضل: الورقة كلها صفحة واحدة. آخر ملف شكل قبل phone.css */
+@font-face { font-family: 'Press'; src: url(../art/fonts/press.woff2) format('woff2'); font-display: swap; }
+.np, #veil .np-front { --ink0: #17191b; --rule: #17191bb0; --press: 'Press', 'Rakkas', var(--sign); }
+.np .page::before { background: url(../art/paper.webp) center / cover #d9d9c6; background-blend-mode: luminosity; box-shadow: 0 6px 14px #0009; }
+.np .page { color: var(--ink0); } .np .scr { padding: 16px 14px 26px; }
+.np .tabs button { background: #5d6058; color: #e9e9d8; filter: none; } .np .tabs button.on { background: #d6d6c3; color: var(--ink0); }
+
+/* الترويسة */
+.np-top { display: flex; align-items: stretch; gap: 10px; }
+.np-top b { flex: 1; background: var(--ink0); color: #e6e6d3; font: 400 clamp(46px, 14.5vw, 74px)/.86 var(--press); text-align: center; padding: .16em 10px .02em; clip-path: polygon(0 2%, 31% 0, 64% 2.500%, 100% 0, 99.4% 47%, 100% 98%, 58% 100%, 22% 97.500%, .6% 100%, 0 51%); }
+.np-top p { display: flex; flex-direction: column; justify-content: center; gap: 5px; margin: 0; width: 27%; border: 1.500px solid var(--ink0); border-width: 1.500px 0; text-align: center; font: 700 16px/1.25 var(--book, var(--read)); }
+.np-date { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 12px; padding: 3px 2px; border-block: 1px solid var(--rule); box-shadow: 0 -3px 0 -2px var(--ink0), 0 3px 0 -1.500px var(--ink0); font: 700 15px/1.45 var(--book, var(--read)); }
+
+/* الخبر الرئيسي */
+.np h3, .np .scr h3 { font: 400 calc(38px * var(--ts, 1))/.9 var(--press); color: var(--ink0); margin: 20px 0 6px; text-decoration: none; }
+.np-lead { display: block; width: 100%; text-align: start; color: inherit; padding: 0 0 12px; border-bottom: 3px double var(--ink0); position: relative; }
+.np .np-lead h3 { font-size: calc(clamp(42px, 12.6vw, 62px) * var(--ts, 1)); text-align: center; margin: 4px 0 8px; line-height: .84; }
+.np-lead img, .np-lead .np-mug { float: left; width: 46%; margin: 4px 12px 6px 0; } .np-lead p { font: 600 calc(17.500px * var(--ts, 1))/1.62 var(--book, var(--read)); margin: 0; text-align: justify; white-space: pre-line; } .np-lead::after { content: ''; display: block; clear: both; }
+.np-lead.fresh h3, .np .clue.fresh b { color: #98273f; }
+.np :is(.np-lead img, .clue img, .proof img, .np-mug, .wit, .who > .mug, .ties .mug, .pwho .mug, .ppl .mug) { filter: grayscale(1) contrast(1.22) brightness(1.06); }
+.np :is(.np-lead img, .clue img, .proof.pict img) { border: 1.500px solid var(--ink0); border-radius: 0; clip-path: none; box-shadow: none; box-sizing: border-box; mix-blend-mode: multiply; }
+.np-mug { display: grid; place-items: end center; height: 128px; background: #b9b9a8; border: 1.500px solid var(--ink0); box-sizing: border-box; overflow: hidden; } .np-mug .mug { height: 122px; }
+
+/* الأعمدة */
+.np-cols { columns: 2; column-gap: 23px; column-rule: 1px solid var(--rule); margin-top: 12px; }
+.np .clue { display: block; width: 100%; min-height: 0; padding: 0 0 11px; margin: 0 0 11px; border-bottom: 1px solid var(--rule); break-inside: avoid; filter: none; rotate: none; transform: none; text-align: start; }
+.np .clue::before, .np .clue:nth-child(n)::before, .np .clue::after, .np .clue.fresh::after { display: none; }
+.np .clue b { display: block; font: 400 calc(30px * var(--ts, 1))/.9 var(--press); color: var(--ink0); margin: 5px 0 1px; } .np .clue small { font: 600 15px/1.4 var(--book, var(--read)); color: #3c4041; justify-content: flex-start; }
+.np .clue img { width: 100%; } .np .wit { background: #c3c3b1 !important; clip-path: none; border: 1.500px solid var(--ink0); } .np .wit i { color: var(--ink0) !important; }
+.np :is(.clue, .np-lead).sel { background: #17191b1f; box-shadow: 0 0 0 5px #17191b1f; } .np .clue.lit b { box-shadow: inset 0 -.3em 0 #e9dc9acc; }
+.np .ppl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 3px double var(--ink0); margin-top: 10px; } .np .ppl .clue { margin: 0; padding: 10px 6px; text-align: center; border-inline-start: 1px solid var(--rule); display: flex; } .np .ppl .clue:nth-child(3n + 1) { border-inline-start: 0; } .np .ppl .clue small { justify-content: center; } .np .ppl .unread b { color: #98273f; }
+
+/* صفحة الدليل وصفحة الشخص */
+.np :is(.big, .link, .bd-us, .ord, .pnote, .mt)::before { display: none; } .np .big.paper { filter: none; }
+.np .proof { padding: 0 2px 10px; border-bottom: 3px double var(--ink0); max-width: none; } .np .proof h3, .np .who h3 { font-size: calc(clamp(42px, 12.6vw, 60px) * var(--ts, 1)); line-height: .84; margin: 4px 0 8px; } .np .proof .ptext { text-align: justify; color: var(--ink0); }
+.np .who { padding: 0 0 8px; border-bottom: 3px double var(--ink0); } .np .who .role { font: 600 17px/1.4 var(--book, var(--read)); color: #3c4041; }
+.np .pnote { background: none; border: 1.500px solid var(--ink0); padding: 0 12px 10px; margin-top: 16px; clip-path: none; filter: none; } .np .pnote h4 { font: 400 27px/1 var(--press); background: var(--ink0); color: #e6e6d3; margin: 0 -12px 8px; padding: 6px 12px 0; }
+.np .link { padding: 0 0 12px; margin: 0 0 12px; border: 0; border-bottom: 1px solid var(--rule); filter: none; } .np .link b { font: 400 calc(35px * var(--ts, 1))/.9 var(--press); color: var(--ink0); text-decoration: none; border: 0; } .np .link p { text-align: justify; }
+.np .soul { gap: 0; border-top: 1px solid var(--rule); padding-top: 8px; } .np .soul dt { font: 400 27px/1 var(--press); color: var(--ink0); } .np .soul dd { margin: 0 0 8px; padding: 0 0 8px; background: none; box-shadow: none; border-radius: 0; border-bottom: 1px solid var(--rule); }
+.np .when { padding: 8px 0; border-bottom: 1px solid var(--rule); grid-template-columns: 31% 1fr; gap: 10px; align-items: baseline; } .np .when::before, .np .when::after, .np .when .paper::before { display: none; } .np .when b { color: #3c4041; font: 700 16px/1.4 var(--book, var(--read)); } .np .when .paper { padding: 0; filter: none; font: 400 calc(28px * var(--ts, 1))/.95 var(--press); box-shadow: none; background: none; }
+
+/* العريضة: الصفحة الأولى */
+.np-front.bd-sheet { background: none; clip-path: none; padding: 0; color: var(--ink0); } .np-front::before { display: none; }
+.np-front.bd-sheet h3 { font: 400 clamp(54px, 16vw, 88px)/.8 var(--press); text-align: center; margin: 6px 0 4px; color: var(--ink0); text-wrap: balance; }
+.np-front .np-sub { text-align: center; font: 400 27px/1 var(--press); margin: 0 0 10px; padding: 6px 0 2px; border-block: 1px solid var(--rule); }
+.np-row { display: grid; grid-template-columns: 1fr 104px; gap: 14px; align-items: start; border-bottom: 3px double var(--ink0); padding-bottom: 12px; } .bd-sheet.np-front .bd-text, .bd-sheet.np-front.s2 .bd-text { font: 600 18px/1.62 var(--book, var(--read)); color: var(--ink0); text-align: justify; margin: 0; } .np-front .bd-odd { display: block; margin-top: 6px !important; }
+.np-box { border: 1.500px solid var(--ink0); text-align: center; } .np-box b { display: block; background: var(--ink0); color: #e6e6d3; font: 400 26px/1 var(--press); padding: 6px 2px 0; } .np-box i { display: block; font: 400 78px/.76 var(--press); padding-top: 14px; font-style: normal; } .np-box span { font: 700 16px/1.9 var(--book, var(--read)); }
+.bd-sheet.np-front ol { columns: 2; column-gap: 23px; column-rule: 1px solid var(--rule); margin-top: 10px; } .bd-sheet.np-front li { break-inside: avoid; border-bottom: 1px solid var(--rule); flex-wrap: wrap; gap: 0 6px; padding: 5px 0 6px; } .bd-sheet.np-front li > i { font: 400 26px/1.25 var(--press); color: var(--ink0); } .bd-sheet.np-front svg { width: 100%; } .bd-sheet.np-front small { color: #2f3334; }
+.np .bd-rule { border: 1.500px solid var(--ink0); padding: 8px 12px; } .np .bd-log li { border-bottom: 1px solid var(--rule); padding: 5px 0 !important; margin: 0; color: var(--ink0); } .np .bd-log li::before { display: none; }
+@media (min-width: 640px) { .np-cols { columns: 3; } .np .ppl { grid-template-columns: repeat(5, 1fr); } .np .ppl .clue:nth-child(3n + 1) { border-inline-start: 1px solid var(--rule); } .np .ppl .clue:nth-child(5n + 1) { border-inline-start: 0; } .np .scr { padding: 20px 24px 30px; } .np-front.bd-sheet h3 { font-size: 80px; } }
+@media (max-width: 350px) { .np-top p { font-size: 14px; } .np-row { grid-template-columns: 1fr 84px; } .np-box i { font-size: 62px; } .np .clue b { font-size: calc(27px * var(--ts, 1)); } }
+.np-lead p, .np-front.bd-sheet .bd-text { text-align: start !important; } .np .np-lead h3 { font-size: calc(clamp(48px, 14.5vw, 70px) * var(--ts, 1)); text-wrap: balance; }
+.np .when { grid-template-columns: 118px 1fr; } .np .when b { white-space: nowrap; }
+.np :is(.diary, .kept, .lnote, .big) { background: none; box-shadow: none; clip-path: none; } .np .diary::before, .np .kept::before { display: none; }
+.np :is(.proof .ptext, .diary p, .link p, .soul dd, .mem, .heard p) { color: var(--ink0) !important; }
+.np .heard { background: none; box-shadow: none; border-radius: 0; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); } .np .bd-log b { margin-inline-end: 9px; min-width: 52px; display: inline-block; }
+.np .led p { border-bottom: 1px solid #17191b55; }
+.bd-sheet.np-front li { position: relative; } .bd-sheet.np-front li > div { flex: 1 1 60%; } .bd-sheet.np-front li small { margin-inline-start: -23px; } .bd-sheet.np-front li em { position: absolute; inset-inline-end: 0; top: 5px; }
