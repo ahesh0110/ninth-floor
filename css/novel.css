@@ -47,3 +47,12 @@
 /* نوع الخط من الإعدادات */
 html[data-ft=naskh] { --talk: 'Noto Naskh Arabic', Gib, serif; --read: 'Noto Naskh Arabic', Gib, serif; } html[data-ft=round] { --read: 'Baloo Bhaijaan 2', Tahoma, sans-serif; } html[data-ft=ruqaa] { --talk: 'Aref Ruqaa', Gib, serif; --read: 'Aref Ruqaa', Gib, serif; }
 .fts label { min-height: 104px; } .fts span { display: block; margin: 1px -26px 0 0; font-size: 20px; line-height: 1.55; white-space: nowrap; overflow: hidden; } .ft-gib span { font-family: Gib; } .ft-naskh span { font-family: 'Noto Naskh Arabic', Gib; font-size: 18px; } .ft-round span { font-family: 'Baloo Bhaijaan 2'; font-size: 18px; } .ft-ruqaa span { font-family: 'Aref Ruqaa'; }
+
+/* أول صفحة في الفصل: «ملخص ما سبق»، بحروف أصغر من الحكاية زي روايات الجيب */
+.prev { color: #191d24; } .sheet.nov .prev .chno { font: 600 calc(17px * var(--ts, 1))/1.2 var(--read); text-align: center; text-align-last: center; text-indent: 0; }
+.sheet .prev h2 { margin: 0; font-size: calc(clamp(27px, 7.6vw, 34px) * var(--ts, 1)); line-height: 1.25; }
+.prev img { display: block; width: 100%; height: auto; margin: 4px 0 2px; }
+.prev h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font: 700 calc(18px * var(--ts, 1))/1.4 var(--read); } .prev h3::before, .prev h3::after { content: ''; flex: 1; height: 4px; border-block: 1.5px solid #39404a; }
+.sheet.nov .prev p:not(.chno) { font-size: calc(clamp(16.5px, 4.4vw, 18.5px) * var(--ts, 1)); line-height: 1.6; }
+@media (max-height: 700px) { .prev img { height: calc(var(--vh, 1vh) * 17); object-fit: contain; } .sheet.nov .prev p:not(.chno) { line-height: 1.5; } }
+@media (max-height: 600px) { #veil.page:has(.prev) { padding-block: 4px; } .nov:has(.prev) { padding-block: 10px 12px; max-height: calc(100dvh - 8px); } .nov:has(.prev) .run { margin-bottom: 7px; } .sheet.nov .prev .chno { font-size: 15px; } .sheet .prev h2 { font-size: 23px; } .prev img { height: calc(var(--vh, 1vh) * 12.5); margin: 0; } .prev h3 { font-size: 16px; margin-bottom: 2px; } .sheet.nov .prev p:not(.chno) { font-size: calc(15.5px * var(--ts, 1)); line-height: 1.42; } .nov:has(.prev) .foot { margin-top: 6px; } .nov:has(.prev) .btn { margin-top: 6px; } }
