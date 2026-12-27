@@ -52,12 +52,14 @@
 
 /* المحلات: أوض كاملة بزاوية من فوق، والنصبة في نفس المكان في كل واحدة */
 #shopv.iso { --s: calc(var(--vh, 1vh) * 100 / 1400); background: #191416; touch-action: none; } #shopv.iso .sh-pic { will-change: transform; }
-.iso .sh-win { left: 65%; top: 22.6%; width: 23.5%; height: 25%; overflow: visible; } .iso .keeper { height: calc(var(--s) * 334); clip-path: none; }
+/* صاحب المحل واقف بين البضاعة، ومقاسه من مقاس الزباين */
+.iso .sh-win { --w: 180; left: 72%; top: 27.7%; width: calc(var(--w) * .1%); height: auto; aspect-ratio: 380 / 540; overflow: visible; } .iso .keeper { height: 100%; clip-path: none; } .iso[data-s=kiosk] .sh-win { left: 64.5%; top: 24.8%; } .iso[data-s=bread] .sh-win { left: 63%; top: 24.2%; } .iso[data-s=ahwa] .sh-win { --w: 202; left: 71%; top: 25.6%; }
 .sh-grp { position: absolute; background: 0 0 / 200% 100% no-repeat; animation: grp 4.4s steps(1) infinite; pointer-events: none; } @keyframes grp { 0% { background-position-x: 0; } 62% { background-position-x: 100%; } } .calm .sh-grp { animation: none; }
 .iso .sh-goods button { width: 11.5%; left: calc(69% + var(--i) * 12%); top: calc(36.8% + var(--i) * 4.95%); } .iso .sh-goods b { bottom: -22px; font-size: 14px; padding: 4px 7px 5px; }
 @media (min-width: 900px) and (min-height: 600px) { #shopv.iso { --s: calc(var(--vh, 1vh) * 100 / 1290); } }
-.iso .cust { left: 52%; bottom: 35%; width: 16%; transform: translate(-350%, -57%); } .iso .cust.here { transform: none; } .iso .cust.off { transform: translate(-350%, -57%); }
-.iso .kb { left: 66%; bottom: 78%; }
+.iso .cust { bottom: auto; width: 13.4%; margin-left: -6.5%; transform: none; transition: none; translate: 0 -97%; z-index: 100; } .iso .cust i { animation: none; } .iso .cust.walk i { animation: stride .38s steps(1) infinite; } .iso .cust.says, .iso .kb { z-index: 400 !important; }
+.iso .kb { left: 82%; bottom: 73%; } .iso[data-s=kiosk] .kb, .iso[data-s=bread] .kb { left: 74%; bottom: 76%; }
+.iso .cust .bub { left: auto; right: 38%; clip-path: polygon(1% 5%, 50% 0, 99% 4%, 100% 77%, 84% 80%, 86% 100%, 70% 80%, 40% 82%, 0 78%); }
 .iso .sh-pic::after { content: ''; position: absolute; left: -40%; width: 180%; height: 100%; pointer-events: none; background: radial-gradient(ellipse 46% 52% at 50% 46%, #0000 55%, #0b0a0eb0); }
 .sh-goods .dear b { background: #17191b; color: #e9dc9a; }
 .iso[data-s=kiosk] .sh-goods button { left: calc(62% + var(--i) * 11.5%); top: calc(33.9% + var(--i) * 4.74%); } .iso[data-s=bread] .sh-goods button:first-child:last-child { left: 73%; top: 38.6%; }

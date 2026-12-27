@@ -24,11 +24,13 @@ h2 { font-size: 26px; } .slip h3, .scr h3, h3 { font-size: calc(22px * var(--ts,
 
 /* اسم المكان وأسهم الشارع: كرتون مقصوص بالمقص ومكتوب عليه بالفرشة. من غير براويز ولا مسامير */
 .bar h2 { flex: 0 1 auto; margin: 0 auto; position: relative; isolation: isolate; padding: 5px 22px 9px; font-size: 22px; line-height: 1.2; color: #1b222b; white-space: nowrap; rotate: -1.1deg; }
-.bar h2::before, #sides .chip::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0; box-shadow: none; background: url(../art/card.webp) center / 220px #d3d4ae; background-blend-mode: multiply; }
+.bar h2::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 0; box-shadow: none; background: url(../art/card.webp) center / 220px #d3d4ae; background-blend-mode: multiply; }
 .bar h2::before { clip-path: polygon(1.5% 14%, 17% 4%, 39% 9%, 64% 0, 88% 7%, 99% 2%, 97.5% 38%, 100% 71%, 97% 97%, 76% 91%, 51% 100%, 27% 93%, 3% 98%, 0 61%); }
-#sides { inset-block-end: 40%; } #sides .chip { color: #1b222b; font-size: 19px; padding: 5px 16px 8px; min-height: 48px; background: none; filter: drop-shadow(0 3px 0 #0a0d12b0); } #sides .chip::after { display: none; } #sides .chip:not(.in) .i { display: none; }
-#sides .chip[data-side="-1"] { padding-left: 24px; rotate: -1.4deg; } #sides .chip[data-side="1"] { padding-right: 24px; rotate: 1.2deg; }
-#sides .chip[data-side="-1"]::before { clip-path: polygon(0 53%, 15px 5%, 34% 9%, 61% 1%, 98% 7%, 100% 48%, 97% 95%, 70% 91%, 42% 100%, 17px 95%); } #sides .chip[data-side="1"]::before { clip-path: polygon(100% 51%, calc(100% - 16px) 4%, 68% 8%, 37% 0, 2% 8%, 0 46%, 3% 97%, 33% 91%, 60% 100%, calc(100% - 15px) 94%); }
+/* يفط الشارع الزرقا: صاج مدهون، ومسمارين، وصدا في الركن */
+#sides { inset-block-end: 40%; } #sides .chip { color: #f3f4e6; font-size: 19px; padding: 6px 21px 9px; min-height: 48px; background: none; } #sides .chip::after { display: none; } #sides .chip .i { color: #e9dc9a; }
+#sides .chip::before { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: none; border-radius: 5px; background: radial-gradient(circle at 9px 50%, #dedfd1 2.4px, #0d2434 2.6px 3.8px, #0000 4px), radial-gradient(circle at calc(100% - 9px) 50%, #dedfd1 2.4px, #0d2434 2.6px 3.8px, #0000 4px), radial-gradient(ellipse at 96% 100%, #4a676c 0 7%, #0000 13%), linear-gradient(165deg, #34719a, var(--enamel) 40%, #15384f); box-shadow: inset 0 0 0 2px var(--enamel), inset 0 0 0 4px #e7e8da, 0 3px 0 #0b1b27, 0 7px 10px #0008; }
+#sides .chip[data-side="-1"] { rotate: -1.4deg; } #sides .chip[data-side="1"] { rotate: 1.2deg; }
+
 .lifts { position: absolute; z-index: 8; top: 58px; right: 10px; display: grid; gap: 8px; } .lifts button { width: 52px; height: 50px; border-radius: 0; display: grid; place-content: center; justify-items: center; font: 400 21px/1 var(--sign); color: #1b222b; background: url(../art/card.webp) center / 160px #d3d4ae; background-blend-mode: multiply; clip-path: polygon(9% 13%, 47% 0, 88% 9%, 100% 47%, 91% 90%, 52% 100%, 11% 93%, 0 52%); } .lifts { filter: drop-shadow(0 3px 0 #0a0d12b0); } .lifts button i { width: 14px; height: 9px; background: #98273f; clip-path: polygon(50% 0, 100% 100%, 0 100%); margin-bottom: 2px; } .lifts button.dn i { order: 2; rotate: 180deg; margin: 3px 0 0; } .lifts button:active { translate: 0 3px; } .busy .lifts, #room.hold .lifts { opacity: 0; pointer-events: none; } .lifts { transition: opacity .25s; }
 
 /* المطلوب والكارت: ورقة من كشكول */
