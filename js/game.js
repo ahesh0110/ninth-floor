@@ -38,7 +38,10 @@ async function reckon() { if (!G?.due || busy || dlg.open || picking || drag?.on
 const giveBack = n => { for (const k in G.lost) { const t = Math.min(n, G.lost[k]); G.lost[k] -= t; n -= t; } if (C.clock && lost() < limit()) F.delete('late'); };
 
 /* ═══ الحفظ ═══ */
-const save = () => { if (G) { G.F = [...F]; G.at = Date.now(); D.games[C.id] = G; D.last = C.id; sl?.note(); } try { localStorage[KEY] = JSON.stringify(D); } catch {} };
+// اللعبة مفتوحة في مكانين: اللي اتلعب فيه آخر مرة هو الصح، والتاني بيعيد التحميل أول ما ترجعله بدل ما يمسح التقدم
+let stale = 0; const again0 = () => { if (stale && !document.hidden) location.reload(); };
+addEventListener('storage', e => { if (e.key == KEY && e.newValue) stale = 1; }); addEventListener('pointerdown', again0, true); document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (stale) again0(); else if (G) save(); });
+const save = () => { if (stale || document.hidden) return; if (G) { G.F = [...F]; G.at = Date.now(); D.games[C.id] = G; D.last = C.id; sl?.note(); } try { localStorage[KEY] = JSON.stringify(D); } catch {} };
 const newGame = () => ({ ch: 1, F: [], pos: {}, idle: {}, hints: {}, used: 0, wrong: 0, lost: {}, note: '', auto: [], th: {}, snaps: {}, bells: 0, tea: {} });
 const pick = id => { C = L.expand(CASES.find(c => c.id == id) || CASES[0]); S.files(C.audio || {}); };
 function load(g) { G = Object.assign(newGame(), g); G.lost = { ...G.lost }; G.pos = { ...G.pos }; G.ch = Math.max(1, Math.min(C.chapters.length, G.ch | 0 || 1)); for (const k in G.pos) if (!C.places[G.pos[k]] || !C.characters[k]) delete G.pos[k]; F = new Set(Array.isArray(G.F) ? G.F : []); if (!F.has('ch' + G.ch)) for (let i = 1; i <= G.ch; i++) F.add('ch' + i); /* حفظ قديم أو ناقص */ C.fix?.(F, G.ch); G.tea ||= {}; for (const h of C.chapters.slice(0, G.ch)) for (const x of h.goals) if (x.gift && L.goal(x, F)) keep(x.gift); for (const k in C.characters) G.pos[k] ??= C.characters[k].home; }

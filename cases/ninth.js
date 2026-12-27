@@ -1,8 +1,8 @@
-/* القضية الأولى: الدور التاسع. النسخة التالتة.
+/* القضية الأولى: العدّاد. النسخة التالتة.
    الحوار:   'رجب (متوتر، يقرّب): الكلام'     كل العلامات والألوان مشروحة في cases/template.js
    *خوف*  ~غريب~  ^فرحة^  #غضب#  %حزن%  _دليل_  @ضحكة@                                          */
 (window.CASES = window.CASES || []).push({
-  id: 'ninth', title: 'الدور التاسع', tagline: 'عمارة ١٣، شارع خيري', file: 'ملف رقم ١',
+  id: 'ninth', title: 'العدّاد', tagline: 'عمارة ١٣، شارع خيري', file: 'ملف رقم ١',
   novel: 'novel-ninth', by: 'يحيى عبد الحميد', look: { ink: '#f6dc4e', strip: '#98273f' }, where: 'عمارة ١٣، شارع خيري', line: 'سامي طلع يصلّح الأسانسير وما نزلش. سألت عليه، حلفوا لي إن العمارة تمن أدوار.', audio: {}, dawn: 's_lift', dawnTime: '٣:١٨ ص', dawnNight: .5,
   fix: (F, ch) => { if (F.has('bag')) F.add('c_bag'); if (ch > 2) F.add('him_out'); if (ch < 6 && !F.has('f_swap')) ['s_karim5', 'order', 'ninth_open'].forEach(x => F.delete(x)); }, // حفظ قديم من قبل القصة الجديدة
   opening: [
