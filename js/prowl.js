@@ -26,8 +26,7 @@ window.Prowl = K => {
   function noise(f) { if (!on() || P().rest || !C().hunt.floors.includes(+f)) return; const p = P(); if (p.to == f) return; p.to = +f; toast(C().hunt.noise); }
 
   function chapter() { const o = G().pw; if (!C()?.hunt) return; const m = live(); if (m && o) o.miss[m.id] = K.clock(); back(); G().pw = { b: 0, fl: 8, to: 5, rest: G().ch == 1 ? 0 : 4, hunts: 0, heard: o?.heard || {}, miss: o?.miss || {}, asked: o?.asked, seen: o?.seen }; }
-  // جزء من وقت الفصل عدّى قد إيه، عشان ساعة اليد تمشي مع اللاعب
-  const pass = cap => C()?.hunt && G()?.pw ? Math.round(cap * .7 * Math.min(1, P().b / 56)) : 0;
+  const steps = () => C()?.hunt && G()?.pw ? P().b : 0;
 
   /* ─── المواعيد ─── */
   const live = () => { const id = G()?.pw?.ev; return id && C().meets.find(m => m.id == id); };
@@ -129,5 +128,5 @@ window.Prowl = K => {
 
   // اللي واقف ووشه للحيطة ما ينفعش يشطب إمضته. اللي عند حسام ينفع، بس المحضر هيتقفل باسمه
   const missing = () => ['fekreya', 'labib', 'murad', 'ragab', 'nawal', 'sayed', 'ezzat'].filter(gone).map(name);
-  return { away, gone, held, beat, noise, chapter, pass, btn, hear, timeTab, town, idle, take, card, recall, free, game, hunt: () => hunt(1), missing, posOf, visit, get now() { return cur; }, get state() { return G()?.pw; }, blamed: () => [...F()].some(x => x.startsWith('held_')) };
+  return { away, gone, held, beat, noise, chapter, steps, btn, hear, timeTab, town, idle, take, card, recall, free, game, hunt: () => hunt(1), missing, posOf, visit, get now() { return cur; }, get state() { return G()?.pw; }, blamed: () => [...F()].some(x => x.startsWith('held_')) };
 };

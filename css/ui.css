@@ -129,9 +129,10 @@ select, textarea { font-weight: 500; border-radius: 5px; background: var(--cream
 /* السما والشارع */
 .heaven { position: absolute; inset: 0; opacity: min(1, var(--nt, .4) * 1.7 - .15); transition: opacity 2.5s; will-change: transform; } .heaven > * { position: absolute; }
 .stars { inset: 0 -20% auto; height: calc(var(--u) * 900 + var(--top)); background: url(../art/stars.webp) 50% 0 / calc(var(--u) * 1400) auto repeat-x; animation: twk 5s ease-in-out infinite alternate; } @keyframes twk { to { opacity: .72; } }
-.moon { left: calc(50% + var(--u) * 90); top: calc(var(--u) * 130); width: calc(var(--u) * 330); }
+.moon { left: 50%; top: 0; transform: translate(calc(var(--u) * var(--mx, 90)), calc(var(--u) * var(--my, 130))); opacity: var(--mo, 1); transition: transform 6s ease-in-out, opacity 4s; width: calc(var(--u) * 330); }
+#world::before { content: ''; position: absolute; z-index: 0; left: 50%; top: calc(var(--top) + var(--u) * 380); width: calc(var(--u) * 3000); height: calc(var(--u) * 1700); margin-left: calc(var(--u) * -900); border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, #ffe7a8cc, #f3cf8a66 45%, #f3cf8a00); opacity: var(--sun, 0); transition: opacity 6s; }
 .clouds { inset: calc(var(--u) * 120) 0 auto; height: calc(var(--u) * 700); background: url(../art/clouds.webp) 0 0 / calc(var(--u) * 1600) auto repeat-x; opacity: .8; animation: drift 190s linear infinite; } @keyframes drift { to { background-position-x: calc(var(--u) * 1600); } }
-.city.cl { opacity: min(1, var(--nt, .4) * 2.1 - .2); transition: opacity 2.5s; } .city.cl img { filter: brightness(1.5); }
+.city.cl { opacity: calc(min(1, var(--nt, .4) * 2.1 - .2) * var(--cit, 1)); transition: opacity 2.5s; } .city.cl img { filter: brightness(1.5); }
 #glow i.pool { left: calc(var(--u) * var(--x)); width: calc(var(--u) * var(--w)); top: calc(var(--u) * 1810); height: calc(var(--u) * 270); border-radius: 50%; background: radial-gradient(closest-side, #ffefa094, #e4d27b44 55%, transparent); }
 .gz, .gchalk, .cat { display: none; } .gz { position: absolute; z-index: 1; width: calc(var(--u) * 2640); max-width: none; left: calc(var(--u) * -820); top: calc(var(--u) * 1185); filter: brightness(1.25); }
 .has-zeena .gz, .has-chalk .gchalk, .has-cat .cat { display: block; }
