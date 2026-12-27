@@ -56,7 +56,8 @@ window.Lift = (() => {
   document.body.prepend(box); const $ = s => box.querySelector(s), fls = box.querySelectorAll('.fl'), hand = $('.hand'), cab = $('.cab'), dark = $('.dark');
 
   /* ─── التحميل ─── */
-  let got = 0, ready = null, ended = false, rush = false; const total = ART.length + 2, one = () => got++; let t0 = performance.now();
+  const quick = /[?&]wahsh/.test(location.search); if (quick) back = true; // مشاهد العدّاد: من غير طلوع
+  let got = 0, ready = null, ended = false, rush = quick; const total = ART.length + 2, one = () => got++; let t0 = performance.now();
   for (const n of ART) { const i = new Image(); i.onload = i.onerror = one; i.src = `art/${sharp && /^(tower|street|city$)/.test(n) ? 'hd/' : ''}${n}.webp`; }
   const fonts = () => document.fonts?.load ? Promise.all(['400 20px Rakkas', '700 18px Amiri'].map(f => document.fonts.load(f, 'طالع'))).catch(() => {}) : Promise.resolve();
   addEventListener('DOMContentLoaded', () => { one(); fonts().then(() => { box.classList.add('font'); one(); }); setTimeout(() => box.classList.add('font'), 4000); });
@@ -95,6 +96,6 @@ window.Lift = (() => {
   function step(n) { if (ended) return; const dt = Math.min(.05, (n - last) / 1000); last = n; const late = n - t0 > MAX, to = late ? 7 : got / total * 7, want = Math.min(back ? SPEED * 2 : SPEED, Math.max(0, to - p) * 5); v += (want - v) * Math.min(1, dt * 7); const was = p | 0; p = Math.min(7, p + (rush ? 4 : 1) * v * dt); hum(Math.min(1, .25 + v / SPEED) * (n - t0 > 7000 ? .5 : 1)); if ((p | 0) > was) note('switch', .16, .8);
     if (to >= 7 && p > 6.985) p = 7; draw(p); if (!calm) cab.style.transform = v > .4 ? `translateY(${(Math.sin(n / 38) * .7).toFixed(2)}px)` : ''; if (!slow && n - t0 > 9000 && p < 6) { slow = true; $('p').textContent = 'الأسانسير تقيل شوية'; }
     if (p >= 7 && ready) return void finish(); requestAnimationFrame(step); }
-  draw(0);
+  draw(0); if (quick) go();
   return { back, ctx, open: f => { ready = f; }, get on() { return box.isConnected; } };
 })();
