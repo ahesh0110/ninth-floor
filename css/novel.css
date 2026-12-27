@@ -1,0 +1,45 @@
+/* روايات الجيب: الخط، والصفحة، وفتحة الكتاب. الحوار بس اللي بيفضل على --talk */
+@font-face { font-family: Gib; font-weight: 400 600; src: url(../art/fonts/gib-600.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Gib; font-weight: 700 900; src: url(../art/fonts/gib-700.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Gib Head'; src: url(../art/fonts/gibhead.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+:root { --talk: 'Baloo Bhaijaan 2', Tahoma, sans-serif; --cover: Rakkas, 'Gib Head', serif; --sign: 'Gib Head', Rakkas, Tahoma, serif; --read: Gib, 'Scheherazade New', Tahoma, serif; }
+:is(.b3 .front > .ttl, .b3 .band b, .b3 .spine, .b3 .soon, #title h2, .fend h2, .tm, .pcard.huge p, #stalk .fl b, .pn) { font-family: var(--cover) !important; }
+/* الحوار */
+:is(.say p, .say > b, .gab, .gab > b, .bub, .sh-say p, .sh-say b, .fsub p, .fsub p b, .opts .btn, .log p, .log p b, .puffy) { font-family: var(--talk); }
+
+/* صفحة الرواية */
+.sheet.paper::before, .nov.sheet::before { background: url(../art/page.webp) center / 100% 100%; box-shadow: -2px 2px 0 #c9c59b, -4px 4px 0 #dedbb4, -6px 6px 0 #b9b48a, 0 18px 30px #000b; }
+.sheet.curl::after { display: none; }
+.sheet h2 { font: 700 calc(30px * var(--ts, 1))/1.3 var(--sign); text-align: center; color: #1c2430; }
+.nov { padding: 18px 34px 20px 26px; } .nov .run { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 14px; padding: 0 2px 5px; border-bottom: 1.5px solid #39404a; box-shadow: 0 3px 0 -1.6px #e2e0bd, 0 4px 0 -2px #39404a; font: 600 15px/1.3 var(--read); color: #39404a; }
+.sheet.nov p:not(.run) { font: 600 calc(clamp(18px, 4.9vw, 20.5px) * var(--ts, 1))/1.72 var(--read); color: #191d24; text-align: justify; text-align-last: right; text-indent: 1.5em; margin: 0; } .sheet.nov p + p:not(.run) { margin-top: .15em; }
+.sheet.nov .run { white-space: normal; } .sheet.nov .pic { margin: 0 0 14px; border-radius: 0; background: #d9d6b0; padding: 0; box-shadow: 0 0 0 2px #23282f, 0 0 0 5px #dedbb6, 0 0 0 6px #23282f; } .sheet.nov .pic img { border-radius: 0; filter: grayscale(1) contrast(1.5) brightness(1.18); mix-blend-mode: multiply; }
+.sheet.nov .pgdots { display: none; } .sheet.nov .foot { display: block; text-align: center; font: 700 16px/1 var(--read); color: #39404a; margin: 14px 0 0; } .sheet.nov .foot::before, .sheet.nov .foot::after { content: ''; display: inline-block; width: 26px; border-top: 1.5px solid; vertical-align: middle; margin: 0 9px; }
+.sheet.nov .btn { margin-top: 12px; }
+.leafout { position: absolute; inset: 0; z-index: 3; margin: auto; transform-origin: 100% 50%; pointer-events: none; animation: leafout .5s cubic-bezier(.45, .05, .6, 1) both; } @keyframes leafout { to { transform: perspective(1500px) rotateY(96deg); } }
+.calm .leafout { display: none; }
+
+/* الورقة اللي تحت الغلاف في الأول */
+.leaf .run { font: 600 14.5px/1.2 var(--read); } .leaf .where { font: 700 18px/1.4 var(--sign); } .leaf .tx { font: 600 calc(17px * var(--ts, 1))/1.62 var(--read); } .leaf .mark { font: 600 14px/1.5 var(--read); }
+@media (min-width: 900px) and (min-height: 560px) { .leaf .tx { font-size: calc(19px * var(--ts, 1)); } }
+@media (max-height: 700px) { .leaf .tx { font-size: calc(15.5px * var(--ts, 1)); line-height: 1.5; } }
+.ag0 { margin: 5px 0 0; } .why2 { display: inline-flex; align-items: center; min-height: 44px; padding: 2px 4px; color: #1d4a6b; font: 700 17px/1.3 var(--read); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+.two2 { margin: 0; padding: 0; list-style: none; counter-reset: n; } .two2 li { counter-increment: n; position: relative; padding: 11px 40px 12px 0; font: 600 calc(18.5px * var(--ts, 1))/1.6 var(--read); color: #1f2a38; border-bottom: 1.5px solid #25344022; } .two2 li::before { content: counter(n, arabic-indic); position: absolute; right: 4px; top: 7px; font: 700 27px/1.3 var(--sign); color: #98273f; }
+
+/* فتحة الكتاب: الكتاب ييجي للنص، الغلاف يتفتح يمين، كام ورقة تتقلب، وندخل جوه الصفحة */
+#start.go { pointer-events: auto; } #start.go .rack { z-index: 40; } #start.go .rack::after { opacity: 0; transition: opacity .35s; }
+#start.go .book.on { transform: translate(calc(var(--cx, 0px) - var(--bw) * .16), var(--cy, 0px)) scale(1.1) rotateY(0) rotateX(4deg); transition: transform .8s cubic-bezier(.3, .7, .25, 1); }
+#start.go.in2 .book.on { transform: translate(var(--cx, 0px), var(--cy, 0px)) scale(var(--zz, 2)); transition: transform .62s cubic-bezier(.55, 0, .7, .6); }
+#start.go .on .front { transform: translateZ(15px) rotateY(176deg); transition: transform 1.05s cubic-bezier(.45, .05, .25, 1) .22s; box-shadow: none; }
+.b3 > .back0 { transform: translateZ(14.9px); transform-origin: 100% 50%; } #start.go .on .back0 { transform: translateZ(14.9px) rotateY(176deg); transition: transform 1.05s cubic-bezier(.45, .05, .25, 1) .22s; }
+.b3 > .back0 i, .b3 > .lv i { position: absolute; inset: 0; backface-visibility: hidden; font-style: normal; overflow: hidden; background: url(../art/page.webp) center / 100% 100%; }
+.b3 > .back0 i, .b3 > .lv i + i { transform: rotateY(180deg); }
+.b3 > .lv { transform-origin: 100% 50%; transform-style: preserve-3d; animation: flip0 .82s cubic-bezier(.4, .1, .3, 1) var(--d) both; } @keyframes flip0 { from { transform: translateZ(var(--z)) rotateY(0); } to { transform: translateZ(var(--z)) rotateY(var(--r)); } }
+.b3 .lv p, .b3 .inner p { margin: 0; padding: 0 9% 0 8%; font: 600 calc(var(--bh) * .0235)/1.62 var(--read); color: #23282f; text-align: justify; text-indent: 1.4em; } .b3 .lv p:first-child { padding-top: 13%; }
+.b3 > .inner { background: url(../art/page.webp) center / 100% 100%; box-shadow: none; } .inner .tp { position: absolute; inset: 9% 9% 7%; display: flex; flex-direction: column; align-items: center; text-align: center; color: #1c2430; box-shadow: 0 0 0 1.5px #39404a, 0 0 0 4px #dedbb6, 0 0 0 5px #39404a; padding: 7% 6%; font: 600 calc(var(--bh) * .026)/1.4 var(--read); }
+.tp b { font: 700 calc(var(--bh) * .036)/1.2 var(--sign); } .tp strong { font: 400 calc(var(--bh) * .125)/1.02 var(--cover); margin: auto 0; } .tp u { text-decoration: none; border-top: 1.5px solid; padding-top: 3%; width: 70%; }
+.pgout { position: absolute; inset: 0; z-index: 90; pointer-events: none; background: url(../art/page.webp) center / cover; animation: pgout .6s ease-out .05s both; } @keyframes pgout { to { opacity: 0; } }
+@media (max-width: 600px) { #veil.page:has(.nov) { padding-inline: 12px; } .nov { padding: 16px 26px 18px 20px; } }
+.sheet.nov .w { text-indent: 0; } #start .leaf .row.m .btn { white-space: nowrap; font-size: 20px; padding-inline: 10px; }
+@media (max-width: 600px) { .leaf:has(.why2) { padding-block: 16px 12px; } .ag0 { margin: 0 0 -4px; } }
+@media (max-width: 600px) { .sheet.nov p:not(.run) { text-align: start; text-align-last: auto; } }

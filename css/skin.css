@@ -1,7 +1,7 @@
 /* الشكل: كل حاجة في الواجهة حاجة حقيقية من الشارع.
    المكان = يافطة مينا زرقا. الوقت = تذكرة ترام. المطلوب = ورقة كشكول. الكلام = قصاصة بلون صاحبها.
    الزراير مقصوصة زي الشخصيات: حافة ورق فاتحة وخط حبر تقيل. */
-:root { --sign: Rakkas, 'Baloo Bhaijaan 2', Tahoma, sans-serif; --read: 'Baloo Bhaijaan 2', Tahoma, sans-serif; --pen: #16171b; --page: #eaebd5; --enamel: #1d4a6b; --rim: #e9dc9a; --cutA: polygon(.6% 7%, 34% 1%, 71% 4%, 99.2% 0, 100% 52%, 98.8% 95%, 58% 98%, 26% 95%, 0 100%, 1% 46%); --cutB: polygon(0 3%, 45% 0, 100% 5%, 99% 60%, 100% 100%, 61% 96%, 1% 98%, .8% 40%); }
+:root { --sign: Rakkas, 'Baloo Bhaijaan 2', Tahoma, sans-serif; --read: Tahoma, sans-serif; --pen: #16171b; --page: #eaebd5; --enamel: #1d4a6b; --rim: #e9dc9a; --cutA: polygon(.6% 7%, 34% 1%, 71% 4%, 99.2% 0, 100% 52%, 98.8% 95%, 58% 98%, 26% 95%, 0 100%, 1% 46%); --cutB: polygon(0 3%, 45% 0, 100% 5%, 99% 60%, 100% 100%, 61% 96%, 1% 98%, .8% 40%); }
 body { font-family: var(--read); font-synthesis: none; }
 h1, h2, h3, .btn, .chip, .opts .btn, .q .btn, .tabs button, .spot b, .stamp, .say > b, #title h2, #start h1, .fend h2, .clk b { font-family: var(--sign); font-weight: 400; letter-spacing: 0; }
 h2 { font-size: 26px; } .slip h3, .scr h3, h3 { font-size: calc(22px * var(--ts, 1)); line-height: 1.25; }

@@ -59,7 +59,7 @@ window.Lift = (() => {
   const quick = /[?&]wahsh/.test(location.search); if (quick) back = true; // مشاهد العدّاد: من غير طلوع
   let got = 0, ready = null, ended = false, rush = quick; const total = ART.length + 2, one = () => got++; let t0 = performance.now();
   for (const n of ART) { const i = new Image(); i.onload = i.onerror = one; i.src = `art/${sharp && /^(tower|street|city$)/.test(n) ? 'hd/' : ''}${n}.webp`; }
-  const fonts = () => document.fonts?.load ? Promise.all(['400 20px Rakkas', '700 18px Amiri'].map(f => document.fonts.load(f, 'طالع'))).catch(() => {}) : Promise.resolve();
+  const fonts = () => document.fonts?.load ? Promise.all(['400 20px Rakkas', '700 18px Amiri', '600 18px Gib', '700 18px Gib', '700 18px "Gib Head"'].map(f => document.fonts.load(f, 'طالع'))).catch(() => {}) : Promise.resolve();
   addEventListener('DOMContentLoaded', () => { one(); fonts().then(() => { box.classList.add('font'); one(); }); setTimeout(() => box.classList.add('font'), 4000); });
 
   /* ─── الصوت: موتور واطي بيعلى وبيهدى مع السرعة، وتكّة خفيفة مع كل دور ───
