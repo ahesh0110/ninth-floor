@@ -1,0 +1,8 @@
+/* روح الشخصيات: حكاية كل واحد، والحاجة اللي اداهالك */
+.lifeh { margin: 20px 2px 8px; font: 400 calc(25px * var(--ts, 1))/1.3 var(--sign); color: #98273f; }
+.diary { padding: 4px 18px 8px; } .paper.diary::before { background: #eceed2; border-radius: 0; box-shadow: none; }
+.diary p { margin: 0; padding: 12px 0; font-size: calc(18.5px * var(--ts, 1)); font-weight: 500; line-height: 1.8; color: #14181c; } .diary p + p { border-top: 1.5px solid #25344026; }
+.diary .rest { color: #35503f; font-size: calc(16.5px * var(--ts, 1)); font-weight: 600; } .lnote { margin: 12px 4px; font-weight: 600; font-size: calc(16.5px * var(--ts, 1)); color: #365053; }
+.kept { display: flex; align-items: center; gap: 16px; padding: 14px 18px; } .paper.kept::before { background: #d3dbc6; border-radius: 0; box-shadow: none; } .kept svg { width: 82px; height: 82px; flex: none; rotate: -6deg; filter: drop-shadow(-2px 3px 0 #25344040); }
+.kept b { font-size: calc(19px * var(--ts, 1)); line-height: 1.3; } .kept p { margin: 3px 0 0; font-size: calc(17.5px * var(--ts, 1)); line-height: 1.65; font-weight: 500; color: #14181c; }
+.ppl.trs { margin-bottom: 14px; } .ppl.trs .mug0 { height: 66px; width: 58px; } .ppl .unread b { color: #98273f; } .ppl .unread b::after { content: 'سطر جديد'; display: block; font: 400 16px/1.2 var(--sign); }
