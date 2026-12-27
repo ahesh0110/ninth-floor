@@ -101,10 +101,10 @@ window.Prowl = K => {
 
   /* ─── ألعاب الفصول ─── */
   const GAMES = {
-    async count() { const Z = C().count; let clean = 1; K.look(5); for (let r = 0; r < Z.rounds.length; r++) { const n = Z.rounds[r]; await talk([Z.ready[r]], 'count-' + r); K.look(n == 9 ? 7 : 5, n == 9); await wait(900); const fl = n == 9 ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : mix([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, n), host = $('#dolls'); K.host().innerHTML = '<div class="paper slip"><p>عدّ معاه...</p></div>';
+    async count() { const Z = C().count; let clean = 1; K.look(5); K.offAll(1); for (let r = 0; r < Z.rounds.length; r++) { const n = Z.rounds[r]; await talk([Z.ready[r]], 'count-' + r); K.look(n == 9 ? 7 : 5, n == 9); await wait(900); const fl = n == 9 ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : mix([1, 2, 3, 4, 5, 6, 7, 8]).slice(0, n), host = $('#dolls'); K.host().innerHTML = '<div class="paper slip"><p>عدّ معاه...</p></div>';
         for (const f of fl) { const w = K.glow(f); host.append(w); S.fx('switch', { v: .5 }); if (f == 9) S.fx('bell', { wrong: 1, v: .4 }); await wait(r == 0 ? 640 : r == 1 ? 380 : 430); if (r < 2) w.classList.add('bye'); setTimeout(() => w.remove(), r < 2 ? 260 : f == 9 ? 900 : 2600); if (r < 2) await wait(120); } await wait(500);
         const opts = mix([n, n - 1, n == 9 ? 7 : n + 1]).sort((a, b) => a - b); cur = { ok: opts.indexOf(n) }; const i = await choose(opts.map(AR), Z.ask); cur = null; if (opts[i] != n) { clean = 0; S.fx('thud'); await talk([Z.no], 'count-no'); r--; continue; } S.fx('clue'); await talk([Z.ok[r]], 'count-ok' + r); }
-      if (clean) { K.back(1); toast(Z.perfect); } },
+      K.offAll(0); if (clean) { K.back(1); toast(Z.perfect); } },
 
     async fuse() { const Z = C().fuse, top = mix([1, 2, 3, 4, 5, 6, 7, 8, 9]), X = i => 26 + i * 43.5, y0 = 66, y1 = 336, col = ['#98273f', '#1d4a6b', '#547568'], ORD = K.ord; let miss = 0; const bot = mix([0, 1, 2, 3, 4, 5, 6, 7, 8]); // bot[i]: السكينة اللي واصل ليها سلك المكان i
       const wires = top.map((f, i) => { const a = X(i), b = X(bot[i]), m = (y0 + y1) / 2, w = (i % 2 ? 1 : -1) * (30 + i * 5), d = `M${a} ${y0}C${a + w} ${m - 40} ${b - w} ${m + 30} ${b} ${y1}`; return `<path d="${d}" stroke="#14181c" stroke-width="9"/><path d="${d}" stroke="${col[(i * 2 + (f == 9 ? 1 : 0)) % 3]}" stroke-width="5.500"/>`; }).join('');
