@@ -43,3 +43,7 @@
 .sheet.nov .w { text-indent: 0; } #start .leaf .row.m .btn { white-space: nowrap; font-size: 20px; padding-inline: 10px; }
 @media (max-width: 600px) { .leaf:has(.why2) { padding-block: 16px 12px; } .ag0 { margin: 0 0 -4px; } }
 @media (max-width: 600px) { .sheet.nov p:not(.run) { text-align: start; text-align-last: auto; } }
+
+/* نوع الخط من الإعدادات */
+html[data-ft=naskh] { --talk: 'Noto Naskh Arabic', Gib, serif; --read: 'Noto Naskh Arabic', Gib, serif; } html[data-ft=round] { --read: 'Baloo Bhaijaan 2', Tahoma, sans-serif; } html[data-ft=ruqaa] { --talk: 'Aref Ruqaa', Gib, serif; --read: 'Aref Ruqaa', Gib, serif; }
+.fts label { min-height: 104px; } .fts span { display: block; margin: 1px -26px 0 0; font-size: 20px; line-height: 1.55; white-space: nowrap; overflow: hidden; } .ft-gib span { font-family: Gib; } .ft-naskh span { font-family: 'Noto Naskh Arabic', Gib; font-size: 18px; } .ft-round span { font-family: 'Baloo Bhaijaan 2'; font-size: 18px; } .ft-ruqaa span { font-family: 'Aref Ruqaa'; }
