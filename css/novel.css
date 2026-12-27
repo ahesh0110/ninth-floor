@@ -56,3 +56,20 @@ html[data-ft=naskh] { --talk: 'Noto Naskh Arabic', Gib, serif; --read: 'Noto Nas
 .sheet.nov .prev p:not(.chno) { font-size: calc(clamp(16.5px, 4.4vw, 18.5px) * var(--ts, 1)); line-height: 1.6; }
 @media (max-height: 700px) { .prev img { height: calc(var(--vh, 1vh) * 17); object-fit: contain; } .sheet.nov .prev p:not(.chno) { line-height: 1.5; } }
 @media (max-height: 600px) { #veil.page:has(.prev) { padding-block: 4px; } .nov:has(.prev) { padding-block: 10px 12px; max-height: calc(100dvh - 8px); } .nov:has(.prev) .run { margin-bottom: 7px; } .sheet.nov .prev .chno { font-size: 15px; } .sheet .prev h2 { font-size: 23px; } .prev img { height: calc(var(--vh, 1vh) * 12.5); margin: 0; } .prev h3 { font-size: 16px; margin-bottom: 2px; } .sheet.nov .prev p:not(.chno) { font-size: calc(15.5px * var(--ts, 1)); line-height: 1.42; } .nov:has(.prev) .foot { margin-top: 6px; } .nov:has(.prev) .btn { margin-top: 6px; } }
+
+/* صفحة النوتة: كراسة واحدة مسطّرة. الهامش الأحمر فيه الاسم، والكلام كله واقف على السطور */
+.nbk { --ln: calc(32px * var(--ts, 1)); --mg: 96px; position: relative; margin: -6px -4px 0; padding-bottom: var(--ln); background: linear-gradient(#98273f88 0 0) right var(--mg) top / 1.5px 100% no-repeat, linear-gradient(#98273f44 0 0) right calc(var(--mg) + 4px) top / 1px 100% no-repeat, repeating-linear-gradient(#0000 0 calc(var(--ln) - 1px), #2f66903d calc(var(--ln) - 1px) var(--ln)); }
+#dlg .nbk h3 { margin: 0; padding: var(--ln) calc(var(--mg) + 14px) 0 4px; font: 700 calc(20px * var(--ts, 1))/var(--ln) var(--sign); color: #98273f; } #dlg .nbk h3:first-child { padding-top: 0; }
+.nbk dl { margin: 0; } .nbk dl > div { display: flex; } .nbk dt { flex: none; width: var(--mg); padding-inline: 2px 8px; font: 700 calc(16px * var(--ts, 1))/var(--ln) var(--read); color: #1d4a6b; white-space: nowrap; text-align: start; overflow: hidden; } .nbk dd { flex: 1; min-width: 0; margin: 0; padding-inline: 14px 4px; }
+#dlg .nbk dd p, .nbk em { margin: 0; font: 600 calc(18px * var(--ts, 1))/var(--ln) var(--read); color: #1f2a38; } .nbk em { display: block; font-style: normal; color: #98273f; }
+.nbk .rule dt { text-align: center; } .nbk .broke span { color: #1f2a38a0; background: linear-gradient(#98273f, #98273f) 0 54% / 100% 2px no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.nbk .rip { margin: 0; padding: 0 calc(var(--mg) + 14px) 0 4px; border: 0; text-align: start; font: 600 calc(17px * var(--ts, 1))/var(--ln) var(--read); }
+.nbk textarea { display: block; width: calc(100% - var(--mg) - 10px); margin-right: calc(var(--mg) + 10px); min-height: calc(var(--ln) * 5); padding: 0 4px; border: 0; border-radius: 0; background: none; font: 600 calc(18px * var(--ts, 1))/var(--ln) var(--read); color: #1d4a6b; resize: none; } .nbk textarea:focus-visible { outline: 2px solid #1d4a6b66; }
+@media (max-width: 350px) { .nbk { --mg: 86px; } .nbk dt { font-size: 14.5px; } }
+/* لغز أم السيد: ورقة، والرد بيتكتب على سطر */
+.rid p { font-size: 1.12em; line-height: 1.75; margin: 0 0 8px; }
+.rid input { display: block; width: 100%; box-sizing: border-box; padding: 6px 4px 4px; border: 0; border-bottom: 2px solid #253440; border-radius: 0; background: none; font: inherit; font-size: max(16px, 1.15em); color: #1d4a6b; text-align: center; }
+.rid input:focus { outline: 0; border-bottom-color: #98273f; }
+.rid input::placeholder { color: #253440; opacity: .55; }
+/* علامات الترقيم في الحوار: أوضح من الحروف، وبعدها مسافة تفصل الجملة عن اللي بعدها */
+.pt { font-style: normal; font-weight: 800; font-size: 1.28em; line-height: 0; margin-inline: .04em .16em; letter-spacing: .02em; }

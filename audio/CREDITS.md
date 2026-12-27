@@ -28,5 +28,6 @@
 | نقط ميه | Dripping water loop | qubodup |
 | مطر ورعد | Rain on Window Loop / Rain + Long Thunder | alxl / WuxiaScrub |
 | شارع، هوا، كلب | High traffic road sounds / Mild Wind Background Noise / Dog barking mono | IgnasD / Bashar3A / HaelDB |
+| الجراب والساعة وبيبان الشقق والمحلات | RPG Audio، ومعاه نغمات خفيفة متولّدة | Kenney |
 
 صفارة القطر والورق والموسيقى وهمهمة الشخصيات متولّدين بالكود (js/audio.js). تجهيز الملفات: `python3 tools/takes.py <فولدر المصادر> audio`.

@@ -49,3 +49,13 @@
 .sh-act:has(> .sh-tip) { min-height: 0; margin-top: -13px; justify-content: flex-start; direction: ltr; }
 .sh-tip { flex: none; direction: rtl; margin-left: 16px; padding: 5px 18px 9px 26px; rotate: -1.8deg; font: 700 calc(18px * var(--ts, 1))/1.35 'Aref Ruqaa', var(--sign); color: #22324a; background: radial-gradient(circle at 100% 0, #0000 0, #0000 0), linear-gradient(170deg, #f0dd86, #dcc768); clip-path: polygon(0 3%, 97% 0, 100% 46%, 97.5% 100%, 45% 96%, 1% 100%, 0 50%); }
 @media (max-height: 620px) { .sh-say.paper { min-height: 74px; padding: 20px 18px 18px; } }
+
+/* القهوة: أوضة كاملة بزاوية من فوق */
+#shopv[data-s=ahwa] { --s: calc(var(--vh, 1vh) * 100 / 1400); background: #191416; touch-action: none; } #shopv[data-s=ahwa] .sh-pic { will-change: transform; }
+[data-s=ahwa] .sh-win { left: 65%; top: 22.6%; width: 23.5%; height: 25%; overflow: visible; } [data-s=ahwa] .keeper { height: calc(var(--s) * 334); clip-path: none; }
+.sh-grp { position: absolute; background: 0 0 / 200% 100% no-repeat; animation: grp 4.4s steps(1) infinite; pointer-events: none; } @keyframes grp { 0% { background-position-x: 0; } 62% { background-position-x: 100%; } } .calm .sh-grp { animation: none; }
+[data-s=ahwa] .sh-goods button { width: 11.5%; left: calc(69% + var(--i) * 12%); top: calc(36.8% + var(--i) * 4.95%); } [data-s=ahwa] .sh-goods b { bottom: -22px; font-size: 14px; padding: 4px 7px 5px; }
+@media (min-width: 900px) and (min-height: 600px) { #shopv[data-s=ahwa] { --s: calc(var(--vh, 1vh) * 100 / 1290); } }
+[data-s=ahwa] .cust { left: 52%; bottom: 35%; width: 16%; transform: translate(-350%, -57%); } [data-s=ahwa] .cust.here { transform: none; } [data-s=ahwa] .cust.off { transform: translate(-350%, -57%); }
+[data-s=ahwa] .kb { left: 66%; bottom: 78%; }
+[data-s=ahwa] .sh-pic::after { content: ''; position: absolute; left: -40%; width: 180%; height: 100%; pointer-events: none; background: radial-gradient(ellipse 46% 52% at 50% 46%, #0000 55%, #0b0a0eb0); }
