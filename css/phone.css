@@ -5,7 +5,7 @@ html, body, #app, dialog, #veil { touch-action: pan-x pan-y; } html { -webkit-te
 
 /* ── lite: نفس الشكل من غير دمج ألوان ولا فلاتر شغالة طول الوقت ── */
 .lite .dusk { mix-blend-mode: normal; background: linear-gradient(#0d1726, #131d2c 55%, #17181e); opacity: calc(var(--nt, .4) * .6); }
-.lite #glow { mix-blend-mode: normal; opacity: min(1, var(--nt, .4) * 1.35); } .lite #glow .lights { opacity: calc(.4 + .55 * var(--win, 1)); }
+.lite #glow { mix-blend-mode: normal; opacity: calc(var(--nt, .4) * .82); }
 .lite .city.cl img, .lite .gz { filter: none; } .lite .stars, .lite .clouds, .lite .bag, .lite .cat { animation: none; } .lite .bag { display: none; }
 .lite #dolls .puppet, .lite #dollsBack .puppet, .lite #dollsBack .arm, .lite #dollsBack .head { animation: none; } .lite #dolls .talking .puppet { animation: speak .5s ease-in-out infinite alternate; } .lite .shade { filter: brightness(0); opacity: .3; }
 .lite .item::after { filter: none; box-shadow: none; } .lite #start h1 img, .lite .leaf::before { filter: none; }
