@@ -132,3 +132,23 @@ html, body, #app, dialog, #veil { touch-action: pan-x pan-y; } html { -webkit-te
   #veil .np-front h3 { font-size: calc(clamp(34px, 10.4vw, 50px) * var(--ts, 1)); }
 }
 #app:has(#night, #film, #hide, #stalk, .gm) #toast { visibility: hidden; }
+/* ورقة واحد لسه ما قابلتوش: مكان الصورة ما يغطيش اسمه */
+.big.who { grid-template-columns: auto minmax(0, 1fr); gap: 0 14px; align-items: center; } .big.who > .mug0 { width: 62px; height: 70px; margin: 0; }
+@media (max-width: 430px) and (orientation: portrait) {
+  /* عرض اللسان على قد كلمته */
+  .tabs:not(:has(button:nth-child(8))) button { flex: 1 1 auto; padding-inline: 4px; } .tabs button.on { font-size: clamp(14.5px, 4.3vw, 17px); }
+  .proof ~ .row > .btn { flex: 1 1 auto; white-space: nowrap; font-size: calc(17px * var(--ts, 1)); padding-inline: 8px; }
+  #shopv .sh-act .btn { white-space: nowrap; padding-inline: 6px; }
+}
+.np .big.who .role { overflow: visible; white-space: normal; line-height: 1.6; }
+/* ورق الألعاب الصغيرة مقطوع بالإيد زي باقي الورق */
+.gm > .paper::before { border-radius: 0; box-shadow: none; clip-path: var(--t1); } .gm > .paper::after { display: none; } .gm > .paper { filter: drop-shadow(-3px 7px 4px #0009); }
+@media (max-height: 900px) { .gm > .paper > p:first-of-type { font-size: calc(16px * var(--ts, 1)); line-height: 1.5; } .r79 { min-height: 74px; } .r79 span:not(.mug) { min-height: 40px; } .t79 .tk { grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 5px; padding: 6px 4px; } .tk .mug { height: 32px; } }
+/* الإعدادات: قصاصة بتتزحلق بدل الزرار المدوّر */
+input[type=checkbox] { border-radius: 0; box-shadow: none; clip-path: polygon(0 9%, 31% 0, 64% 7%, 100% 2%, 97% 48%, 100% 93%, 58% 100%, 27% 94%, 3% 100%, 2% 52%); } input[type=checkbox]::after { border-radius: 0; box-shadow: none; clip-path: polygon(8% 0, 96% 7%, 100% 90%, 52% 100%, 0 93%); }
+select, textarea { border-radius: 0; }
+.gq { gap: 10px 9px; } .gq label { border: 0; background: #ecedd8; padding: 11px 34px 13px 9px; clip-path: polygon(0 3%, 24% 0, 53% 3%, 79% 0, 100% 2%, 98.6% 46%, 100% 97%, 68% 100%, 37% 97.5%, 12% 100%, .8% 97%, 1.6% 52%); }
+.gq label:has(:checked) { background: #f5f6e6; } .gq label:has(:checked) b { color: #98273f; } .gq label:has(:focus-visible) { outline: 0; box-shadow: inset 0 0 0 3px #1d4a6b; }
+.gq input { appearance: none; -webkit-appearance: none; right: 9px; top: 15px; width: 17px; height: 17px; border: 2px solid #3c4041; border-radius: 46% 54% 51% 49% / 53% 47% 55% 45%; outline: 0; background: none; } .gq input:checked { border-color: #98273f; background: radial-gradient(ellipse 52% 46% at 47% 52%, #98273f 92%, #0000); rotate: -12deg; }
+.gq label > span { display: block; font-size: min(1em, 4.6vw); line-height: 1.5; letter-spacing: 0; }
+.gq b { line-height: 1.6; } .fts label > span { overflow: visible; } .arch .set { margin-block: 5px; } .arch .set label { line-height: 1.45; }

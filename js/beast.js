@@ -8,7 +8,7 @@ window.Beast = (() => {
   const EYES = [[160, 151, 17, 259, 152, 18], [160, 151, 17, 259, 152, 18], [160, 151, 17, 259, 152, 18], [160, 151, 17, 259, 152, 18], null, [236, 145, 17, 310, 169, 11], [112, 164, 11, 182, 148, 17], [163, 112, 15, 254, 112, 15]];
   const PI = Math.PI, rnd = (a, b) => a + Math.random() * (b - a), wait = ms => new Promise(r => setTimeout(r, ms)), lite = () => document.documentElement.classList.contains('lite'), calm = () => document.documentElement.classList.contains('calm');
   let img = null, k = 1, ready = null;
-  const load = () => ready ||= (async () => { const s = lite() ? '-s' : ''; k = s ? .5 : 1; const i = new Image(); i.src = `art/rig${s}.webp`; await i.decode(); img = i; return true; })().catch(() => { ready = null; return false; });
+  const load = () => ready ||= (async () => { const s = lite() ? '-s' : ''; k = s ? .5 : 1; const i = new Image(); i.src = `art/rig${s}.webp`; await i.decode(); img = await Promise.resolve(window.createImageBitmap?.(i)).catch(() => 0) || i; return true; })().catch(() => { ready = null; return false; });
   const put = (x, n, X, Y, W, H) => { const r = A[n]; x.drawImage(img, r[0] * k, r[1] * k, r[2] * k, r[3] * k, X, Y, W, H); };
   const seg = (x, n, a, b, s, over = 1) => { const r = A[n], d = Math.hypot(b[0] - a[0], b[1] - a[1]) * over; x.save(); x.translate(a[0], a[1]); x.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]) - PI / 2); put(x, n, -r[2] * s / 2, -d * .07, r[2] * s, d * 1.14); x.restore(); };
   // الدراع: كتف، كوع، كوع تاني، رسغ. نوصل للهدف من مكاننا الحالي، فالحركة بتفضل متصلة
