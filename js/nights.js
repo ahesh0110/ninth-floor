@@ -15,14 +15,14 @@ window.Nights = K => {
   const cap = (h, cls = '') => { const c = q('.ncap'); c.className = 'ncap ' + cls; c.innerHTML = h; }, note = (t, cls = 'how') => cap(t ? `<p>${esc(t)}</p>` : '', cls);
   const tap = (ms = 240) => new Promise(r => { const t0 = performance.now(), f = e => { if (e.type == 'keydown' && !['Enter', ' ', 'ArrowLeft'].includes(e.key)) return; if (e.target.closest?.('[data-quit]') || performance.now() - t0 < ms) return; e.preventDefault(); root.removeEventListener('click', f); removeEventListener('keydown', f); S.fx('tick'); r(); }; root.addEventListener('click', f); addEventListener('keydown', f); });
   // كلام سطر سطر. ضغطة في أي مكان بتكمّل
-  async function tell(lines, id = 'n') {
+  async function tell(lines, id = 'n', first = 240) {
     for (const [i, s] of (lines || []).entries()) { if (!root.isConnected) return; const l = parse(s); if (!ok(l)) continue;
       if ('cue' in l) { S.fx(l.cue.replace('!', ''), l.cue.endsWith('!') ? { wrong: 1 } : {}); cap(''); await wait(K.calm() ? 350 : 750); continue; }
       const c = Cx().characters[l.who], d = dolls[l.who], name = c ? c.short : l.name && !['الراوي', 'أنت'].includes(l.name) ? l.name : '';
       cap(`<div class="${name ? 'ch' : l.who == 'you' ? 'you' : 'nar'}">${name ? `<b>${esc(name)}</b>` : ''}<p>${rich(l.text).replace(/class="w/g, 'class="w on')}</p><i class="more"></i></div>`); let mo = 0;
       if (l.who != 'narrator') S.say(l.who, L.plain(l.text), l.mood, c?.voice, `night-${id}-${i}`);
       if (d) { face(d, l.mood); d.classList.add('talking'); pose(d, l.move); const end = performance.now() + S.span(l.who, L.plain(l.text), c?.voice) * 1000; mo = setInterval(() => { if (performance.now() > end) { clearInterval(mo); d.classList.remove('talking'); return K.frame(d, l.mood); } K.frame(d, Math.random() < .55 ? 'talk' : l.mood); }, 120); }
-      await tap(); clearInterval(mo); d?.classList.remove('talking'); S.hush(); }
+      await tap(i ? 240 : first); clearInterval(mo); d?.classList.remove('talking'); S.hush(); }
     cap(''); }
   const ask = (opts, head = '') => new Promise(r => { if (head) note(head, "askq"); const c = q('.nctl'); c.innerHTML = opts.map((o, i) => o == null ? '' : `<button class="paper btn ${o.cls || ''}" data-n="${i}">${esc(o.t ?? o)}</button>`).join(''); c.onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; S.fx('tick'); c.onclick = null; c.innerHTML = ''; r(+b.dataset.n); }; });
   const paid = (n, t = '') => { if (!n) return; if (n > 0) K.toast(`${t} ${K.lose(n)}`.trim()); else { K.back(-n); K.toast(`${t} كسبت ${-n == 1 ? 'دقيقة' : -n == 2 ? 'دقيقتين' : AR(-n) + ' دقايق'}.`.trim()); } };
@@ -120,5 +120,5 @@ window.Nights = K => {
     S.quiet(0, .5); await ready(); await wait(900); S.fx('bell'); buzz(60); await wait(1900); await tell(v.lines, 'clk' + times); S.quiet(.15, 1); const ws = [...root.querySelectorAll('.bld i:not(.you)')].sort(() => Math.random() - .5), step = K.calm() ? 8 : 95; for (const [i, w] of ws.entries()) { w.classList.add('off'); if (i % 3 == 0) S.fx('rotor'); await wait(step); } await wait(700); await tell(v.dark, 'clkd' + times); root.classList.add('peer'); S.fx(soft() ? 'breath' : 'dreadhit'); await wait(1600);
     const a = v.o[await ask(v.o.map(x => x.t), v.ask)]; S.fx(a.off ? 'stamp' : 'heart'); if (a.off) q('.you').classList.add('off'); await wait(700); await tell(a.lines, 'clka' + times); root.classList.remove('peer'); S.fx('bell'); await wait(900); S.quiet(1, 2); await close(); }
 
-  return { phone, eye, torch, mask, past, clock, get open() { return !!root?.isConnected; } };
+  return { kit: { open, tell, tap, ask, cap, note, actor, ready, close: async r => { root = r; await close(); }, get root() { return root; } }, phone, eye, torch, mask, past, clock, get open() { return !!root?.isConnected; } };
 };
