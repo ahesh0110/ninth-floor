@@ -67,7 +67,7 @@ window.Prowl = K => {
   async function accuse() { const B = C().blame; if (F().has('blame_wait') && (P().b || 0) < (G().bw || 0)) return; K.busy(1); await talk(B.open, 'blame'); await naming(); K.busy(-1); K.save(); K.idle(); }
   async function naming() { const B = C().blame; for (;;) { const o = mix(B.o), i = await choose([...o.map(x => x.t), B.later], B.q); if (i == o.length) { F().add('blame_wait'); G().bw = P().b + 8; await talk(B.wait, 'blame-w'); toast(K.lose(2)); return; }
       const x = o[i], c = await K.pick(B.prove[0], B.prove[1], 'استنى، هغيّر الاسم'); if (!c) continue; if (x.ok && !x.ok.includes(c)) { await talk(x.no, 'blame-no'); continue; }
-      F().add('blamed'); S.fx('stamp'); if (x.k == 'all') { F().add('blame_all'); await talk(x.lines, 'blame-all'); K.back(x.back); toast(`كسبت ${AR(x.back)} دقايق.`); return; }
+      F().add('blamed'); S.fx('stamp'); if (x.k == 'all') { F().add('blame_all'); await talk(x.lines, 'blame-all'); K.back(x.back); toast(`كسبت ${K.mins(x.back)}.`); return; }
       await talk(x.lines, 'blame-' + x.k); F().add('held_' + x.k); (G().heldAt ||= {})[x.k] = G().pos[x.k]; G().pos[x.k] = 'kiosk'; F().delete('gone_' + x.k); setAny(); toast(B.said, 5200); return; } }
   async function free(k) { const B = C().blame; K.busy(1); const c = await K.pick(B.btn, B.ask, 'رجوع'); if (!c) { K.busy(-1); return K.idle(); } if (!B.free.includes(c)) { await talk(B.nofree, 'free-no'); toast(K.bad(1)); K.busy(-1); K.hud(); return K.idle(); }
     await talk(B.freed, 'freed'); F().delete('held_' + k); G().pos[k] = G().heldAt?.[k] || C().characters[k].home; if (G().pos[k] == 'kiosk') G().pos[k] = C().characters[k].home; K.redraw(); await talk([B.back[k]], 'freed-' + k); toast(K.bad(4)); K.busy(-1); K.hud(); K.save(); K.idle(); }

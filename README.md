@@ -1,6 +1,6 @@
 # El-Addad (العدّاد)
 
-An Arabic horror detective game that runs in the browser. Sami, a lift technician, went up to fix the lift in building 13 and never came back down. The neighbours swear the building has eight floors. At night, it has nine.
+An Arabic horror detective game that runs in the browser. Sami, a lift technician, went up to fix the lift in building 13 and never came back down. He told his mother he would be back in a quarter of an hour. That was two days ago, and nobody saw him leave.
 
 ### [▶ Play it now](https://ahesh0110.github.io/ninth-floor/)
 

@@ -1,21 +1,21 @@
-/* التعليم: سبع خطوات سريعة قبل أول رواية. كل خطوة بتتعمل بالإيد، مش بتتقري بس.
-   بيظهر مرة واحدة لوحده، وبعدها من زرار «إزاي تلعب». */
+/* التعليم: كل خطوة بتتعمل بالإيد، مش بتتقري بس. اللاعب الجديد بتجيله كل خطوة لوحدها جوه اللعب أول ما يحتاجها (one)،
+   والسبع خطوات ورا بعض من زرار «إزاي تلعب». */
 window.Learn = K => {
   const { el, esc, S, AR, face } = K, wait = ms => new Promise(r => setTimeout(r, ms));
   const STEPS = [
     { t: 'سامي اختفى', p: 'سامي فني أسانسير. طلع عمارة ١٣ يصلّح الأسانسير، وما نزلش. إنت المفتش يحيى، وعليك تعرف راح فين.', pic: '<img class="lp" src="art/sc-lift.webp" alt="">', free: 1 },
     { t: 'اتكلم مع الناس', p: 'دوس على أي حد عشان تسمعه. جرّب مع عم رجب.', ok: 'كده بالظبط. ولو عايز تقفل الكلام، دوس برّه المربع.', run: talk },
-    { t: 'انقلهم', p: 'الناس بتقول كلام مختلف لما تغيّر مكانها. اسحب عم رجب لحد الأسانسير، أو دوس عليه وبعدين دوس على المكان.', ok: 'تمام. في اللعبة، المكان الصح بيطلّع منه كلام كان مخبيه.', run: move },
-    { t: 'قرّب وبعّد', p: '', ok: 'كده بالظبط. الحركة دي شغالة في الشارع وجوه الشقق وعلى أي كلام.', run: pinch },
-    { t: 'امسك الكدبة', p: 'الكلام المهم بيتحفظ في الجراب. لو دليلين مش راكبين على بعض، اربطهم. دوس على الورقتين.', ok: 'ده تناقض. وكل تناقض بيقرّبك من سامي.', run: link },
+    { t: 'انقلهم', p: 'الناس بتقول كلام مختلف لما تغيّر مكانها. اسحب عم رجب لحد الأسانسير، أو دوس عليه وبعدين دوس على المكان.', ok: 'تمام. في اللعبة، المكان الصح بيطلّع منه كلام كان مخبيه.', run: move, id: 'move' },
+    { t: 'قرّب وبعّد', p: '', ok: 'كده بالظبط. الحركة دي شغالة في الشارع وجوه الشقق وعلى أي كلام.', run: pinch, id: 'pinch' },
+    { t: 'امسك الكدبة', p: 'الكلام المهم بيتحفظ في الجراب. لو دليلين مش راكبين على بعض، اربطهم. دوس على الورقتين.', ok: 'ده تناقض. وكل تناقض بيقرّبك من سامي.', run: link, id: 'link' },
     { t: 'الوقت الضايع', p: 'كل ما تربط غلط أو تتهم غلط، بتضيع دقايق من الليلة. جرّب تغلط وبص على ساعة الجيب.', ok: 'الغلطة بتاخد لحد خمس دقايق، وبتتعلّم جنب الساعة. التالتة ليها حساب، ولو كترت ممكن ترجع لأول الفصل.', run: waste },
-    { t: 'لو اسم سامي راح', p: 'اسم سامي جنب الساعة بيبهت مع كل دقيقة بتضيع. لو ضاعت ربع ساعة، الاسم بيتمسح والناس بتنساه.', ok: 'ساعتها هتكمّل لعب عادي، بس النهاية هتتغير. ولو ده حصل، ارجع لأي فصل من الترس اللي فوق والعبه تاني.', run: fade }];
+    { t: 'لو اسم سامي راح', p: 'اسم سامي جنب الساعة بيبهت مع كل دقيقة بتضيع. لو ضاعت ربع ساعة، الاسم بيتمسح والناس بتنساه.', ok: 'ساعتها هتكمّل لعب عادي، بس النهاية هتتغير. ولو ده حصل، ارجع لأي فصل من الترس اللي فوق والعبه تاني.', run: fade, id: 'fade' }];
   const clockIn = (h, t, x) => { h.innerHTML = '<div class="wk"></div>' + x; const e = K.kit.make('div'), w = K.kit.Watch(e); h.firstChild.append(e); w.near = () => {}; w.to(t); w.name('سامي', 1); return [e, w]; };
-  let box, n = 0;
+  let box, n = 0, solo = 0, left = null;
   const say = (h, who, t) => { h.querySelector('.lb')?.remove(); h.append(el(`<p class="lb">${who ? `<b>${esc(who)}</b>` : ''}${esc(t)}</p>`)); };
   const man = (h, x) => { K.cast(); const d = K.doll('ragab', 0, 0, 0); d.classList.add('ld'); d.style.left = x + '%'; h.append(d); return d; };
   const won = () => { S.fx('clue'); const s = STEPS[n], p = box.querySelector('.lt'); p.textContent = s.ok; p.classList.add('ok'); next(true); };
-  const next = on => { const b = box.querySelector('[data-n]'); b.disabled = !on; b.textContent = n == STEPS.length - 1 ? 'يلا نبدأ' : on ? 'اللي بعده' : 'جرّب الأول'; b.classList.toggle('pri', on); };
+  const next = on => { const b = box.querySelector('[data-n]'); b.disabled = !on; b.textContent = solo ? (on ? 'كمّل' : 'جرّب الأول') : n == STEPS.length - 1 ? 'يلا نبدأ' : on ? 'اللي بعده' : 'جرّب الأول'; b.classList.toggle('pri', on); };
   const once = f => { let d = 0; return (...a) => d++ || f(...a); };
 
   function talk(h) { h.classList.add('street'); const d = man(h, 50); h.append(el('<i class="tap" style="left:50%;top:44%"></i>')); d.onclick = once(async () => { h.querySelector('.tap').remove(); face(d, 'talk'); d.classList.add('talking'); S.fx('page'); say(h, 'عم رجب', 'سامي؟ قال لي ربع ساعة ونازل. ده كان يوم التلات.'); await wait(1500); d.classList.remove('talking'); face(d, 'nervous'); won(); }); }
@@ -30,11 +30,15 @@ window.Learn = K => {
       fin = once(async () => { hand.remove(); await wait(700); if (h.classList.contains('zz')) won(); }), size = v => { z = Math.min(2.4, Math.max(1, v)); pic.style.scale = z; if (z > 1.35) two(); }, text = v => { const t = Math.round(Math.min(1.4, Math.max(.9, v)) * 20) / 20; if (t != K.text()) { K.text(t); K.text(t, 1); fin(); } };
     h.ontouchstart = e => { e.stopPropagation(); if (e.touches.length == 2) { g = gap(e.touches); z0 = part == 1 ? z : K.text(); } }; h.ontouchmove = e => { e.stopPropagation(); if (e.cancelable) e.preventDefault(); if (g && e.touches.length == 2) (part == 1 ? size : text)(z0 * gap(e.touches) / g); }; h.ontouchend = e => { e.stopPropagation(); if (e.touches.length < 2) g = 0; };
     h.onwheel = e => { e.preventDefault(); e.stopPropagation(); const d = e.deltaY < 0 ? 1 : -1; part == 1 ? size(z + d * .2) : text(K.text() + d * .05); }; setTimeout(() => h.classList.contains('zz') && next(true), 9000); } // اللي مش قادر يعملها يعدّي عادي
-  function link(h) { h.innerHTML = `<div class="lc">${[['عم رجب', 'العمارة تمن أدوار.'], ['دفتر النور', 'عمارة ١٣ فيها تسع عدادات.']].map(([a, b]) => `<button><b>${a}</b>${b}</button>`).join('')}</div>`; const on = new Set; h.querySelectorAll('button').forEach(b => b.onclick = async () => { if (on.size > 1) return; on.add(b); b.classList.add('on'); S.fx('tick'); if (on.size == 2) { S.fx('stamp'); h.append(el('<span class="stamp">تناقض</span>')); await wait(600); won(); } }); }
+  function link(h) { h.innerHTML = `<div class="lc">${[['النقيب حسام', 'سامي اتخانق مع مراته وسافر.'], ['أم سامي', 'ابني لسه ما اتجوزش.']].map(([a, b]) => `<button><b>${a}</b>${b}</button>`).join('')}</div>`; const on = new Set; h.querySelectorAll('button').forEach(b => b.onclick = async () => { if (on.size > 1) return; on.add(b); b.classList.add('on'); S.fx('tick'); if (on.size == 2) { S.fx('stamp'); h.append(el('<span class="stamp">تناقض</span>')); await wait(600); won(); } }); }
   function waste(h) { const [e0, w] = clockIn(h, 755, '<button class="paper btn">اربط دليلين غلط</button>'); let m = 0; h.querySelector('.btn').onclick = async e => { if (m) return; m = 1; e.currentTarget.disabled = true; S.fx('heart'); w.to(760, true); await wait(K.calm() ? 200 : 1700); if (!e0.isConnected) return; w.name('سامي', .62); h.querySelector('.wk').append(el('<i class="mn">راحت ٥ دقايق</i>')); await wait(500); won(); }; }
   function fade(h) { clockIn(h, 835, '<div class="lq"></div>'); const run = async () => { const s = h.querySelector('.nm'); await wait(700); for (const [o, t] of [[.6, 'منى: سامي ده كان بيصلّح الأسانسير.'], [.28, 'منى: كان اسمه إيه؟ على طرف لساني.'], [0, 'منى: سامي مين؟']]) { if (!s.isConnected) return; s.style.opacity = o; h.querySelector('.lq').textContent = t; S.fx('heart'); await wait(K.calm() ? 900 : 1700); } if (s.isConnected) won(); }; run(); }
 
   function show(i) { n = i; const s = STEPS[i]; box.querySelector('.lh').textContent = s.t; const p = box.querySelector('.lt'); p.textContent = s.p; p.classList.remove('ok'); const h = box.querySelector('.ls'); h.className = 'ls'; h.ontouchstart = h.ontouchmove = h.ontouchend = h.onwheel = null; h.innerHTML = s.pic || ''; box.querySelectorAll('.ln i').forEach((x, k) => x.className = k < i ? 'was' : k == i ? 'on' : ''); next(!!s.free); if (s.run == fade) box.querySelector('[data-n]').textContent = 'استنى لحظة'; s.run?.(h); }
-  const end = () => { K.done(); K.dlg.close(); S.fx('page'); };
-  return () => { K.dlg.innerHTML = `<div class="learn"><header><h2>إزاي تلعب</h2><button class="paper chip" data-x>${'تخطّي'}</button></header><div class="lbox"><h3 class="lh"></h3><div class="ls"></div><p class="lt" aria-live="polite"></p><div class="ln">${STEPS.map(() => '<i></i>').join('')}</div><button class="paper btn pri" data-n></button></div></div>`; box = K.dlg.firstChild; box.onclick = e => { e.stopPropagation(); if (e.target.closest('[data-x]')) return end(); const b = e.target.closest('[data-n]'); if (b && !b.disabled) { S.fx('page'); n == STEPS.length - 1 ? end() : show(n + 1); } }; for (const t of ['pointerdown', 'pointermove', 'pointerup']) box.addEventListener(t, e => e.stopPropagation()); show(0); if (!K.dlg.open) K.dlg.showModal(); S.fx('open'); };
+  const end = how => { solo || K.done(); K.dlg.close(); S.fx('page'); const f = left; left = null; f?.(how); };
+  const open = i => { K.dlg.innerHTML = `<div class="learn"><header><h2>${solo ? '' : 'إزاي تلعب'}</h2><button class="paper chip" data-x>${solo ? 'مش محتاج شرح' : 'تخطّي'}</button></header><div class="lbox"><h3 class="lh"></h3><div class="ls"></div><p class="lt" aria-live="polite"></p><div class="ln">${solo ? '' : STEPS.map(() => '<i></i>').join('')}</div><button class="paper btn pri" data-n></button></div></div>`; box = K.dlg.firstChild; box.onclick = e => { e.stopPropagation(); if (e.target.closest('[data-x]')) return end('skip'); const b = e.target.closest('[data-n]'); if (b && !b.disabled) { S.fx('page'); solo || n == STEPS.length - 1 ? end() : show(n + 1); } }; for (const t of ['pointerdown', 'pointermove', 'pointerup']) box.addEventListener(t, e => e.stopPropagation()); show(i); if (!K.dlg.open) K.dlg.showModal(); S.fx('open'); };
+  const all = () => { solo = 0; open(0); };
+  // خطوة واحدة جوه اللعب. لو اتقفلت بأي طريقة (زرار الرجوع مثلًا) اللعب بيكمّل
+  all.one = id => new Promise(r => { solo = 1; left = r; open(STEPS.findIndex(s => s.id == id)); K.dlg.addEventListener('close', () => { if (left == r) { left = null; r(); } }, { once: true }); });
+  return all;
 };
