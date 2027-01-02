@@ -1,5 +1,5 @@
-/* بداية اللعبة: اللاعب هو سامي، يوم التلات الساعة تسعة. بيفصل الكهربا، ويطلع السلم، ويفتح باب مالوش رقم.
-   الكلام في C.first (cases/ninth-first.js)، والرسم tools/first.js. بتشتغل مرة قبل أول صفحة، و‎?sami في آخر اللينك بتشغّلها في أي وقت. */
+/* ليلة سامي، بعد النهاية: اللاعب هو سامي، يوم التلات الساعة تسعة. بيفصل الكهربا، ويطلع السلم، ويفتح باب مالوش رقم.
+   الكلام في C.first (cases/ninth-first.js)، والرسم tools/first.js. بتتفتح بعد النهاية ومن الأرشيف، و‎?sami في آخر اللينك بتشغّلها في أي وقت. */
 window.First = K => {
   const { el, esc, wait, S, AR, buzz } = K, N = new Proxy({}, { get: (_, k) => K.N[k] }), soft = () => S.set.soft, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   async function play(T) {

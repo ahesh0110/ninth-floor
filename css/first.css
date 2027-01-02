@@ -21,3 +21,5 @@
 /* حاجة سامي ماسكها: المفتاح، والموبايل */
 .f1 .bring { position: absolute; z-index: 6; left: 50%; top: 30%; height: min(34%, 300px); translate: -50% 40px; rotate: 4deg; opacity: 0; transition: opacity .25s, translate .3s cubic-bezier(.2, 1.3, .4, 1); filter: drop-shadow(0 12px 14px #000c); } .bring.on { opacity: 1; translate: -50% 0; } .bring.phn { top: 20%; height: min(46%, 400px); rotate: -5deg; }
 @media (max-height: 480px) { .f1 .bring { top: 6%; height: 46%; } .f1 .bring.phn { top: 3%; height: 56%; } }
+/* السؤال بعد النهاية */
+.more9 { text-align: center; } .more9 .yn9 { display: flex; flex-direction: column-reverse; gap: 12px; margin-top: 18px; } .more9 .yn9 .btn { width: 100%; margin: 0; }
